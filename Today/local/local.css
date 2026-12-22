@@ -1,0 +1,170 @@
+#state {
+  order: 10;
+  font-size: 13px;
+  margin: 16px 0;
+  color: #505d72;
+  text-align: center;
+}
+.priority .row {
+  gap: 6px;
+  padding: 2px 0;
+}
+.priority .row button,
+.journal-items button {
+  min-height: 44px;
+  padding: 6px 0;
+  color: #46516a;
+  background: none;
+  border: none;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  text-align: left;
+  justify-content: flex-start;
+  font-weight: 500;
+  min-width: 0;
+}
+.priority .task-title {
+  flex: 1;
+}
+.priority .row .end {
+  width: 44px;
+  justify-content: center;
+  color: #946517;
+}
+.priority .row input {
+  accent-color: #414eca;
+  width: 21px;
+  height: 21px;
+  flex: none;
+  cursor: pointer;
+}
+.done {
+  text-decoration: line-through;
+}
+.journal-items {
+  max-height: 190px;
+  overflow-y: auto;
+}
+.journal-items button {
+  border-bottom: 1px solid #e6e5ef;
+  width: 100%;
+  display: block;
+}
+dialog select {
+  background: white;
+  border: 1px solid #d6dbe6;
+  border-radius: 12px;
+  font: inherit;
+  padding: 10px;
+  margin: 6px 0;
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  color: inherit;
+}
+dialog .entries,
+.actions {
+  display: grid;
+  gap: 8px;
+  margin: 10px 0;
+  color: #505d72;
+}
+dialog .entries button,
+.needs button,
+dialog form > button:not(.primary) {
+  overflow-wrap: anywhere;
+  display: block;
+  white-space: pre-wrap;
+  text-align: left;
+  min-height: 44px;
+  width: 100%;
+  margin-top: 6px;
+}
+dialog .entries button {
+  background: #f4f6fa;
+  color: #252f4c;
+}
+.actions button {
+  color: #3542bd;
+  background: #eef1ff;
+  min-height: 44px;
+}
+[role="button"] {
+  cursor: pointer;
+}
+.middle,
+.needs,
+.notes,
+.priority,
+.timeline,
+.priority .row {
+  min-width: 0;
+}
+dialog #err {
+  color: #aa2452;
+  margin-top: 10px;
+}
+.dialog,
+.entries,
+.actions {
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+dialog input,
+dialog textarea {
+  min-width: 0;
+  max-width: 100%;
+}
+@media (max-width: 760px) {
+  dialog input,
+  dialog select,
+  dialog textarea {
+    font-size: 16px;
+  }
+  .priority .row {
+    padding-right: 0;
+  }
+}
+@media (max-width: 760px) {
+  nav > a[aria-label="Settings"] {
+    display: none !important;
+  }
+  .links {
+    min-width: 0;
+  }
+}
+.priority .row input {
+  width: 42px;
+  height: 44px;
+  clip-path: inset(0);
+  margin: 0;
+  appearance: none;
+  background: radial-gradient(
+    circle,
+    white 9px,
+    #9098ab 9.5px 10.5px,
+    transparent 11px
+  );
+}
+.priority .row input:checked {
+  background: radial-gradient(
+    circle,
+    #4356d5 7px,
+    white 7.5px 9px,
+    #4356d5 9.5px 10.5px,
+    transparent 11px
+  );
+}
+.priority .row input:focus-visible {
+  outline: 2px solid #4356d5;
+  outline-offset: -3px;
+}
+.sync-hint {
+  background: #fff0cd;
+  color: #583c12;
+  font-size: 13px;
+  padding: 9px 12px;
+  margin-bottom: 8px;
+  text-align: center;
+  border-radius: 10px;
+}

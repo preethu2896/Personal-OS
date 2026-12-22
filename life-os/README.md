@@ -1,0 +1,47 @@
+# Life OS application
+
+The private application uses a Cloudflare Worker, one D1 database and static assets in `web/`. `src/hosted.ts` handles owner authorization, input validation, idempotent writes and cursor reads. All primary pages share the same records.
+
+## Local checks
+
+Use Node 24.12 or newer. Install dependencies with `npm ci --ignore-scripts`, then run `npm run check`. Backend tests create disposable SQLite/Miniflare databases. The `tests/browser-host.ts` receiver binds only to loopback and is never deployed.
+
+Python browser tests require Playwright and `/usr/bin/chromium`. Run browser suites sequentially. The test server binds port 4567. Financial fixtures are synthetic and live exclusively in isolated test databases.
+
+## Owner access
+
+Trusted browsers store a non-exportable signing key in IndexedDB. The server verifies one-use challenges to renew seven-day HttpOnly, Secure, SameSite cookies. Device approval and revocation remain server-side. New browsers require owner approval through the operator flow. A public URL or an asserted email header grants no data access.
+
+`local/approve-device.mjs` is an administrative operator utility. Compare the complete public device reference before approving a browser. Wrangler authorization stays on the operator machine. Passkey implementation files retained under `src/` are historical references and are not imported by the active handler.
+
+Offline records are retained in the trusted browser. Device-level protection is required. Removing access stops server synchronization and preserves unsent local edits. Browser data and D1 recovery are not independent backups.
+
+## Data and synchronization
+
+`GET /api/today?after=N` reads the shared cursor stream. `POST /api/today` validates an idempotent batch with stable IDs and revisions. Data changes, receipts and change events commit atomically. The client preserves optimistic edits while offline, then replays the queue. Conflicts require a recorded owner choice. Earlier copies remain in local review storage.
+
+Tasks, priorities, notes, deadlines and time blocks are shared by Today, Planner and Projects. Focus sessions recover from persisted timestamps. Health records share the same stream. Missing step data is unavailable rather than zero. Apple Health automatic synchronization is not connected.
+
+Money uses integer paise and INR formatting. Pending payments are excluded from completed cash flow. Settlement links each payment to one compatible transaction. Sensitive writes require confirmation. Failed competing settlements cannot leave an extra transaction. Amount concealment is a browser preference.
+
+All, Personal and Business scopes cover applicable financial sections. Existing education-loan details default to Personal until explicitly reclassified. Classifications and project association are stored with the record. Filter selection survives refreshes and subsection changes.
+
+Dodo revenue views accept only server-recorded verified live events. Refunds reduce revenue. Test and unverified events are excluded. Other currencies are kept outside INR totals. No webhook or account connection is enabled by these views. Manual financial commands cannot create verified gateway records.
+
+Software feature evidence has independent implementation, local-test and production-check stages. Typed references await explicit review. Changing a reference invalidates its previous check.
+
+## Deployment
+
+`wrangler.jsonc` contains a placeholder D1 ID. This source copy does not contain Cloudflare credentials or the production database identifier. Create or select your own free account resources and replace the placeholder before using Wrangler. No domain purchase or paid upgrade is required by the configuration.
+
+Apply ordered migrations once to the intended database, then deploy the Worker. Keep `src/`, `migrations/` and `web/` together. Wrangler publishes `web/` as assets. Never serve `local/`, `tests/`, environment files or credentials as public static content.
+
+Private balances are not seeded in public migrations. Enter your own known loan values through the authenticated Money page. Do not add fabricated values to production. The synthetic test values are injected only by local test servers.
+
+Changes to public migration defaults do not rewrite any existing deployment. Existing databases must retain their migration history and saved records.
+
+## Remaining acceptance work
+
+Physical-device rendering performance and comprehensive anatomical validation remain pending. The anatomy is an approximate reference sculpt, not a medical scan or personal reconstruction. Photos currently support local previews, and receipts support links. File uploads, full Settings, Windows widgets, advanced Training, account integrations, exports and independent backup workflows require further implementation or verification.
+
+Dodo for Zipora and the restricted Muse data API remain full-launch requirements. Muse has no code, Git, deployment, infrastructure-administration or unrestricted database permissions.

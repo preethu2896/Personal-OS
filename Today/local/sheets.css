@@ -1,0 +1,117 @@
+html.sheet-open,
+html.sheet-open body {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+dialog.life-sheet::before {
+  display: none;
+}
+dialog.life-sheet[open] {
+  --sheet-top: max(12px, env(safe-area-inset-top, 0px));
+  --sheet-bottom: max(12px, env(safe-area-inset-bottom, 0px));
+  --sheet-room: calc(
+    var(--visible-height) - var(--sheet-top) - var(--sheet-bottom)
+  );
+  position: fixed;
+  inset: calc(var(--visible-top) + var(--sheet-top)) 0 auto;
+  transform: translateY(calc((var(--sheet-room) - 100%) / 2));
+  max-height: var(--sheet-room);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-sizing: border-box;
+  isolation: isolate;
+  animation: none;
+}
+dialog.life-sheet > .head {
+  display: flex;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+  flex: none;
+  margin-bottom: 8px;
+  gap: 8px;
+}
+dialog.life-sheet > .head h2 {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+dialog.life-sheet .sheet-close {
+  display: grid;
+  place-items: center;
+  position: relative;
+  z-index: 3;
+  margin-left: auto;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: #f0f2f8;
+  color: #35425a;
+  cursor: pointer;
+  touch-action: manipulation;
+  pointer-events: auto;
+}
+dialog.life-sheet .sheet-close svg {
+  width: 20px;
+  height: 20px;
+  pointer-events: none;
+}
+dialog.life-sheet > form {
+  position: relative;
+  z-index: 1;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 3px;
+  scroll-padding: 8px;
+}
+dialog.life-sheet .sheet-grip {
+  display: none;
+}
+dialog.life-sheet button:focus-visible {
+  outline: 2px solid #4356d5;
+  outline-offset: -3px;
+}
+@media (max-width: 760px) {
+  dialog.life-sheet[open] {
+    top: calc(var(--visible-top) + var(--visible-height));
+    transform: translateY(-100%);
+    max-height: calc(
+      var(--visible-height) - max(44px, env(safe-area-inset-top, 0px))
+    );
+    padding-top: 0;
+    padding-bottom: max(16px, env(safe-area-inset-bottom, 0px));
+  }
+  dialog.life-sheet .sheet-grip {
+    display: grid;
+    place-items: center;
+    position: relative;
+    z-index: 3;
+    align-self: center;
+    height: 44px;
+    min-height: 44px;
+    flex: none;
+    width: 96px;
+    background: none;
+    border: 0;
+    padding: 0;
+    margin: 0 auto -6px;
+    touch-action: none;
+    cursor: grab;
+  }
+  dialog.life-sheet .sheet-grip::after {
+    content: "";
+    width: 38px;
+    height: 4px;
+    background: #bfc4d2;
+    border-radius: 6px;
+    pointer-events: none;
+  }
+}
