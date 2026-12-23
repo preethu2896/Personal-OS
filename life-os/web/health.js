@@ -152,23 +152,25 @@ export function updateToday(records) {
     h.wash === h.today && !h.used.includes(0) ? "Hair wash planned today" : "",
   ].filter(Boolean);
   let training = document.querySelector("#trainingSummary");
-  if (!training) {
-    training = document.createElement("a");
-    training.id = "trainingSummary";
-    training.href = "#health";
-    extras.after(training);
-  }
   const ts = trainingState(records),
     plan = plannedWorkout(records);
-  training.textContent = ts.paused
-    ? "Training paused"
-    : ts.active
-      ? "Workout " + ts.active.entry.status + " · " + ts.active.entry.name
-      : plan
-        ? "Training · " + plan.name
-        : "Training active · No workout planned";
-  training.onclick = () =>
-    history.replaceState({ ...history.state, healthTab: 2 }, "");
+  if (!ts.paused && !ts.active && !plan) {
+    training?.remove();
+  } else {
+    if (!training) {
+      training = document.createElement("a");
+      training.id = "trainingSummary";
+      training.href = "#health";
+      extras.after(training);
+    }
+    training.textContent = ts.paused
+      ? "Training paused"
+      : ts.active
+        ? "Workout " + ts.active.entry.status + " · " + ts.active.entry.name
+        : "Training · " + plan.name;
+    training.onclick = () =>
+      history.replaceState({ ...history.state, healthTab: 2 }, "");
+  }
   extras.hidden = !info.length;
   extras.innerHTML = info
     .map((v) => '<a href="#health">' + esc(v) + "</a>")
