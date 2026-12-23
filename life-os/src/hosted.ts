@@ -1,3 +1,15 @@
+import { trainingRecord } from "./training-domain.ts";
+import {
+  trainingRows,
+  trainingWrites,
+  trainingRead,
+  validateTrainingBatch,
+} from "./training-db.ts";
+import {
+  trainingAssistant,
+  ownerTrainingConfirmations,
+} from "./training-assistant.ts";
+import type { D1PreparedStatement } from "@cloudflare/workers-types";
 import {
   finance,
   financeWrites,
@@ -49,6 +61,7 @@ const text = (n: number) =>
     .max(n)
     .refine((s) => !!s.trim());
 const record = z.discriminatedUnion("kind", [
+  trainingRecord,
   health,
   finance,
   projectRecord,
@@ -109,9 +122,10 @@ const record = z.discriminatedUnion("kind", [
     .refine((x) => x.id === "priorities-" + x.day),
 ]);
 const command = z
-  .strictObject({ id: z.uuid(), items: z.array(record).min(1).max(2) })
+  .strictObject({ id: z.uuid(), items: z.array(record).min(1).max(256) })
   .refine(
     (c) =>
+      c.items.every((x) => x.kind === "training") ||
       c.items.length === 1 ||
       financePair(c.items[0], c.items[1]) ||
       (c.items[0]?.kind === "task" &&
@@ -124,6 +138,7 @@ const command = z
 function write(db: D1Database, x: z.infer<typeof record>) {
   const s = (sql: string, ...values: unknown[]) =>
     db.prepare(sql).bind(...values);
+  if (x.kind === "training") return [];
   if (x.kind === "finance") return financeWrites(db, x);
   if (x.kind === "project") return projectWrites(db, x);
   if (x.kind === "health") return healthWrites(db, x);
@@ -248,12 +263,12 @@ const latest = `SELECT * FROM (SELECT * FROM (SELECT c.seq,v.id,v.kind,CASE WHEN
  (SELECT json_object('slots',json_array(MAX(CASE WHEN slot=1 THEN task END),MAX(CASE WHEN slot=2 THEN task END),MAX(CASE WHEN slot=3 THEN task END))) FROM priority WHERE day=v.day)
  ELSE (SELECT data FROM today_payload WHERE id=v.id) END AS data
  FROM changes c JOIN today_version v ON v.id=c.record_id AND v.kind=c.resource AND v.revision=c.revision
- UNION ALL SELECT c.seq,f.id,'focus',f.day,f.created,f.revision,0,NULL,f.payload FROM changes c JOIN focus_session f ON c.resource='focus' AND c.record_id=f.id AND c.revision=f.revision UNION ALL ${healthRead} UNION ALL ${projectRead} UNION ALL ${activityRead}) UNION ALL ${financeRead} UNION ALL SELECT * FROM (${verifiedRevenueRead})) AS synced`;
+ UNION ALL SELECT c.seq,f.id,'focus',f.day,f.created,f.revision,0,NULL,f.payload FROM changes c JOIN focus_session f ON c.resource='focus' AND c.record_id=f.id AND c.revision=f.revision UNION ALL ${healthRead} UNION ALL ${projectRead} UNION ALL ${activityRead}) UNION ALL ${financeRead} UNION ALL SELECT * FROM (${verifiedRevenueRead}) UNION ALL ${trainingRead}) AS synced`;
 async function read(db: D1Database, after: number, ids?: string[]) {
   const q = ids
     ? db
-        .prepare(latest + " WHERE id IN (" + ids.map(() => "?").join(",") + ")")
-        .bind(...ids)
+        .prepare(latest + " WHERE id IN (SELECT value FROM json_each(?))")
+        .bind(JSON.stringify(ids))
     : db.prepare(latest + " WHERE seq>? ORDER BY seq LIMIT 64").bind(after);
   const { results } = await q.all<{
     seq: number;
@@ -282,7 +297,13 @@ async function read(db: D1Database, after: number, ids?: string[]) {
     more: results.length === 64,
   };
 }
-async function sync(req: Request, db: D1Database, url: URL) {
+export async function sync(
+  req: Request,
+  db: D1Database,
+  url: URL,
+  extras: D1PreparedStatement[] = [],
+  actor = "owner",
+) {
   if (req.method === "GET") {
     const after = Number(url.searchParams.get("after") ?? 0);
     if (!Number.isSafeInteger(after) || after < 0)
@@ -295,21 +316,78 @@ async function sync(req: Request, db: D1Database, url: URL) {
     req.headers.get("Content-Type") !== "application/json"
   )
     return json({ error: "origin" }, 403);
-  if (+(req.headers.get("Content-Length") ?? 0) > 32768)
+  if (+(req.headers.get("Content-Length") ?? 0) > 131072)
     return json({ error: "size" }, 413);
-  const input = command.safeParse(await req.json().catch(() => null));
+  const body = await req.text();
+  if (new TextEncoder().encode(body).length > 131072)
+    return json({ error: "size" }, 413);
+  const input = command.safeParse(
+    (() => {
+      try {
+        return JSON.parse(body);
+      } catch {
+        return null;
+      }
+    })(),
+  );
   if (!input.success) return json({ error: "invalid" }, 400);
   const { id, items } = input.data;
   const digest = await crypto.subtle.digest(
     "SHA-256",
     new TextEncoder().encode(JSON.stringify(items)),
   );
+  let trainingExpected: { id: string; revision: number }[] = [];
+  const training = items.filter((x) => x.kind === "training");
+  if (training.length) {
+    const rows = await trainingRows(db, training);
+    trainingExpected = [
+      ...rows.map((r) => ({ id: r.id, revision: r.revision })),
+      ...training
+        .filter((x) => !rows.some((r) => r.id === x.id))
+        .map((r) => ({ id: r.id, revision: 0 })),
+    ];
+    const stale = training.some(
+      (x) =>
+        (rows.find((r) => r.id === x.id)?.revision ?? 0) + 1 !== x.revision,
+    );
+    if (!stale)
+      try {
+        validateTrainingBatch(rows, training);
+      } catch (e) {
+        return json(
+          {
+            error: "training_review",
+            message: String((e as Error).message),
+            current: (
+              await read(
+                db,
+                0,
+                trainingExpected.map((r) => r.id),
+              )
+            ).items,
+          },
+          409,
+        );
+      }
+  }
   try {
     await db.batch([
       db
         .prepare("INSERT INTO today_receipt VALUES(?,?,?)")
         .bind(id, new Uint8Array(digest).join("."), Date.now()),
       ...items.flatMap((x) => write(db, x)),
+      ...(training.length
+        ? [
+            db
+              .prepare("INSERT INTO training_precondition VALUES(?,?)")
+              .bind(id, JSON.stringify(trainingExpected)),
+            ...trainingWrites(db, training, id, actor),
+            db
+              .prepare("DELETE FROM training_precondition WHERE request_id=?")
+              .bind(id),
+          ]
+        : []),
+      ...extras,
     ]);
     return json({ id }, 201);
   } catch (error) {
@@ -328,6 +406,7 @@ async function sync(req: Request, db: D1Database, url: URL) {
           current: (
             await read(db, 0, [
               ...items.map((x) => x.id),
+              ...(training.length ? trainingExpected.map((r) => r.id) : []),
               ...items.flatMap((x) =>
                 x.kind === "finance" && x.entry.type === "settlement"
                   ? [x.entry.payment]
@@ -349,6 +428,19 @@ export async function serve(
   try {
     if (!(await verify())) return json({ error: "owner_required" }, 401);
     const url = new URL(req.url);
+    if (url.pathname === "/api/training/confirmations")
+      return ownerTrainingConfirmations(req, env.DB);
+    if (url.pathname === "/api/training/usage" && req.method === "GET") {
+      const r = await env.DB.prepare(
+        "SELECT COUNT(*) records,COUNT(DISTINCT session_id) sessions FROM training_record",
+      ).all();
+      return json({
+        data: r.results,
+        query: r.meta,
+        limitations:
+          "Query metadata only; account quota and Worker CPU require Cloudflare dashboard.",
+      });
+    }
     if (url.pathname === "/api/today") return await sync(req, env.DB, url);
     if (
       ![
@@ -389,6 +481,9 @@ export async function serve(
         "/narrow.svg",
         "/pages.js",
         "/health.js",
+        "/training.js",
+        "/training-core.js",
+        "/training.css",
         "/projects.js",
         "/money.js",
         "/money.css",
@@ -417,6 +512,8 @@ export async function serve(
 export async function handle(req: Request, env: Env, ctx: ExecutionContext) {
   const url = new URL(req.url);
   try {
+    if (url.pathname === "/api/muse/training")
+      return await trainingAssistant(req, env.DB);
     if (url.pathname.startsWith("/auth/")) return await auth(req, env.DB);
     const script = url.pathname === "/device.js";
     const page = [

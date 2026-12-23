@@ -68,7 +68,7 @@ async function loadMesh() {
     gl.VERTEX_SHADER,
     `
  layout(location=0) in vec3 xyz;layout(location=1) in vec2 tag;layout(location=2) in vec3 norm;layout(location=3) in vec4 tang;layout(location=4) in vec2 uv;
- uniform vec4 pose;uniform vec3 offset;uniform int mark; uniform uint logs;
+ uniform vec4 pose;uniform vec3 offset;uniform int mark; uniform uint logs;uniform uint secondaryLogs;
  out vec3 N,T;out float ao,signT;out vec2 tex;flat out int id,state;
  void main(){
  float a=pose.x,b=pose.y;
@@ -76,7 +76,7 @@ async function loadMesh() {
  vec3 pos=rot*(xyz/900.*vec3(offset.z,1.,offset.z));
  gl_Position=vec4((pos.xy-offset.xy)*pose.zw,-pos.z/40.,1.);
  N=rot*norm;T=rot*tang.xyz;signT=tang.w;tex=uv;ao=tag.y/255.;
- id=int(tag.x);if(id==21)id=10;if(id==20)id=0;state=id==0?0:id==mark?1:(logs & (1u<<id))!=0u?2:0;
+ id=int(tag.x);if(id==21)id=10;if(id==20)id=0;state=id==0?0:id==mark?1:(logs & (1u<<id))!=0u?2:(secondaryLogs & (1u<<id))!=0u?3:0;
  }`,
   );
   shader(
@@ -97,7 +97,7 @@ async function loadMesh() {
  float diffuse=max(0.,dot(n,l)),edge=pow(1.-clamp(n.z,0.,1.),3.);
  float spec=pow(max(0.,dot(n,normalize(l+vec3(0,0,1)))),19.);
  float rim=pow(max(0.,dot(n,normalize(vec3(.9,.36,-.2)))),2.);
- vec3 base=state==1?accent:state==2?vec3(.07,.78,.7):vec3(.78,.855,.965);
+ vec3 base=state==1?accent:state==2?vec3(.07,.78,.7):state==3?vec3(.49,.40,.87):vec3(.78,.855,.965);
  vec3 c=base*(vec3(.31,.36,.46)+diffuse*.63+.12*max(0.,n.z))+vec3(.18,.19,.18)*spec+vec3(.38,.47,.64)*rim+.12*edge;
  c*=.42+.58*smoothstep(.015,1.,ao);
  frag=vec4(c,1.);
@@ -108,7 +108,7 @@ async function loadMesh() {
     throw Error(gl.getProgramInfoLog(p));
   gl.useProgram(p);
   surface.U = Object.fromEntries(
-    ["pose", "offset", "mark", "logs", "pick", "accent"].map((n) => [
+    ["pose", "offset", "mark", "logs", "secondaryLogs", "pick", "accent"].map((n) => [
       n,
       gl.getUniformLocation(p, n),
     ]),
@@ -223,6 +223,7 @@ function draw(pick = false) {
     U.logs,
     trained.reduce((a, b) => a | (1 << b), 0),
   );
+  gl.uniform1ui(U.secondaryLogs,secondaryGroups.reduce((mask,id)=>mask|(1<<id),0));
   gl.uniform3fv(
     U.accent,
     [
@@ -374,7 +375,9 @@ function choose(i) {
   draw();
   onInspect(i, angle);
 }
-export function display(root, groups, listener) {
+let secondaryGroups=[];
+export function display(root, groups, listener, secondary=[]) {
+  secondaryGroups=secondary;
   panel = root;
   trained = groups;
   onInspect = listener;

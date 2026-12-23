@@ -7,7 +7,8 @@
   },
   "scripts": {
     "test": "node --test --test-isolation=none tests/*.test.ts",
-    "check": "tsc --noEmit && npm test"
+    "check": "tsc --noEmit && npm test",
+    "build:training": "esbuild src/training-domain.ts --bundle --format=esm --target=es2022 --minify --outfile=web/training-core.js"
   },
   "dependencies": {
     "@simplewebauthn/browser": "^13.3.0",

@@ -1,3 +1,4 @@
+import { plannedWorkout } from "./training-core.js";
 import { createMoney } from "./money.js";
 import { createProjects } from "./projects.js";
 import { createHealth } from "./health.js";
@@ -7,7 +8,7 @@ export function mount(api) {
   document.body.append(host);
   const root = host.attachShadow({ mode: "open" });
   root.innerHTML =
-    '<link rel="stylesheet" href="/planner.css"><link rel="stylesheet" href="/routes.css"><link rel="stylesheet" href="/health.css" media="not all"><link rel="stylesheet" href="/projects.css" media="not all"><link rel="stylesheet" href="/money.css" media="not all"><main></main><button id="sync"></button><div id=notice role=status></div>';
+    '<link rel="stylesheet" href="/planner.css"><link rel="stylesheet" href="/routes.css"><link rel="stylesheet" href="/training.css"><link rel="stylesheet" href="/health.css" media="not all"><link rel="stylesheet" href="/projects.css" media="not all"><link rel="stylesheet" href="/money.css" media="not all"><main></main><button id="sync"></button><div id=notice role=status></div>';
   let route = "",
     lastContent = "",
     db = {},
@@ -176,19 +177,31 @@ export function mount(api) {
     ],
     minutes = (t) => +t.slice(0, 2) * 60 + +t.slice(-2);
   function due(d) {
-    return dead(d)
-      .map((x) =>
-        btn(
-          esc(x.name),
-          x.id === "external"
-            ? "external('" + x.record.id + "')"
-            : "task(" + x.id + ")",
-          "due",
-          "",
-          "Deadline · " + esc(x.name),
-        ),
-      )
-      .join("");
+    const workout = plannedWorkout(source.records, d);
+    return (
+      (workout
+        ? btn(
+            esc(workout.name),
+            "training()",
+            "due",
+            "",
+            workout.rest ? "Rest day" : "Planned workout",
+          )
+        : "") +
+      dead(d)
+        .map((x) =>
+          btn(
+            esc(x.name),
+            x.id === "external"
+              ? "external('" + x.record.id + "')"
+              : "task(" + x.id + ")",
+            "due",
+            "",
+            "Deadline · " + esc(x.name),
+          ),
+        )
+        .join("")
+    );
   }
   function entries(d, monthView = false) {
     let data = events(d);
@@ -582,6 +595,10 @@ export function mount(api) {
   }
   setInterval(tick, 1000);
   window.plan = {
+    training: () => {
+      history.replaceState({ ...history.state, healthTab: 2 }, "");
+      location.hash = "health";
+    },
     external: (id) => window.projectUI.openRecord(id),
     go,
     move,
@@ -641,16 +658,21 @@ export function mount(api) {
       panel(
         "plug",
         "Connections",
-        [
-          "Muse",
-          "Apple Health",
-          "Google Calendar",
-          "Gmail · Korvio",
-          "Gmail · Personal",
-          "Dodo Payments · Zipora",
-        ]
-          .map((n) => row(n, "Disconnected"))
-          .join(""),
+        btn(
+          "Review assistant training requests",
+          "trainingConfirmations()",
+          "soft",
+        ) +
+          [
+            "Muse",
+            "Apple Health",
+            "Google Calendar",
+            "Gmail · Korvio",
+            "Gmail · Personal",
+            "Dodo Payments · Zipora",
+          ]
+            .map((n) => row(n, "Disconnected"))
+            .join(""),
       ) +
       panel(
         "sliders-horizontal",
@@ -662,6 +684,41 @@ export function mount(api) {
       "</div>"
     );
   }
+  window.plan.trainingConfirmations = async () => {
+    try {
+      const r = await fetch("/api/training/confirmations", {
+        cache: "no-store",
+      });
+      if (!r.ok) throw Error("Reconnect to review confirmations.");
+      const { items } = await r.json();
+      api.modal(
+        "Assistant training requests",
+        items.length
+          ? items
+              .map(
+                (x) =>
+                  `<div><p>${esc(x.action)} · Expires ${new Date(x.expires_ms).toLocaleTimeString()}</p><p>${Object.entries(JSON.parse(x.proposal)).filter(([k])=>!["action","confirm","id","setId","slotId"].includes(k)).map(([k,v])=>esc(k)+": "+esc(typeof v==="object"?Object.entries(v??{}).map(([key,value])=>key+" "+value).join(", "):v)).join(" · ")}</p><button type=button data-approval="${x.id}" data-yes=1>Approve</button><button type=button data-approval="${x.id}" data-yes=0>Deny</button></div>`,
+              )
+              .join("")
+          : "<p>No pending requests. Muse is disconnected until configured.</p>",
+      );
+      document.querySelector("dialog form").onclick = async (e) => {
+        const b = e.target.closest("[data-approval]");
+        if (!b) return;
+        const res = await fetch("/api/training/confirmations", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            id: b.dataset.approval,
+            approve: b.dataset.yes === "1",
+          }),
+        });
+        if (res.ok) window.plan.trainingConfirmations();
+      };
+    } catch (e) {
+      api.modal("Review unavailable", "<p>" + esc(e.message) + "</p>");
+    }
+  };
   window.plan.retry = api.retry;
   window.plan.revoke = () =>
     api.modal(
@@ -817,21 +874,23 @@ export function mount(api) {
     for (const link of root.querySelectorAll("link")) {
       const file = link.getAttribute("href");
       link.media =
-        file === "/money.css"
-          ? route === "money"
-            ? "all"
-            : "not all"
-          : file === "/health.css"
-            ? route === "health"
+        file === "/training.css"
+          ? "all"
+          : file === "/money.css"
+            ? route === "money"
               ? "all"
               : "not all"
-            : file === "/projects.css"
-              ? route === "projects"
+            : file === "/health.css"
+              ? route === "health"
                 ? "all"
                 : "not all"
-              : route === "health"
-                ? "not all"
-                : "all";
+              : file === "/projects.css"
+                ? route === "projects"
+                  ? "all"
+                  : "not all"
+                : route === "health"
+                  ? "not all"
+                  : "all";
     }
     if (route === "money") moneySpace.init();
     if (route === "health") health.init();

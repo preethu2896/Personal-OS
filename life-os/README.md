@@ -42,6 +42,10 @@ Changes to public migration defaults do not rewrite any existing deployment. Exi
 
 ## Remaining acceptance work
 
-Physical-device rendering performance and comprehensive anatomical validation remain pending. The anatomy is an approximate reference sculpt, not a medical scan or personal reconstruction. Photos currently support local previews, and receipts support links. File uploads, full Settings, Windows widgets, advanced Training, account integrations, exports and independent backup workflows require further implementation or verification.
+Physical-device rendering performance and comprehensive anatomical validation remain pending. The anatomy is an approximate reference sculpt, not a medical scan or personal reconstruction. Photos currently support local previews, and receipts support links. File uploads, full Settings, Windows widgets, account integrations, exports and independent backup workflows require further implementation or verification.
 
 Dodo for Zipora and the restricted Muse data API remain full-launch requirements. Muse has no code, Git, deployment, infrastructure-administration or unrestricted database permissions.
+
+## Advanced Training
+
+Health → Training now uses shared D1 records, offline set logging, routines, schedules, history corrections, actual analytics and the existing anatomy map. Training remains paused until explicitly restarted. See [TRAINING.md](TRAINING.md) for record rules, the restricted assistant operation contract, confirmation flow and pending physical-device/integration acceptance work. No Muse credentials or connections are created by the migration.

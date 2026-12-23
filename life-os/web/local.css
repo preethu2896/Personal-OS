@@ -259,3 +259,5 @@ dialog .stat button {
     content: var(--target-label, "2.5 L goal");
   }
 }
+/* Shared Training status uses the same underlying records as Health/Planner. */
+#trainingSummary{display:block;padding:14px 20px;margin:10px 0;border:1px solid #ded8e9;border-radius:10px;background:#f0eaf6;color:#4d4562;text-decoration:none;min-height:44px}

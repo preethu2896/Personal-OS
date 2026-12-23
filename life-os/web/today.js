@@ -542,6 +542,12 @@ function reviewConflict() {
   const settlementConflict = issue.command.items.some(
     (x) => x.kind === "finance" && x.entry.type === "settlement",
   );
+  const trainingStartConflict =
+    issue.trainingReview ||
+    issue.command.items.some(
+      (x) =>
+        x.kind === "training" && x.entry.type === "session" && x.revision === 1,
+    );
   function label(x) {
     if (!x) return "No saved version on this device.";
     if (x.kind === "finance") {
@@ -557,6 +563,14 @@ function reviewConflict() {
         .filter(Boolean)
         .join(" · ");
     }
+    if (x.kind === "training")
+      return (
+        x.entry.type +
+        " · " +
+        (x.entry.name ??
+          x.entry.status ??
+          (x.entry.paused ? "Training paused" : JSON.stringify(x.entry)))
+      );
     if (x.deleted) return "Removed";
     if (x.kind === "priorities")
       return x.slots
@@ -643,7 +657,47 @@ function reviewConflict() {
         reviewForm.querySelector("#err").textContent = e.message;
     }
   }
-  if (!settlementConflict && !issue.current.some((x) => x.deleted))
+  if (trainingStartConflict)
+    $(".actions").append(
+      choice("Download local workout copy", () => {
+        const sessionIds = new Set(
+          issue.command.items
+            .filter((x) => x.kind === "training" && x.entry.type === "session")
+            .map((x) => x.id),
+        );
+        const backup = records.filter(
+          (x) =>
+            x.kind === "training" &&
+            (sessionIds.has(x.id) || sessionIds.has(x.entry.sessionId)),
+        );
+        const url = URL.createObjectURL(
+          new Blob(
+            [
+              JSON.stringify(
+                {
+                  version: 1,
+                  exported: new Date().toISOString(),
+                  records: backup,
+                },
+                null,
+                2,
+              ),
+            ],
+            { type: "application/json" },
+          ),
+        );
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "life-os-unsynced-workout.json";
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }),
+    );
+  if (
+    !settlementConflict &&
+    !trainingStartConflict &&
+    !issue.current.some((x) => x.deleted)
+  )
     $(".actions").append(choice("Use this device", () => choose(true)));
   $(".actions").append(
     choice(

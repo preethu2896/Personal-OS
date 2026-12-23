@@ -215,6 +215,64 @@ export async function openJournal(name = "life-os-today-v1") {
           await request(queue.delete(first.key));
           return;
         }
+        // A concurrent start is an atomic group: never leave its provisional sets
+        // in the live replica. Preserve all affected edits in the review archive.
+        const starts = first.value.items.filter(
+          (x) =>
+            x.kind === "training" &&
+            x.entry.type === "session" &&
+            x.revision === 1,
+        );
+        if (starts.length || conflict.trainingReview) {
+          if (keepLocal)
+            throw Error(
+              "An unfinished workout exists on another device. Use the latest records; your local progress is retained in the review archive.",
+            );
+          const ids = new Set(first.value.items.map((x) => x.id));
+          const sessionIds = new Set(
+            first.value.items.flatMap((x) =>
+              x.kind === "training"
+                ? x.entry.type === "session"
+                  ? [x.id]
+                  : x.entry.sessionId
+                    ? [x.entry.sessionId]
+                    : []
+                : [],
+            ),
+          );
+          const commands = await request(queue.getAll()),
+            keys = await request(queue.getAllKeys());
+          const affected = (x) =>
+            x.kind === "training" &&
+            (ids.has(x.id) ||
+              sessionIds.has(x.id) ||
+              sessionIds.has(x.entry.sessionId));
+          const localRows = await request(rows.getAll());
+          for (const local of localRows.filter(affected)) {
+            const remote = conflict.current.find((r) => r.id === local.id);
+            await request(
+              get("meta").put({
+                id: "review:" + crypto.randomUUID(),
+                local,
+                remote: remote ?? null,
+              }),
+            );
+            if (remote) await request(rows.put(remote));
+            else await request(rows.delete(local.id));
+          }
+          for (let i = 0; i < commands.length; i++) {
+            const cmd = commands[i],
+              items = cmd.items.filter((x) => !affected(x));
+            if (items.length !== cmd.items.length) {
+              if (items.length)
+                await request(queue.put({ ...cmd, items }, keys[i]));
+              else await request(queue.delete(keys[i]));
+            }
+          }
+          for (const remote of conflict.current)
+            await request(rows.put(remote));
+          return;
+        }
         const commands = await request(queue.getAll()),
           keys = await request(queue.getAllKeys());
         const edits = new Map();
@@ -300,10 +358,14 @@ async function api(options, after, retry = true) {
   )
     throw Error("Device unavailable · Reload");
   if (response.status === 409) {
-    const { current } = await response.json();
+    const { current, error: reason } = await response.json();
     if (!current) throw Error("Sync failed · Retry");
     const error = Error("Conflicting edit · Tap to review");
-    error.conflict = { command: JSON.parse(options.body), current };
+    error.conflict = {
+      command: JSON.parse(options.body),
+      current,
+      trainingReview: reason === "training_review",
+    };
     throw error;
   }
   if (!response.ok) throw Error("Sync failed · Retry");

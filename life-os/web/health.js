@@ -1,3 +1,10 @@
+import { createTraining } from "./training.js";
+import {
+  trainingState,
+  muscleDistribution,
+  plannedWorkout,
+  sessionSets,
+} from "./training-core.js";
 const hair = [
   "Coconut oil",
   "Moxie Scalp Reviving Shampoo",
@@ -98,7 +105,7 @@ export function healthState(records) {
     steps: daily("steps")[0]?.total,
     sleep: slept(daily("sleep")),
     workouts: daily("workout"),
-    paused: get("health-training")?.entry.paused ?? true,
+    paused: trainingState(records).paused,
     wash: get("health-wash")?.entry.next,
     used: daily("hair")[0]?.items ?? [],
     cal: sum(meals, "cal"),
@@ -120,8 +127,9 @@ export function updateToday(records) {
   );
   if (h.meals.length) update(3, h.cal + " kcal", h.protein + " g protein");
   else {
-    cells[3].querySelector(".value").innerHTML="— <small>kcal</small> &nbsp; — <small>g protein</small>";
-    cells[3].querySelector(".link").textContent="No meals logged";
+    cells[3].querySelector(".value").innerHTML =
+      "— <small>kcal</small> &nbsp; — <small>g protein</small>";
+    cells[3].querySelector(".link").textContent = "No meals logged";
   }
   update(
     4,
@@ -143,6 +151,24 @@ export function updateToday(records) {
       : "",
     h.wash === h.today && !h.used.includes(0) ? "Hair wash planned today" : "",
   ].filter(Boolean);
+  let training = document.querySelector("#trainingSummary");
+  if (!training) {
+    training = document.createElement("a");
+    training.id = "trainingSummary";
+    training.href = "#health";
+    extras.after(training);
+  }
+  const ts = trainingState(records),
+    plan = plannedWorkout(records);
+  training.textContent = ts.paused
+    ? "Training paused"
+    : ts.active
+      ? "Workout " + ts.active.entry.status + " · " + ts.active.entry.name
+      : plan
+        ? "Training · " + plan.name
+        : "Training active · No workout planned";
+  training.onclick = () =>
+    history.replaceState({ ...history.state, healthTab: 2 }, "");
   extras.hidden = !info.length;
   extras.innerHTML = info
     .map((v) => '<a href="#health">' + esc(v) + "</a>")
@@ -366,13 +392,15 @@ export function createHealth(api, root, icons) {
           "</option>",
       )
       .join("");
+  let range = "today";
   function inspect() {
     return (
       '<div class="glass card inspect">' +
       title("scan", "Muscle details") +
+      `<label>Training range<select aria-label="Training range" onchange="healthUI.range(this.value)"><option value=today ${range === "today" ? "selected" : ""}>Today</option><option value=week ${range === "week" ? "selected" : ""}>Last 7 days</option><option value=all ${range === "all" ? "selected" : ""}>All history</option></select></label>` +
       '<select aria-label="Muscle group" onchange="healthUI.choose(+this.value)">' +
       options() +
-      "</select><p class=sub id=detail></p><div class=legend><span>Selected</span><span>Trained today</span></div></div>"
+      "</select><p class=sub id=detail></p><div class=legend><span>Selected</span><span>Primary</span><span>Secondary</span></div></div>"
     );
   }
   function food() {
@@ -431,7 +459,34 @@ export function createHealth(api, root, icons) {
       empty(
         workouts.length
           ? workouts.length + " exercises today."
-          : "No workouts today.",
+          : trainingState(api.snapshot().records).active
+            ? "Workout " +
+              trainingState(api.snapshot().records).active.entry.status +
+              " · " +
+              trainingState(api.snapshot().records).active.entry.name
+            : (() => {
+                const rs = api.snapshot().records,
+                  sets = trainingState(rs)
+                    .of("session")
+                    .filter(
+                      (s) =>
+                        new Date(s.entry.started + 19800000)
+                          .toISOString()
+                          .slice(0, 10) === today &&
+                        s.entry.status !== "discarded",
+                    )
+                    .reduce(
+                      (n, s) =>
+                        n +
+                        sessionSets(rs, s.id).filter(
+                          (x) => x.entry.state === "complete",
+                        ).length,
+                      0,
+                    );
+                return sets
+                  ? sets + " completed sets today."
+                  : (plannedWorkout(rs)?.name ?? "No workouts today.");
+              })(),
       ) +
       link("Training", "go(2)") +
       "</div>" +
@@ -599,69 +654,9 @@ export function createHealth(api, root, icons) {
       "</div></div></div>"
     );
   }
+  const trainingUI = createTraining(api, root);
   function training() {
-    const logs = h.list("workout"),
-      names = [...new Set([...h.list("exercise"), ...logs].map((x) => x.name))];
-    return (
-      "<div class=compact>" +
-      card(
-        paused ? "Training paused" : "Training active",
-        empty(
-          paused
-            ? "Resume when you’re ready to log a session."
-            : "Today’s recorded muscle groups appear in teal.",
-        ) +
-          btn(
-            paused ? "Resume training" : "Pause training",
-            "activity",
-            "toggle()",
-            "primary",
-          ) +
-          (!paused ? btn("Log exercise", "plus", "logIt(5)", "soft") : "") +
-          link("Muscle map", "go(1)"),
-      ) +
-      "<div class=pair>" +
-      card(
-        "Workout plans",
-        h
-          .list("plan")
-          .map((x) => edit(x.record, x.name))
-          .join("") || empty("No plans added."),
-      ) +
-      card(
-        "Exercise library",
-        names.map(esc).join(" · ") || empty("No saved exercises."),
-      ) +
-      "</div><div class=row>" +
-      add(12, "Plan") +
-      add(13, "Exercise") +
-      "</div>" +
-      card(
-        "Training history",
-        logs
-          .map((x) =>
-            stat(
-              esc(x.name) + " · " + muscles[x.group] + " · " + x.date,
-              x.sets + " × " + x.reps + " · " + x.load + " kg",
-            ),
-          )
-          .join("") || empty("No sets recorded."),
-      ) +
-      card(
-        "Personal records",
-        logs.length
-          ? names
-              .map((n) => {
-                const lifts = logs.filter((x) => x.name === n);
-                return lifts.length
-                  ? stat(esc(n), Math.max(...lifts.map((x) => x.load)) + " kg")
-                  : "";
-              })
-              .join("")
-          : empty("No recorded lifts."),
-      ) +
-      "</div>"
-    );
+    return "<div id=trainingApp></div>";
   }
   function fueling() {
     return (
@@ -1092,6 +1087,7 @@ export function createHealth(api, root, icons) {
   }
   function inspectGroup(i, angle) {
     if (!$(".selection")) return;
+    const distribution = muscleDistribution(api.snapshot().records, range)[i];
     const logs = workouts.filter((x) => x.group === i);
     $(".selection").innerHTML = i
       ? btn(
@@ -1102,10 +1098,21 @@ export function createHealth(api, root, icons) {
       : "";
     $(".inspect select").value = i;
     $("#detail").textContent = i
-      ? logs.length
-        ? logs.map((x) => x.name + " · " + x.sets + " × " + x.reps).join(", ")
-        : muscles[i] + " · No training logged today."
+      ? distribution
+        ? distribution.primary +
+          " primary set involvements · " +
+          distribution.secondary +
+          " secondary · " +
+          distribution.logs.map((x) => x.name + " (" + x.date + ")").join(", ")
+        : logs.length
+          ? logs.map((x) => x.name + " · " + x.sets + " × " + x.reps).join(", ")
+          : muscles[i] + " · No training logged in this range."
       : "Tap a muscle to inspect it. Drag horizontally to rotate.";
+    if (i)
+      $("#detail").insertAdjacentHTML(
+        "beforeend",
+        ` <button onclick="healthUI.muscleExercises(${i})">View exercises & history</button>`,
+      );
     $$(".viewbar button").forEach((b, j) =>
       b.classList.toggle(
         "active",
@@ -1116,6 +1123,10 @@ export function createHealth(api, root, icons) {
   }
   function render() {
     sync();
+    if (activeTab === 2 && $("#trainingApp")) {
+      trainingUI.render();
+      return;
+    }
     const main = $("main");
     main.classList.remove("inspecting");
     main.innerHTML =
@@ -1133,6 +1144,7 @@ export function createHealth(api, root, icons) {
       "</header>" +
       [overview, bodyView, training, fueling, care][activeTab]();
     icons();
+    if (activeTab === 2) trainingUI.render();
     if ($("canvas")) {
       const canvas = $("canvas");
       import("./studio/engine.js")
@@ -1140,8 +1152,20 @@ export function createHealth(api, root, icons) {
           if (!canvas.isConnected) return;
           model = m.display(
             root,
-            workouts.map((x) => x.group),
+            [
+              ...new Set([
+                ...workouts.map((x) => x.group),
+                ...Object.entries(
+                  muscleDistribution(api.snapshot().records, range),
+                )
+                  .filter(([, v]) => v.primary)
+                  .map(([k]) => +k),
+              ]),
+            ],
             inspectGroup,
+            Object.entries(muscleDistribution(api.snapshot().records, range))
+              .filter(([, v]) => v.secondary)
+              .map(([k]) => +k),
           );
           main.insertAdjacentHTML(
             "beforeend",
@@ -1183,6 +1207,15 @@ export function createHealth(api, root, icons) {
   window.healthUI = {
     go,
     logIt,
+    range: (value) => {
+      range = value;
+      render();
+    },
+    muscleExercises: (id) => {
+      activeTab = 2;
+      render();
+      trainingUI.openMuscle(id);
+    },
     expand,
     changeStep,
     toggle: () =>

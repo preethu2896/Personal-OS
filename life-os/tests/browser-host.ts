@@ -45,7 +45,7 @@ if (process.argv.includes("--devices")) {
       .bind(
         createHash("sha256").update(name).digest("base64url"),
         name,
-        Date.now() + 360000,
+        Date.now() + 3600000,
       )
       .run();
   }
