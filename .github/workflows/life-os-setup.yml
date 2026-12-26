@@ -1,0 +1,135 @@
+name: Life OS setup (manual)
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Inspect first; stage only after explicit owner approval"
+        type: choice
+        options:
+          - inspect
+          - stage
+        default: inspect
+      confirmation:
+        description: "For stage only: STAGE_WITH_DEPLOY_LOCK"
+        type: string
+        required: false
+        default: ""
+permissions: {}
+concurrency:
+  group: life-os-manual-setup
+  cancel-in-progress: false
+jobs:
+  setup:
+    if: github.repository == 'preethu2896/Personal-OS' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Inspect or stage with deployment lock
+        env:
+          SETUP_TOKEN: ${{ secrets.LIFE_OS_SETUP_TOKEN }}
+          SETUP_ACCOUNT: ${{ secrets.LIFE_OS_SETUP_ACCOUNT }}
+          SETUP_D1: ${{ secrets.LIFE_OS_SETUP_D1 }}
+          SETUP_MODE: ${{ inputs.mode }}
+          SETUP_CONFIRM: ${{ inputs.confirmation }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re, sys, urllib.request, urllib.error
+          def fail(message):
+              print(message)
+              raise SystemExit(1)
+          def need(name):
+              val = os.environ.get(name, "").strip()
+              if not val: fail("Missing repository secret: " + name)
+              return val
+          token = need("SETUP_TOKEN")
+          account = need("SETUP_ACCOUNT")
+          expected_db = need("SETUP_D1")
+          if not re.fullmatch(r"[0-9a-f]{32}", account):
+              fail("Account identifier must be the 32-character Cloudflare account ID")
+          if not re.fullmatch(r"[0-9a-f-]{36}", expected_db) or expected_db == "00000000-0000-0000-0000-000000000000":
+              fail("Expected D1 ID is invalid")
+          base = "https://api.cloudflare.com/client/v4/accounts/" + account
+          def api(path, label, method="GET", payload=None):
+              req = urllib.request.Request(base+path, method=method,
+                  headers={"Authorization":"Bearer "+token, "Content-Type":"application/json"},
+                  data=json.dumps(payload).encode() if payload is not None else None)
+              try:
+                  with urllib.request.urlopen(req, timeout=45) as resp:
+                      obj=json.load(resp)
+              except urllib.error.HTTPError as e: fail(label+" failed: HTTP "+str(e.code))
+              except Exception: fail(label+" failed; no response details printed")
+              if obj.get("success") is not True: fail(label+" failed (API status)")
+              return obj.get("result")
+          matches=[x for x in api("/workers/scripts","Worker list") if x.get("id")=="life-os-today"]
+          if len(matches)!=1 or not re.fullmatch(r"[0-9a-f]{32}", matches[0].get("tag","")):
+              fail("Existing Worker not uniquely identified")
+          tag=matches[0]["tag"]
+          settings=api("/workers/scripts/life-os-today/settings","Worker settings")
+          bindings=settings.get("bindings") or []
+          db=[b for b in bindings if b.get("name")=="DB" and b.get("type")=="d1"]
+          if len(db)!=1 or (db[0].get("database_id") or db[0].get("id"))!=expected_db:
+              fail("Production D1 binding does not match the supplied ID")
+          if settings.get("compatibility_date")!="2026-01-01":
+              fail("Compatibility date differs; review before configuring")
+          if settings.get("compatibility_flags"):
+              fail("Unexpected compatibility flags; review before configuring")
+          print("Existing Worker and exact DB ID: match. Compatibility: match.")
+          # Do not print runtime values or raw API responses.
+          print("Runtime secret count:", sum(b.get("type")=="secret_text" for b in bindings))
+          d=api("/workers/scripts/life-os-today/deployments","Deployment metadata")
+          if isinstance(d,dict): d=d.get("deployments",[])
+          if not d: fail("No live deployment metadata")
+          vs=d[0].get("versions",[])
+          if len(vs)!=1 or vs[0].get("percentage")!=100: fail("Production traffic is not on one version")
+          active=vs[0].get("version_id","")
+          print("Active version prefix:",active[:8],"traffic:",vs[0].get("percentage"))
+          path="/builds/workers/"+tag
+          cfg=api(path,"Build configuration")
+          repo=cfg.get("git_repository") or {}
+          if (str(repo.get("repo_id"))!="1507441424" or repo.get("branch")!="main"):
+              fail("GitHub repository or production branch differs")
+          if cfg.get("previews_enabled") is not False:
+              fail("Preview builds are not disabled")
+          prod=cfg.get("production_settings")
+          preview=cfg.get("previews_base_config") or {}
+          print("Repository ID and main: match; previews disabled.")
+          print("Production settings present:",isinstance(prod,dict))
+          if isinstance(prod,dict):
+              print("Root equals life-os:",prod.get("root_directory")=="life-os")
+              print("Build command matches:",prod.get("build_command")=="npm ci --ignore-scripts --no-audit --no-fund && npm run build:cloudflare")
+              print("Deploy command matches:",prod.get("deploy_command")=="npm run deploy:cloudflare")
+              print("Deploy lock:",prod.get("deploy_command")=="exit 1")
+              ev=prod.get("environment_variables") or {}
+              print("Required build variable names present:", all(k in ev for k in ["NODE_VERSION","SKIP_DEPENDENCY_INSTALL","LIFE_OS_D1_DATABASE_ID","LIFE_OS_APPROVED_MIGRATIONS_SHA256"]))
+          mode=os.environ.get("SETUP_MODE","inspect")
+          if mode=="inspect":
+              print("Read-only inspection complete. No configuration changed.")
+              sys.exit(0)
+          if mode!="stage" or os.environ.get("SETUP_CONFIRM")!="STAGE_WITH_DEPLOY_LOCK":
+              fail("Explicit staging confirmation required")
+          # A PATCH may create production settings if disabled; a fail-closed deploy command prevents publication.
+          # Keep the previously selected Workers Builds token, never create another token.
+          bt=(prod or {}).get("build_token_uuid") or preview.get("build_token_uuid")
+          if not isinstance(bt,str) or not re.fullmatch(r"[0-9a-f-]{36}",bt): fail("Existing build token UUID missing")
+          p={"production_settings":{
+              "root_directory":"life-os",
+              "build_command":"npm ci --ignore-scripts --no-audit --no-fund && npm run build:cloudflare",
+              "deploy_command":"exit 1",
+              "build_token_uuid":bt,
+              "environment_variables":{
+                  "NODE_VERSION":{"value":"24.12.0","is_secret":False},
+                  "SKIP_DEPENDENCY_INSTALL":{"value":"1","is_secret":False},
+                  "LIFE_OS_D1_DATABASE_ID":{"value":expected_db,"is_secret":True},
+                  "LIFE_OS_APPROVED_MIGRATIONS_SHA256":{"value":"536dc992d1b6f1a74a40915edb1cb7836e6a0f6984c062bbe42b82f96d0f3141","is_secret":False}
+              }},
+              "previews_enabled":False}
+          api(path,"Stage build configuration","PATCH",p)
+          new=api(path,"Verify staged configuration")
+          np=new.get("production_settings") or {}
+          if new.get("previews_enabled") is not False or np.get("deploy_command")!="exit 1" or np.get("root_directory")!="life-os" or np.get("build_command")!=p["production_settings"]["build_command"]:
+              fail("Staged settings verification failed; do not deploy")
+          ev=np.get("environment_variables") or {}
+          if not all(k in ev for k in p["production_settings"]["environment_variables"]): fail("Missing build variables after staging")
+          if ev["LIFE_OS_D1_DATABASE_ID"].get("is_secret") is not True: fail("D1 binding must be a build secret")
+          print("Configuration staged; deployment is locked with exit 1. No deployment triggered by this workflow. Review Cloudflare before enabling the actual deployment command.")
+          PY
