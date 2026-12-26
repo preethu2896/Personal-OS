@@ -26,7 +26,7 @@ jobs:
     steps:
       - name: Inspect or stage with deployment lock
         env:
-          SETUP_TOKEN: ${{ secrets.LIFE_OS_SETUP_TOKEN }}
+          SETUP_TOKEN: ${{ secrets.LIFE_OS_SECRET }}
           SETUP_ACCOUNT: ${{ secrets.LIFE_OS_SETUP_ACCOUNT }}
           SETUP_D1: ${{ secrets.LIFE_OS_SETUP_D1 }}
           SETUP_MODE: ${{ inputs.mode }}
