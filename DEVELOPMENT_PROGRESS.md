@@ -9,7 +9,7 @@ Snapshot: 2026-12-26. This is a continuity checkpoint, not full application acce
 - Before the first deployment, the migration inventory was verified through 0011 and read-only aggregate counts were captured privately. Post-deploy read-only count/history comparison and physical owner login/value check require owner confirmation. Never put exact personal record values in the repository.
 - Repository visibility is public, per the owner's decision to leave unchanged. No credential values were committed by the deployment changes. Temporary setup credential cleanup is a separate pending gate. No application design, feature or integration change in this checkpoint.
 
-## Next work in order
+- Handover checkpoint re-ran TypeScript, all 28 application tests and all five deployment guard tests; Training bundle rebuild unchanged. Markdown link check and diff whitespace check passed. No app/assets/migration changes and no checkpoint deployment was triggered. Temporary setup workflow removal is staged on the checkpoint; the existing main workflow remains until approval.\n\n## Next work in order
 
 1. Close deployment continuity/security verification, cleanup and owner-approved documentation merge.
 2. Obtain the owner's exact corrections and original design/requirement materials; review, implement and validate in separately approved checkpoints.
