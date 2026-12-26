@@ -32,7 +32,7 @@ Software feature evidence has independent implementation, local-test and product
 
 ## Deployment
 
-`wrangler.jsonc` contains a placeholder D1 ID. This source copy does not contain Cloudflare credentials or the production database identifier. Create or select your own free account resources and replace the placeholder before using Wrangler. No domain purchase or paid upgrade is required by the configuration.
+`wrangler.jsonc` contains a placeholder D1 ID. This source copy does not contain Cloudflare credentials or the production database identifier. For the existing deployment, use the owner-controlled [deployment procedure](DEPLOYMENT.md): CI generates a temporary configuration from a private build-time ID and validates the approved database migration fingerprint. Do not replace the placeholder in the public template or create new resources. No domain purchase or paid upgrade is required by the configuration.
 
 Apply ordered migrations once to the intended database, then deploy the Worker. Keep `src/`, `migrations/` and `web/` together. Wrangler publishes `web/` as assets. Never serve `local/`, `tests/`, environment files or credentials as public static content.
 

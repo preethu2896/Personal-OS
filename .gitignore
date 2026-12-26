@@ -17,3 +17,6 @@
 **/local/*.png
 **/local/verify*/
 .DS_Store
+
+# Private transient CI configuration (never commit)
+**/.wrangler.production.json

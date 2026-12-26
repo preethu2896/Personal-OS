@@ -8,7 +8,12 @@
   "scripts": {
     "test": "node --test --test-isolation=none tests/*.test.ts",
     "check": "tsc --noEmit && npm test",
-    "build:training": "esbuild src/training-domain.ts --bundle --format=esm --target=es2022 --minify --outfile=web/training-core.js"
+    "build:training": "esbuild src/training-domain.ts --bundle --format=esm --target=es2022 --minify --outfile=web/training-core.js",
+    "test:deployment": "node --test tests/production-config.test.mjs",
+    "build:cloudflare": "npm run build:training && git diff --exit-code -- web/training-core.js && npm run check && npm run test:deployment && node scripts/production-config.mjs validate",
+    "deploy:cloudflare": "node scripts/production-config.mjs deploy",
+    "deployment:fingerprint": "node scripts/production-config.mjs fingerprint",
+    "deployment:dry-run": "node scripts/production-config.mjs dry-run"
   },
   "dependencies": {
     "@simplewebauthn/browser": "^13.3.0",

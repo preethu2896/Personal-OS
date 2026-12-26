@@ -44,6 +44,6 @@ Advanced Training, complete Settings, the Windows desktop companion and live int
 
 This repository excludes credentials, Cloudflare authorization files, database copies, browser storage, private financial seed values, generated screenshots, PDFs and build outputs. Cloudflare identifiers in configuration are placeholders. The existing hosted deployment is separate and remains unchanged by this publication.
 
-No automatic deployment workflow is installed. Configure your own account and database identifiers deliberately before deploying. Never commit passwords, API tokens, session cookies or actual financial exports.
+See [the controlled deployment procedure](life-os/DEPLOYMENT.md) for configuring the existing Worker with Cloudflare Workers Builds. The source supports guarded CI, but automatic builds must remain disabled until the owner verifies production settings and approves enablement. Never commit passwords, API tokens, session cookies, production identifiers or actual financial exports.
 
 Advanced Training is documented in [life-os/TRAINING.md](life-os/TRAINING.md). For its responsive suite, start `node tests/browser-host.ts --devices` inside `life-os`, then run `python tests/training_ui.py` in another terminal. Run `python tests/training_conflicts.py` separately; it starts its own disposable server.

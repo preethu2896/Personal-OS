@@ -1,0 +1,66 @@
+# Life OS production deployment and continuity
+
+This is an owner-operated Cloudflare Workers Builds setup for the existing application. Source is public; live records, credentials, private bindings and account access are not. A Git checkpoint is not a database backup. Do not create a replacement Worker or database.
+
+## First configure and verify (builds disabled)
+
+1. In the existing Cloudflare account, open Workers & Pages → life-os-today → Settings → Builds. Confirm GitHub repository preethu2896/Personal-OS, production branch main, and Disable builds ON. Disable non-production/preview builds. Never connect a different Worker.
+2. In Settings → Bindings confirm `DB` points to the existing `life-os` D1 database; privately compare its full ID against D1's details. Verify worker name, entry point, assets binding and active deployment. Record current version ID, release time and any existing variables/secrets (names only). Compare available deployment receipt/commit and public assets with the reviewed source. A deployment version is not automatically a Git SHA.
+3. Verify the applied migration history and current schema on that same database read-only. Do not apply any migration just to set up Builds. Keep the actual D1 ID in Cloudflare's build-time environment, never in public source or a chat pasted to a public repo. Review the baseline owner record/device approval behavior without exporting personal rows.
+4. On a clean reviewed branch from main, run the local checks below. Merge only after owner approval and only while builds remain disabled for the initial setup. The owner must approve enabling production builds after reviewing the actual settings and test results. If enabling triggers a build immediately, treat it as the first production deployment.
+
+### Proposed Workers Builds settings
+
+- Root directory: `life-os`
+- Production branch: `main`
+- Preview/non-production builds: disabled
+- Disable builds: ON until explicitly approved
+- Build environment: `NODE_VERSION=24.12.0`; `SKIP_DEPENDENCY_INSTALL=1`
+- Build-time secret: `LIFE_OS_D1_DATABASE_ID` = privately verified existing database ID
+- Build-time variable: `LIFE_OS_APPROVED_MIGRATIONS_SHA256` = output of `npm run deployment:fingerprint` **only after** the matching applied migration inventory has been verified
+- Build command: `npm ci --ignore-scripts --no-audit --no-fund && npm run build:cloudflare`
+- Deploy command: `npm run deploy:cloudflare`
+
+These settings separate CI variables from runtime variables. Never copy runtime secrets to build settings. Check the automatically generated Workers Builds token is scoped to the owning account/Worker and can deploy with its existing D1 binding. Do not issue an unrestricted API token. Build root, actual token scope, bindings, and deployment status require dashboard verification.
+
+The build regenerates the checked-in Training browser bundle, fails if the tracked bundle is stale, runs TypeScript and existing automated tests, runs deployment guard tests, and validates the production config. The deploy command checks Workers Builds is on main, the checkout matches its reported Git SHA, and the migration fingerprint matches the approved value. It creates a transient ignored config in `life-os/` by substituting only the real D1 ID into the public template, uses the pinned installed Wrangler, and deletes the generated config afterward. The public template remains unusable with the placeholder. No migration command is in either CI command. Do not bypass the guards with a bare `wrangler deploy`.
+
+The template preserves `src/hosted.ts`, `web/` and `ASSETS`, `run_worker_first`, the compatibility date, workers.dev URL, disabled preview URLs and `keep_vars: true`. Runtime secrets are not part of source, and this procedure never deletes them. A changed dashboard binding/route or actual production template is a stop-and-review condition (Wrangler can update configuration on deploy).
+
+## Local/review workflow
+
+Use Node 24.12 or newer (CI pins 24.12.0). From the repo root:
+
+```sh
+cd life-os
+npm ci --ignore-scripts --no-audit --no-fund
+npm run build:training
+git diff --exit-code -- web/training-core.js
+npm run check
+npm run test:deployment
+npm run deployment:fingerprint
+npm run deployment:dry-run
+```
+
+The dry run uses a synthetic UUID; it bundles only, never touches production or verifies a live binding. A deliberately changed Training bundle must be committed with its matching source on an approved feature branch. The generic check does not run browser suites. See README and TRAINING.md for disposable local browser verification, which requires Python Playwright and Chromium. No synthetic data in production. The example migration fingerprint is not a live verification.
+
+## Migration procedure (separate owner-controlled operation)
+
+Never apply migrations per Git push. Before any schema work: leave builds disabled, confirm the account/Worker/database, inspect the reviewed diff against the applied inventory, test on a disposable local database, check backward compatibility and record the current Worker version. Verify a protected recovery option (e.g. current D1 Time Travel support/bookmark and, if approved, independent export in a quiet window). A synced database export does not capture unsent browser edits. An export can block other requests; do not export live records into public source or build logs.
+
+Only on explicit approval, use a Cloudflare-authorized operator environment and a **private** copy of the template with the actual verified binding in place. From the project, check `wrangler d1 migrations list life-os --remote --config <private-config>` (review pending names and applied history; do not run on the wrong account). Apply a reviewed set using `wrangler d1 migrations apply life-os --remote --config <private-config>` only when all pending migrations were approved; it applies the pending set, not just a filename. Re-list and verify expected schema and saved records with minimal read-only checks. Then update the build-time approved fingerprint to the reviewed schema, re-run checks, and seek release approval if applicable. Migration and deployment receipts are separate. Don't re-run old migrations, seed data or reset live D1. A rollback of Worker code is NOT a database rollback.
+
+## First deploy and rollback
+
+After authorization, enable builds, then trigger/observe one main build of the exact approved commit; do not manually deploy as a substitute for observing the Git-triggered build. Verify CI success and build SHA, new Worker version receiving 100% traffic, existing URL, D1 binding, variables/secrets, anonymous privacy response, owner access from the existing trusted browser and one known saved record read-only. Compare current data counts/metadata if a prior authorized baseline exists; do not read unnecessary personal data or invent verification.
+
+If a release is unsafe, disable builds to prevent further Git-triggered updates and use Worker → Deployments → prior recorded version → Rollback (or pinned Wrangler rollback under owner authority). Confirm prior traffic and bindings, then verify authentication and read-only app behavior; investigate/revert the code on main before re-enabling. Rollback can be blocked by incompatible bindings or schema; do not restore D1 automatically. D1 point-in-time restore overwrites data, requires separate approval, and is not a routine deploy rollback. Retention and plan must be verified for the actual account.
+
+## Checkpoints and permissions
+
+- Unfinished work belongs on `checkpoint/*` or feature branches. Push those branches to preserve code; previews stay disabled; the production script also rejects non-main builds. Never push unfinished code to main. Approve changes before merging into main; limit main write/merge access to the owner and authorized agents. Once Builds is enabled, a main push can deploy.
+- Keep secrets, production config, auth material, personal data and backups outside this public repository. Never revoke existing trusted browsers or reset the database to regain access on a new laptop.
+- GitHub repository write permission is needed for approved commits; Cloudflare dashboard access to the existing Worker, Builds, bindings and deployment history is needed for verification. D1 schema changes and device approval require separately authorized operator access. Do not share tokens or passwords in chat.
+- Workers Builds Free currently documents 3,000 build minutes/month, one concurrent build and 20-minute max build; account usage and actual runtime CPU/D1 quotas still need inspection. No paid upgrade is a requirement.
+
+Official references: [Build settings](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/), [branches](https://developers.cloudflare.com/workers/ci-cd/builds/build-branches/), [build image](https://developers.cloudflare.com/workers/ci-cd/builds/build-image/), [limits](https://developers.cloudflare.com/workers/ci-cd/builds/limits-and-pricing/), [Wrangler config](https://developers.cloudflare.com/workers/wrangler/configuration/), [D1 migrations](https://developers.cloudflare.com/d1/reference/migrations/), [rollbacks](https://developers.cloudflare.com/workers/versions-and-deployments/rollbacks/), [D1 recovery](https://developers.cloudflare.com/d1/reference/time-travel/).
