@@ -9,12 +9,12 @@ This is an owner-operated Cloudflare Workers Builds setup for the existing appli
 3. Verify the applied migration history and current schema on that same database read-only. Do not apply any migration just to set up Builds. Keep the actual D1 ID in Cloudflare's build-time environment, never in public source or a chat pasted to a public repo. Review the baseline owner record/device approval behavior without exporting personal rows.
 4. On a clean reviewed branch from main, run the local checks below. Merge only after owner approval and only while builds remain disabled for the initial setup. The owner must approve enabling production builds after reviewing the actual settings and test results. If enabling triggers a build immediately, treat it as the first production deployment.
 
-### Proposed Workers Builds settings
+### Verified configuration for Workers Builds
 
 - Root directory: `life-os`
 - Production branch: `main`
 - Preview/non-production builds: disabled
-- Disable builds: ON until explicitly approved
+- Disable builds: OFF during normal approved operation; ON during emergency stop or before changing production setup
 - Build environment: `NODE_VERSION=24.12.0`; `SKIP_DEPENDENCY_INSTALL=1`
 - Build-time secret: `LIFE_OS_D1_DATABASE_ID` = privately verified existing database ID
 - Build-time variable: `LIFE_OS_APPROVED_MIGRATIONS_SHA256` = output of `npm run deployment:fingerprint` **only after** the matching applied migration inventory has been verified
@@ -64,3 +64,7 @@ If a release is unsafe, disable builds to prevent further Git-triggered updates 
 - Workers Builds Free currently documents 3,000 build minutes/month, one concurrent build and 20-minute max build; account usage and actual runtime CPU/D1 quotas still need inspection. No paid upgrade is a requirement.
 
 Official references: [Build settings](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/), [branches](https://developers.cloudflare.com/workers/ci-cd/builds/build-branches/), [build image](https://developers.cloudflare.com/workers/ci-cd/builds/build-image/), [limits](https://developers.cloudflare.com/workers/ci-cd/builds/limits-and-pricing/), [Wrangler config](https://developers.cloudflare.com/workers/wrangler/configuration/), [D1 migrations](https://developers.cloudflare.com/d1/reference/migrations/), [rollbacks](https://developers.cloudflare.com/workers/versions-and-deployments/rollbacks/), [D1 recovery](https://developers.cloudflare.com/d1/reference/time-travel/).
+
+## Initial configuration commissioning (December 26, 2026)
+
+The existing repository and main branch were verified. Preview branch builds were disabled; the exact existing D1 binding, compatibility date, one runtime secret, deployed manual version and all eleven migration names were checked before activation. The guarded build passed TypeScript, 28 app tests, 5 deployment tests, deterministic Training bundle rebuild, and a Wrangler dry run. A temporary manual helper staged build configuration with a fail-closed deploy command. The owner subsequently enabled production builds and set the final deploy command shown above. This documentation-only commit is the first approved release trigger; its Cloudflare outcome must be verified separately. No app logic or migration was changed by this setup. Temporary inspection token and its repository secrets should be revoked/removed after commissioning; the Cloudflare-managed build token stays intact. Never reuse the temporary setup token as the deployment token.
