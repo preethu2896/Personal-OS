@@ -74,10 +74,27 @@ The exact Muse field compatibility is owner-reported. Secure header insertion, a
 - [x] Feasibility documentation preserved and feature branch created.
 - [x] Endpoint, fixed capability, credential separation, strict validation, non-personal audit/replay and rate safeguards implemented locally.
 - [x] Isolated endpoint/security tests: missing/invalid/disabled/expired/rotated credentials, bad verifier/payload/encoding/size/method/query, body cancellation, denied personal routes including owner-cookie combinations, concurrent rate/replay, redacted output and unchanged non-audit tables.
-- [ ] Full existing application/deployment regression suite and local overhead measurements finalized.
+- [x] Full application/security suite (45 tests), five deployment guards, viewer type check and guarded synthetic-binding dry run passed; local overhead measured.
 - [ ] Final tested GitHub checkpoint and owner approval to merge main.
 - [ ] Automatic production deployment verified after merge approval.
 - [ ] Production credential workflow separately approved and securely provisioned.
 - [ ] Actual Muse request and post-revocation denial verified.
 
-First implementation checkpoint next: full regressions, bundle/request overhead measurement, documentation review and feature push. Then request merge approval. Neither complete milestone acceptance nor production security/Muse compatibility is claimed from local tests alone.
+Implementation checkpoint `66c2822` was pushed after the five focused security tests. Final review adds the HTTPS assertion, measured overhead and full regression receipt; its exact commit is in Git history and the owner report. Next: owner approval to merge this reviewed feature. Neither complete milestone acceptance nor production security/Muse compatibility is claimed from local tests alone.
+
+
+## Final verification and measured overhead
+
+- `npm run check`: strict TypeScript and **45** application/domain/D1/asset/security tests passed. The five new connectivity tests cover the endpoint and every personal-route denial before database access. The additional explicit HTTP/426 assertion passed in the final focused run.
+- `npm run test:deployment`: **five** guard tests passed. `npm run test:exercise-types` passed. The guarded `deployment:dry-run` exited without deploying, using a synthetic database UUID. Fingerprint remains `536dc992d1b6f1a74a40915edb1cb7836e6a0f6984c062bbe42b82f96d0f3141`; migration 0011 remains latest. Existing deployment configuration/workflows were not edited.
+- Local browser suites passed: startup/retry; actual trusted-browser fixture renewal/Back/offline reopen/revocation; shared Today/offline/conflict sync; Health; Planner; Projects; Money; retrospective Training; actual model-only exercise playback/offline cache/disposal; Nutrition at 1440/390/320px. No production URLs or personal records were used. Intentional 503 lost-response and 409 stale-edit responses in fixture suites recovered as expected.
+- Identical esbuild flags versus main e9070b9: **+5,469 raw bytes / +1,667 gzip bytes**. Current guarded Wrangler dry run: **918.92 KiB raw / 153.06 KiB gzip**. The esbuild comparison and Wrangler packaging are different measurements, not interchangeable upload deltas.
+- Probe request/response bodies measured **121 / 187 UTF-8 bytes**, excluding HTTP headers. Fresh success: **one** audit-only D1 statement; replay: **two**, with no second record. In the measured sample, D1 reported at most **13 rows read / 2 rows written** (index accounting included); this is the sample result, not a universal bound.
+- Local Node/Miniflare timing, five warmups and twenty samples: **19.8 ms p50 / 23.6 ms p95 wall time**. Ordinary non-probe credential guard averaged **0.70 microseconds** locally and does no database work. These numbers are **not Cloudflare CPU**, actual Muse latency or physical-device measurements; Free CPU headroom still needs post-deployment telemetry. Machine-readable results and reproducible local scripts are in `docs/performance/MUSE-CONNECTIVITY.json` and `scripts/measure-muse-connectivity.*`.
+- No dependency, migration, paid service, replacement Worker/database, background job or frontend change. Expected incremental cost target: **₹0 within existing Free quotas**, not an audited billing guarantee. Probe audit/index writes count toward D1 usage. Initial 60-minute credential lifetime limits the proof window; authorization remains absent until separately approved provisioning.
+
+## Acceptance state at handoff
+
+Implemented locally: yes. Automated security/regression checks: passed. Feature checkpoints: pushed (final hash in owner report). Production deployment: **not attempted / awaiting merge approval**. Production credential: **not created or provisioned**. Real Muse request, secure header insertion and production unauthorized-data denial: **not yet physically verified**; only isolated boundary tests passed. Overall milestone acceptance remains pending these later stages. There is no outstanding local test failure, and no claim of a live connection.
+
+Exact next action: approve or request changes to the feature branch. After approved merge, verify the existing automatic Cloudflare deployment first. Only then request separate approval for the precise secure credential generation/verifier handoff and production provisioning workflow, followed by the owner's real Muse test. Do not paste a token into chat or start Gmail/Health/Nutrition/general assistant work.

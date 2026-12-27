@@ -67,3 +67,8 @@ python tests/training_ui.py --host
 ```
 
 Run browser suites sequentially. They start or use port 4567 with disposable databases and isolated fixtures. `tests/training_ui.py --host` starts its own server; without the flag, start `node tests/browser-host.ts --devices` separately. Physical-device verification remains pending.
+
+
+## Restricted Muse connectivity proof (Phase 5.6.1A)
+
+The feature branch adds only `POST /api/muse/connectivity`, disabled until a separately approved verifier secret is provisioned. Its reserved Bearer credential family is denied on all personal/owner/Training/Nutrition routes. It uses existing non-personal audit metadata, not personal records or new schema. See [setup/security/acceptance receipt](docs/PHASE-5.6.1A-MUSE-CONNECTIVITY.md). Local verification is not a real Muse connection; main merge, automatic release and production credential setup remain separate gates.

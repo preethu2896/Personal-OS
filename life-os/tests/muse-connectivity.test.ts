@@ -156,6 +156,17 @@ test("strict payload, operation, content type, query and streaming byte limits; 
       now,
       new ConnectivityAttemptLimit(),
     );
+  assert.equal(
+    (
+      await call(
+        new Request("http://test.invalid" + connectivityPath, {
+          method: "POST",
+          headers: { Authorization: "Bearer " + token },
+        }),
+      )
+    ).status,
+    426,
+  );
   for (const body of [
     {
       operation: "tasks.read",

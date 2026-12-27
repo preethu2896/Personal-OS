@@ -1,0 +1,43 @@
+{
+  "implementationCheckpoint": "66c2822",
+  "scope": "Isolated local measurement; no production account/credential/records; edge CPU and actual Muse network latency unverified",
+  "bundle": {
+    "method": "Same esbuild flags for e9070b9 and current Worker entry; not actual uploaded Wrangler bytes or edge CPU",
+    "baseline": "e9070b9",
+    "before": {
+      "rawBytes": 913953,
+      "gzipBytes": 149334
+    },
+    "after": {
+      "rawBytes": 919422,
+      "gzipBytes": 151001
+    },
+    "delta": {
+      "rawBytes": 5469,
+      "gzipBytes": 1667
+    }
+  },
+  "requests": {
+    "method": "Node 24 + local Miniflare D1; 5 warmup/20 fresh samples; test clock advances; NOT Cloudflare CPU or Muse/physical network timing",
+    "sampleCount": 20,
+    "wallMilliseconds": {
+      "p50": 19.786936999999853,
+      "p95": 23.594036000000415
+    },
+    "requestBodyBytes": 121,
+    "responseBodyBytes": 187,
+    "newProbeStatements": 1,
+    "replayProbeStatements": 2,
+    "newProbeD1Metadata": {
+      "rowsReadMax": 13,
+      "rowsWrittenMax": 2
+    },
+    "ordinaryRequestGuardMeanMicroseconds": 0.7045681599999989
+  },
+  "wranglerDryRun": {
+    "method": "Guarded local deployment:dry-run with synthetic D1 UUID; no deployment/account/migration",
+    "totalUploadKiB": 918.92,
+    "gzipKiB": 153.06,
+    "staticAssetFilesRead": 425
+  }
+}

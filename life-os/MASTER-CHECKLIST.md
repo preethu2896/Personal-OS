@@ -82,7 +82,7 @@ This phase supersedes the earlier general push-and-merge instruction: **checkpoi
 - [x] Audit existing assistant routes: generic scaffold is not mounted; Training handler exists; Nutrition authorization remains disabled; broad page control is incomplete.
 - [x] Record conditional hybrid provider decisions, provenance/dedup/security rules and physical-test plan in docs/PHASE-5.6.0-MUSE-FEASIBILITY.md.
 - [ ] Confirm installed Muse version and Custom Connector transport/auth/data-type metadata without record values.
-- [ ] Owner approval of feasibility report and exact Phase 5.6.1 scope.
+- [x] Owner approved feasibility and the connectivity-only Phase 5.6.1A implementation scope.
 - [ ] Approved isolated no-personal-data connectivity/authorization/schedule/revocation proof.
 - [ ] Separately approved Gmail/Health/MFP account/device tests; reliable automatic synchronization remains unverified.
 - [ ] Source-specific direct integration proposal only where Muse is inadequate; Dodo stays direct and required for Zipora at full launch.
@@ -96,10 +96,12 @@ Owner approved feasibility and implementation of a connectivity-only proof. This
 - [x] Owner confirms Muse custom HTTP API with api_key/bearer_header and Secure Vault; exact request compatibility still needs live proof.
 - [x] Implement one HTTPS/JSON probe, fixed connectivity-only scope, verifier-secret separation and early denial on all other routes.
 - [x] Isolated security tests prove strict validation, denied personal access, atomic rate/replay and no non-audit table changes.
-- [ ] Complete existing regressions and measured bundle/local request overhead.
+- [x] Complete 45 application/security tests, five deployment guards, local browser regressions, bundle dry run and measured request overhead.
 - [ ] Push final reviewed feature checkpoint; obtain owner merge approval.
 - [ ] Verify automatic deployment after approval; no manual deploy/migration.
 - [ ] Obtain separate production credential approval; finalize secure generator/hash-only operator workflow and vault setup.
 - [ ] Verify a real Muse request, response/audit correlation, expired/revoked denial; never infer this from fixtures.
 
 Exact next step: finish local checks and push the feature branch for review. Scope, setup and remaining gates: docs/PHASE-5.6.1A-MUSE-CONNECTIVITY.md.
+
+Connectivity implementation checkpoint 66c2822 is pushed. Final local security suite passes, including explicit HTTPS rejection; all personal/auth/financial tables remained unchanged in isolated tests. Performance receipt: docs/performance/MUSE-CONNECTIVITY.json. Exact next step: owner merge approval; deployment and credential/live-Muse proof remain distinct pending stages. No production/account actions occurred.
