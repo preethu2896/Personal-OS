@@ -25,7 +25,7 @@
 
 ## Review checkpoint
 
-Milestones are preserved on feature/training-retrospective-3d: ed2520f (continuity), 30f2027 (retrospective/subset), f15dbf9 (real rendering/API/lifecycle), followed by the final review checkpoint. The final GitHub branch head is recorded in the review reply and Git log.
+Milestones are preserved on feature/training-retrospective-3d: ed2520f (continuity), 30f2027 (retrospective/subset), f15dbf9 (real rendering/API/lifecycle), followed by the final review checkpoint. Reviewed implementation commit: 43ea726f7fc5e76167b0fe2f462868fbd3adad50. The final documentation receipt is in docs/PHASE-5.5B.1-REVIEW.md; its branch-head hash is recorded in the review reply and Git log.
 
 - [x] 33 application/domain/asset tests, 5 deployment guard tests, viewer type checks and guarded dry run passed.
 - [x] All 105 selected motions rendered through WebGL; controls, fallback, disposal and cached offline use passed at 1440/390/320px.
