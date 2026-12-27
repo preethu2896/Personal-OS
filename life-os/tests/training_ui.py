@@ -1,6 +1,10 @@
 """Isolated D1 fixtures only. Run tests/browser-host.ts --devices first."""
 from playwright.sync_api import sync_playwright,expect
-import json,sys,time
+import json,sys,time,subprocess,atexit
+if "--host" in sys.argv:
+ host=subprocess.Popen(["node","tests/browser-host.ts","--devices"],stdout=subprocess.PIPE,text=True)
+ assert host.stdout.readline().strip()=="Ready"
+ atexit.register(lambda:(host.terminate(),host.wait(timeout=10)))
 base='http://localhost:4567/'
 errors=[]
 def profile(browser,w,key):

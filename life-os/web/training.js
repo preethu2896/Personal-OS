@@ -76,7 +76,7 @@ export function createTraining(api, root) {
         opened = null;
         tab = "Dashboard";
       }
-      render();
+      render(true);
     });
     chain = job.catch(() => {});
     return job;
@@ -98,7 +98,7 @@ export function createTraining(api, root) {
       { ...history.state, trainingTab: t, trainingSession: opened },
       "",
     );
-    render();
+    render(true);
   }
   const section = (title, body, actions = "") =>
     `<section class=tr-card><div class=tr-heading><h2>${title}</h2><div class=tr-actions>${actions}</div></div>${body}</section>`;
@@ -208,7 +208,7 @@ export function createTraining(api, root) {
                 : def.mode === "distance"
                   ? ["distance", "seconds"]
                   : ["weight", "reps"];
-          return `<article class=tr-exercise><div class=tr-heading><div><h3>${i + 1}. ${esc(def.name)}</h3><small>${esc(previous({ exerciseId: ex.exerciseId }, session))}</small></div><div class=tr-actions>${button("3D & details", "completedDemo:" + i)}${button("↑", "completedUp:" + i)}${button("↓", "completedDown:" + i)}${button("Remove", "completedRemove:" + i)}</div></div>${ex.sets.map((s, j) => `<fieldset class=tr-completed-set><legend>Set ${j + 1}${ex.targets?.[j] ? " · Target " + [ex.targets[j].weight != null ? ex.targets[j].weight + " kg" : "", ex.targets[j].reps != null ? ex.targets[j].reps + " reps" : ""].filter(Boolean).join(" × ") : ""}</legend><div class=tr-completed-values>${columns.map((k) => `<label>${k === "weight" ? (def.mode === "assisted" ? "Assistance · kg" : def.mode === "bodyweight" ? "Added kg · optional" : "Weight · kg") : k === "distance" ? "Distance · metres" : k === "seconds" ? "Duration · seconds" : "Repetitions"}<input data-draft="set:${i}:${j}-${k}" aria-label="Exercise ${i + 1} set ${j + 1} ${k}" type=number inputmode=decimal min=0 step=${k === "weight" ? "0.5" : "1"} value="${s[k] ?? ""}"></label>`).join("")}<label>Type<select data-draft="set:${i}:${j}-kind">${["working", "warmup", "drop", "failure"].map((k) => `<option ${s.kind === k ? "selected" : ""}>${k}</option>`).join("")}</select></label><label>State<select data-draft="set:${i}:${j}-state"><option ${s.state === "complete" ? "selected" : ""}>complete</option><option ${s.state === "skipped" ? "selected" : ""}>skipped</option></select></label></div>${button("Remove set", "completedRemoveSet:" + i + ":" + j)}</fieldset>`).join("")}<div class=tr-actions>${button("Add set", "completedSet:" + i)}</div><label>Exercise notes · optional<textarea data-draft="note:${i}" maxlength=2000>${esc(ex.notes)}</textarea></label></article>`;
+          return `<article class=tr-exercise><div class=tr-heading><div><h3>${i + 1}. ${esc(def.name)}</h3><small>${esc(previous({ exerciseId: ex.exerciseId }, session))}</small></div><div class=tr-actions>${button("3D & details", "completedDemo:" + i)}${button("↑", "completedUp:" + i)}${button("↓", "completedDown:" + i)}${button("Remove", "completedRemove:" + i)}</div></div>${ex.sets.map((s, j) => `<fieldset class=tr-completed-set><legend>Set ${j + 1}${ex.targets?.[j] ? " · " + (ex.referenceLabel ?? "Target") + " " + [ex.targets[j].weight != null ? ex.targets[j].weight + " kg" : "", ex.targets[j].reps != null ? ex.targets[j].reps + " reps" : ""].filter(Boolean).join(" × ") : ""}</legend><div class=tr-completed-values>${columns.map((k) => `<label>${k === "weight" ? (def.mode === "assisted" ? "Assistance · kg" : def.mode === "bodyweight" ? "Added kg · optional" : "Weight · kg") : k === "distance" ? "Distance · metres" : k === "seconds" ? "Duration · seconds" : "Repetitions"}<input data-draft="set:${i}:${j}-${k}" aria-label="Exercise ${i + 1} set ${j + 1} ${k}" type=number inputmode=decimal min=0 step=${k === "weight" ? "0.5" : "1"} value="${s[k] ?? ""}"></label>`).join("")}<label>Type<select data-draft="set:${i}:${j}-kind">${["working", "warmup", "drop", "failure"].map((k) => `<option ${s.kind === k ? "selected" : ""}>${k}</option>`).join("")}</select></label><label>State<select data-draft="set:${i}:${j}-state"><option ${s.state === "complete" ? "selected" : ""}>complete</option><option ${s.state === "skipped" ? "selected" : ""}>skipped</option></select></label></div>${button("Remove set", "completedRemoveSet:" + i + ":" + j)}</fieldset>`).join("")}<div class=tr-actions>${button("Add set", "completedSet:" + i)}</div><label>Exercise notes · optional<textarea data-draft="note:${i}" maxlength=2000>${esc(ex.notes)}</textarea></label></article>`;
         })
         .join("") ||
       empty(
@@ -300,7 +300,7 @@ export function createTraining(api, root) {
       routines()
         .map(
           (r) =>
-            `<div class=tr-list><div><b>${sessionName(r)}</b><small>${esc(r.entry.split)} · ${r.entry.exercises.length} exercises</small></div><div class=tr-actions>${button("Edit", "routine:" + r.id)}${button("Start", "routineStart:" + r.id, "soft")}${button("⋯", "routineMenu:" + r.id)}</div></div>`,
+            `<div class=tr-list><div><b>${sessionName(r)}</b><small>${esc(r.entry.split)} · ${r.entry.exercises.length} exercises</small></div><div class=tr-actions>${button("Edit", "routine:" + r.id)}${button("Log workout", "completedRoutineLog:" + r.id, "soft")}${button("⋯", "routineMenu:" + r.id)}</div></div>`,
         )
         .join("") ||
       empty(
@@ -376,7 +376,7 @@ export function createTraining(api, root) {
       complete = sessionSets(rows(), r.id).filter(
         (s) => s.entry.state === "complete",
       ).length;
-    return `<section class=tr-session><div class=tr-heading><div><span class=eyebrow>${historical ? "SAVED WORKOUT" : e.status.toUpperCase() + " WORKOUT"}</span><h2>${sessionName(r)}</h2><p>${sessionDay(r)} · <span ${e.mode === "retrospective" ? "" : 'data-duration="' + r.id + '"'}>${clock(sessionDuration(e))}</span> · ${complete} completed sets</p></div><div class=tr-actions>${button("Notes", "notes:" + r.id)}${historical ? button("Correct date & name", "correct:" + r.id) : button(e.status === "paused" ? "Resume" : "Pause", (e.status === "paused" ? "resume:" : "pause:") + r.id)}${!historical ? button("Minimize", "dashboard") : ""}</div></div>${!historical ? restPanel(r) : ""}${e.notes ? `<p>${esc(e.notes)}</p>` : ""}${e.exercises.map((ex, i) => exerciseCard(r, ex, i, historical)).join("") || empty("Choose your first exercise. No sets have been recorded.")}<div class=tr-actions>${button("Add exercise", "addExercise:" + r.id, "soft")}${historical ? button("Repeat workout", "repeat:" + r.id) + button("Save as routine", "saveRoutine:" + r.id) : button("Finish workout", "finish:" + r.id, "primary") + button("Discard", "discard:" + r.id, "danger")}</div></section>`;
+    return `<section class=tr-session><div class=tr-heading><div><span class=eyebrow>${historical ? "SAVED WORKOUT" : e.status.toUpperCase() + " WORKOUT"}</span><h2>${sessionName(r)}</h2><p>${sessionDay(r)} · <span ${e.mode === "retrospective" ? "" : 'data-duration="' + r.id + '"'}>${clock(sessionDuration(e))}</span> · ${complete} completed sets</p></div><div class=tr-actions>${button("Notes", "notes:" + r.id)}${historical ? button("Correct date & name", "correct:" + r.id) : button(e.status === "paused" ? "Resume" : "Pause", (e.status === "paused" ? "resume:" : "pause:") + r.id)}${!historical ? button("Minimize", "dashboard") : ""}</div></div>${!historical ? restPanel(r) : ""}${e.notes ? `<p>${esc(e.notes)}</p>` : ""}${e.exercises.map((ex, i) => exerciseCard(r, ex, i, historical)).join("") || empty("Choose your first exercise. No sets have been recorded.")}<div class=tr-actions>${button("Add exercise", "addExercise:" + r.id, "soft")}${historical ? button("Log similar workout", "completedRepeat:" + r.id) + button("Save as routine", "saveRoutine:" + r.id) : button("Finish workout", "finish:" + r.id, "primary") + button("Discard", "discard:" + r.id, "danger")}</div></section>`;
   }
   function previous(ex, session) {
     const history = trainingAnalytics(rows()).history.filter(
@@ -542,9 +542,17 @@ export function createTraining(api, root) {
       )
     );
   }
-  function render() {
+  function render(force = false) {
     const el = host();
     if (!el) return;
+    // A remote sync must not rebuild a locally edited form or dismiss the mobile keyboard.
+    if (
+      !force &&
+      tab === "Log workout" &&
+      el.querySelector(".tr-completed") &&
+      !draftSaving
+    )
+      return;
     liveExpanded = el.querySelector(".tr-live-options")?.open ?? liveExpanded;
     const focused = root.activeElement,
       key = focused?.dataset.key,
@@ -576,15 +584,15 @@ export function createTraining(api, root) {
         else send(op);
       } else if (t.id === "trEquipment") {
         equipment = t.value;
-        render();
+        render(true);
       } else if (t.id === "trGroup") {
         group = t.value;
-        render();
+        render(true);
       }
     };
     el.querySelector("#trSearch")?.addEventListener("input", (e) => {
       query = e.target.value;
-      render();
+      render(true);
       const f = el.querySelector("#trSearch");
       f.focus();
       f.setSelectionRange(query.length, query.length);
@@ -956,6 +964,55 @@ export function createTraining(api, root) {
     );
   }
   function act(command) {
+    if (
+      command.startsWith("completedRoutineLog:") ||
+      command.startsWith("completedRepeat:")
+    ) {
+      const [action, id] = command.split(":");
+      void loadCompleted().then(() => {
+        if (!completedDraft) return;
+        const apply = async () => {
+          const record = state().byId.get(id);
+          completedDraft.name = record.entry.name;
+          completedDraft.exercises = record.entry.exercises
+            .map((e) => {
+              const sets =
+                action === "completedRepeat"
+                  ? sessionSets(rows(), id, e.slotId)
+                      .filter((s) => s.entry.state === "complete")
+                      .map((s) => s.entry)
+                  : e.sets;
+              return {
+                key: crypto.randomUUID(),
+                exerciseId: e.exerciseId,
+                notes: e.notes,
+                referenceLabel:
+                  action === "completedRepeat" ? "Previous" : "Target",
+                targets: sets,
+                sets: sets.map(() => ({
+                  ...emptyPrescription(),
+                  state: "complete",
+                })),
+              };
+            })
+            .filter((e) => e.sets.length);
+          await persistCompleted();
+          render(true);
+        };
+        if (completedDraft.exercises.length)
+          api.modal(
+            "Replace workout draft?",
+            empty(
+              "This replaces the exercises in this device’s draft. Saved workouts remain unchanged.",
+            ),
+            "Replace draft",
+            apply,
+          );
+        else void apply().catch(fail);
+      });
+      return;
+    }
+
     if (command === "completedLog") {
       void loadCompleted();
       return;
@@ -991,7 +1048,7 @@ export function createTraining(api, root) {
         });
         await persistCompleted();
         api.dismiss();
-        render();
+        render(true);
       });
       return;
     }
@@ -1024,7 +1081,7 @@ export function createTraining(api, root) {
             })),
           }));
           await persistCompleted();
-          render();
+          render(true);
         },
       );
       return;
@@ -1057,7 +1114,9 @@ export function createTraining(api, root) {
           e,
           completedDraft.exercises[i + 1],
         ];
-      void persistCompleted().then(render).catch(fail);
+      void persistCompleted()
+        .then(() => render(true))
+        .catch(fail);
       return;
     }
 
@@ -1081,7 +1140,10 @@ export function createTraining(api, root) {
       opened = null;
       return switchTab("Workout");
     }
-    if (a === "routineStart") return start(id);
+    if (a === "routineStart") {
+      api.dismiss();
+      return start(id);
+    }
     if (a === "repeat") return start(null, id);
     if (a === "newRoutine") return routineEditor();
     if (a === "routine") return routineEditor(id);
@@ -1094,6 +1156,7 @@ export function createTraining(api, root) {
       api.modal(
         "Routine actions",
         "<div id=trRoutineMenu>" +
+          button("Track live · optional", "routineStart:" + id) +
           button("Duplicate", "duplicate:" + id) +
           button("Delete routine", "deleteRoutine:" + id, "danger") +
           "</div>",

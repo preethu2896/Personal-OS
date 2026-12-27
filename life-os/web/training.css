@@ -700,3 +700,19 @@ dialog [name="secondary"] {
 .tr-live-options .tr-banner {
   margin-top: 10px;
 }
+@media (max-width: 600px) {
+  .tr-completed .tr-exercise .tr-heading {
+    display: block;
+  }
+  .tr-completed .tr-exercise .tr-heading > div:first-child {
+    width: 100%;
+  }
+  .tr-completed .tr-exercise .tr-heading .tr-actions {
+    margin-top: 12px;
+  }
+  .tr-completed .tr-exercise .tr-heading h3 {
+    overflow-wrap: normal;
+    word-break: normal;
+    line-height: 1.4;
+  }
+}

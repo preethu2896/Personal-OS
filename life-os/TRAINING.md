@@ -1,3 +1,17 @@
+# Training — retrospective-first workflow
+
+Phase 5.5B.1 makes **Log completed workout** primary: actual workout date, saved routine or custom exercise list, individual actual sets and notes, and optional duration. Live tracking is an optional collapsed mode. Saved routine and similar-workout actions create a draft with blank actual values; previous targets/performance are labelled references rather than copied as new performance.
+
+The draft is revision-checked in the existing browser IndexedDB metadata store. It survives reloads on that device. Saving creates one completed session and its sets atomically through the existing outbox, receipts, revision checks and D1 records. Drafts are device-local until saved; server-verified synced workouts are shared across devices. Historical corrections use confirmations and recalculate analytics.
+
+Retrospective records use `mode: retrospective`, an explicit workout date, null start/end times and optional duration. Unknown duration remains null, not zero. Existing live sessions retain their original timestamps. No SQL migration is required. On an eventual approved rollout, refresh/update clients before recording this new format; legacy client/Worker builds predating it may not display null-timestamp sessions correctly. Do not restore the database as a code rollback.
+
+Muse uses the same strict services. `workout.record` accepts `{name,date,durationMinutes,notes,exercises:[{exerciseId,notes,sets:[...actual set fields,state]}]}`; optional `id` supports a stable caller-provided workout ID. `workout.correct` updates the historical date/name/notes/duration with confirmation. Existing set/exercise/routine operations remain supported. `GET /api/muse/training?resource=exercise&exerciseId=...` retrieves instructions; analytics/history can be filtered by exerciseId. Analytics-only grants do not expose full session notes. No live key or Muse connection is created by these changes.
+
+See [docs/EXERCISE-INTEGRATION.md](docs/EXERCISE-INTEGRATION.md) for the separate 105-reference demonstration viewer, licences, mapping, loading and measured limitations. Run `npm run build:training`, `npm run build:exercise`, `npm run check`, `npm run test:exercise-types` and the deployment guard tests. Browser suites use disposable local D1, never production.
+
+The previous live-tracking architecture and acceptance details follow for continuity.
+
 # Advanced Training — implementation and acceptance
 
 ## Shared records

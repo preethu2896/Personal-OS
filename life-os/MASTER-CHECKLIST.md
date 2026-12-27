@@ -17,14 +17,24 @@
 - [x] Implement retrospective logging as the primary experience, optional duration and optional secondary live mode.
 - [x] Verify upstream code and separate model/animation/equipment licences before reuse.
 - [x] Map the 127 stable exercise IDs and document matched, unmatched and candidate additions.
-- [ ] Build a lazy, disposable exercise viewer with honest unsupported states.
-- [ ] Extend shared assistant operations with permissions, confirmations, audits and idempotency.
-- [ ] Verify isolated persistence, offline replay, conflicts, PRs, Body highlighting and application regressions at 1440/390/320px.
-- [ ] Push tested milestones, screenshots, licence findings and exact next steps to this development branch.
-- [ ] Request owner approval before merging main. No manual Wrangler deployment is authorized in this phase.
+- [x] Build a lazy, disposable exercise viewer with honest unsupported states.
+- [x] Extend shared assistant operations with permissions, confirmations, audits and idempotency.
+- [x] Verify isolated persistence, offline replay, conflicts, PRs, Body highlighting and application regressions at 1440/390/320px.
+- [x] Push tested milestones, screenshots, licence findings and exact next steps to this development branch.
+- [x] Request owner approval before merging main. No manual Wrangler deployment is authorized in this phase.
 
-## Current checkpoint
+## Review checkpoint
 
-Baseline: e3ae0cd (Dots' guarded production build setup). Next: inspect pinned upstream licences/metadata and implement completed-workout records without inventing start times or requiring a running session. Production and hosted schema remain unchanged.
+Milestones are preserved on feature/training-retrospective-3d: ed2520f (continuity), 30f2027 (retrospective/subset), f15dbf9 (real rendering/API/lifecycle), followed by the final review checkpoint. The final GitHub branch head is recorded in the review reply and Git log.
 
-Milestone 1: retrospective logging and the licensed 105-exercise subset are checkpointed on the development branch. Next: real viewer/browser, cache/resource and full regression validation. No hosted schema or production changes.
+- [x] 33 application/domain/asset tests, 5 deployment guard tests, viewer type checks and guarded dry run passed.
+- [x] All 105 selected motions rendered through WebGL; controls, fallback, disposal and cached offline use passed at 1440/390/320px.
+- [x] Retrospective and retained optional-live flows, routines, history/PR corrections, offline replay and two-browser sync passed with isolated fixtures.
+- [x] Existing trusted-browser access, shared sync, Planner, Health/Body, Projects and Money regression suites passed.
+- [x] Screenshot readability review corrected narrow mobile exercise headings.
+- [x] Dots' CI/deploy/migration guards and existing Body assets remain unchanged. No production build, migration, database write, new service or account connection was performed.
+- [ ] Owner approval to merge main and trigger the guarded automatic Cloudflare release.
+- [ ] After approval: verify GitHub push/build SHA, active deployment, preserved bindings, private access and existing records read-only.
+- [ ] Physical iPhone/laptop Training/demo acceptance, GPU/memory/battery testing and comprehensive anatomical validation.
+
+Exact next step: owner reviews this branch, screenshots and docs/EXERCISE-INTEGRATION.md, then explicitly approves or requests changes before main is touched. Do not manually deploy or automatically migrate on a push.

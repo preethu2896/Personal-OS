@@ -33,3 +33,14 @@ Previous pushed implementation checkpoint: 30f2027. All 105 selected clips now p
 Measured in Chromium with software SwiftShader, not a physical GPU: all 105 rendered in 45.15 seconds; the bench-press sample produced 6.84 animation geometry updates/second over 3.216 seconds. This does not certify mobile performance or presentation FPS. Reported JS heap after the stress sequence was 58,353,406 bytes, not total/GPU memory. One cold bench reference requested 8 files totalling approximately 2.94 MB; warm loads reused local cached assets. Full raw measurements are in docs/performance. Cache has a 32 MiB bound and only contains versioned reference assets, never personal records. The renderer is paused by default, capped at 30 updates/second and DPR 1.5; it releases its WebGL context on close and stops on hiding.
 
 Exact next step: finish the sequential legacy Training/auth/Planner/Health/Projects/Money regressions, capture final isolated screenshots, update the master checklist and push the review checkpoint. No production build, migration, account connection or merge was performed.
+
+
+## Final review preparation
+
+Full sequential browser regression results: retrospective logger/routine entry, retained optional live workouts, concurrent offline starts, trusted-browser direct access/renewal/revocation, shared sync, Planner, Health including actual Body highlights, Projects and Money passed. The optional-live runner initially lacked its local server; --host was added and the properly hosted run passed. Viewport overflow checks alone missed a narrow exercise title, which visual screenshot review corrected by placing mobile actions below the title; the 390/320px layout was rechecked.
+
+Routine and repeat actions now enter the completed-workout draft with blank actual sets. Live starts are explicitly secondary. The logger does not rebuild focused draft inputs during unrelated synchronization. No old workouts or exercise IDs are rewritten. Unknown retrospective start/end times and PR point times remain null.
+
+Guarded packaging dry-run passed with a synthetic binding; this was not a deployment. Dots' workflow, production-config script, runbook and migration files are unchanged. Main remains e3ae0cd; non-production branch checks show no Cloudflare build. Production release verification is intentionally pending merge approval.
+
+Review assets: docs/screenshots/phase-5.5b1. Exact next step: review and approve merging the verified development branch. Only after approval, merge main and observe the automatic build/deploy; do not substitute a manual Wrangler deployment.

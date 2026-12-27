@@ -49,3 +49,21 @@ Dodo for Zipora and the restricted Muse data API remain full-launch requirements
 ## Advanced Training
 
 Health → Training now uses shared D1 records, offline set logging, routines, schedules, history corrections, actual analytics and the existing anatomy map. Training remains paused until explicitly restarted. See [TRAINING.md](TRAINING.md) for record rules, the restricted assistant operation contract, confirmation flow and pending physical-device/integration acceptance work. No Muse credentials or connections are created by the migration.
+
+
+## Phase 5.5B.1 review branch
+
+Retrospective logging is primary; live tracking is optional. The separate, licensed 3D exercise viewer is lazy-loaded and does not replace Body anatomy. See MASTER-CHECKLIST.md, PHASE-5.5B.1.md and docs/EXERCISE-INTEGRATION.md. The development branch must be approved before merging main, which automatically deploys. Follow DEPLOYMENT.md; do not use manual Wrangler deployment or automatic migrations.
+
+Additional local verification:
+
+```sh
+npm run build:exercise
+npm run test:exercise-types
+python tests/retrospective.py
+python tests/exercise_viewer.py
+python tests/exercise_render_all.py
+python tests/training_ui.py --host
+```
+
+Run browser suites sequentially. They start or use port 4567 with disposable databases and isolated fixtures. `tests/training_ui.py --host` starts its own server; without the flag, start `node tests/browser-host.ts --devices` separately. Physical-device verification remains pending.
