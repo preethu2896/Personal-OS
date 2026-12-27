@@ -34,7 +34,7 @@ Milestones are preserved on feature/training-retrospective-3d: ed2520f (continui
 - [x] Screenshot readability review corrected narrow mobile exercise headings.
 - [x] Dots' CI/deploy/migration guards and existing Body assets remain unchanged. No production build, migration, database write, new service or account connection was performed.
 - [x] Owner approval to merge main and trigger the guarded automatic Cloudflare release.
-- [ ] After approval: verify GitHub push/build SHA, active deployment, preserved bindings, private access and existing records read-only.
+- [x] After approval: verify GitHub push/build SHA, active deployment, preserved bindings, private access and existing records read-only.
 - [ ] Physical iPhone/laptop Training/demo acceptance, GPU/memory/battery testing and comprehensive anatomical validation.
 
 Exact next step: owner reviews this branch, screenshots and docs/EXERCISE-INTEGRATION.md, then explicitly approves or requests changes before main is touched. Do not manually deploy or automatically migrate on a push.
@@ -42,3 +42,5 @@ Exact next step: owner reviews this branch, screenshots and docs/EXERCISE-INTEGR
 Owner refinement: removed the exercise viewer toolbar/status/footer entirely from the ready view. The model remains interactive; required licences remain bundled. Model-only desktop/mobile verification and asset/bundle checks passed. Next: owner review/merge approval; no main or production change.
 
 Owner explicitly approved merging and deploying the reviewed branch. Approved code checkpoint: a6cdc52517c5792a8d1ee17a6e9389b93e56ba71. Next: push the approved fast-forward merge to main and verify automatic Cloudflare build/deployment, unchanged binding and saved records. No migration is required.
+
+Verified release: main 469b6fe1f34b86f621d64142ac31bc5989fef168, automatic Cloudflare build 9b3662c1-7a82-4e7d-a36d-a29d2b611971 succeeded, active version b494574e-712f-4ef6-b709-a6c5185e6ea6 at 100% traffic. Live 390px owner access/refresh and the model-only viewer passed read-only verification. Existing D1 binding, record aggregates and 11 migrations are unchanged. Next: owner reopens the mobile app and performs physical-device acceptance with real records.
