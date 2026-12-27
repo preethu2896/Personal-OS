@@ -49,12 +49,12 @@ Verified release: main 469b6fe1f34b86f621d64142ac31bc5989fef168, automatic Cloud
 
 - [x] Inspect clean local state, fetch latest main, preserve Training release receipt and review deployment runbook.
 - [x] Create feature/nutrition-improvements; no production changes or live account connections.
-- [ ] Verify current official MyFitnessPal/Apple Health/Shortcuts capabilities and limitations.
-- [ ] Implement shared optional-nutrient records, targets, source selection, totals and import contracts.
-- [ ] Implement Fueling categories, dates, trends/history, quick manual logging/edit/delete and reusable meals.
-- [ ] Share authoritative totals/targets with Today; preserve old meals and unknown values.
-- [ ] Prepare denied-by-default Muse permissions and shared operations without live connectivity.
+- [x] Verify current official MyFitnessPal/Apple Health/Shortcuts capabilities and limitations.
+- [x] Implement shared optional-nutrient records, targets, source selection, totals and import contracts.
+- [x] Implement Fueling categories, dates, trends/history, quick manual logging/edit/delete and reusable meals.
+- [x] Share authoritative totals/targets with Today; preserve old meals and unknown values.
+- [x] Prepare denied-by-default Muse permissions and shared operations without live connectivity.
 - [ ] Run isolated desktop/mobile/offline/sync/regression tests; preserve Training and Body/demo assets.
 - [ ] Push tested milestones and final screenshots/report; request approval before main merge.
 
-Next: shared nutrition domain and official capability research. No migration will be applied to production in this phase; any necessary schema change needs a separate compatibility/backup/rollback proposal and approval.
+Next: final edge-case and page/Training regression checks, screenshots and review receipt. No migration will be applied to production in this phase; any necessary schema change needs a separate compatibility/backup/rollback proposal and approval.

@@ -1,3 +1,8 @@
+import {
+  mealEntry,
+  nutritionOtherEntries,
+  nutritionDay,
+} from "./nutrition-domain.ts";
 import { z } from "zod";
 import type { D1Database } from "@cloudflare/workers-types";
 const name = z.string().trim().min(1).max(100),
@@ -25,13 +30,8 @@ const entry = z.discriminatedUnion("type", [
     "Upper arm": cm,
     Thigh: cm,
   }),
-  z.strictObject({
-    type: z.literal("meal"),
-    name,
-    cal: number(50000),
-    protein: number(2000),
-    notes: z.string().max(1000),
-  }),
+  mealEntry,
+  ...nutritionOtherEntries,
   z.strictObject({ type: z.literal("training"), paused: z.boolean() }),
   z.strictObject({
     type: z.literal("workout"),
@@ -80,9 +80,17 @@ export const health = z
     revision: z.int().positive(),
     day: z.iso.date(),
     entry,
+    confirmed: z.literal(true).optional(),
   })
   .refine(({ id, day, entry: e }) => {
-    if (day > localDay(Date.now())) return false;
+    if (
+      day >
+      nutritionDay(
+        Date.now(),
+        "timeZone" in e ? (e.timeZone ?? "Asia/Kolkata") : "Asia/Kolkata",
+      )
+    )
+      return false;
     if (
       e.type === "sleep" &&
       (!(e.bed < e.wake) ||
@@ -94,6 +102,11 @@ export const health = z
       return false;
     if (e.type === "body" && Object.keys(e).length === 1) return false;
     switch (e.type) {
+      case "nutrition-target":
+      case "nutrition-source":
+        return id === "health-" + e.type;
+      case "nutrition-sync":
+        return id.startsWith("nutrition-sync-");
       case "steps":
       case "body":
       case "hair":

@@ -15,7 +15,8 @@
     "deployment:fingerprint": "node scripts/production-config.mjs fingerprint",
     "deployment:dry-run": "node scripts/production-config.mjs dry-run",
     "build:exercise": "esbuild exercise-player/viewer.ts --bundle --format=esm --target=es2022 --minify --legal-comments=linked --outfile=web/exercise-viewer.js",
-    "test:exercise-types": "tsc --noEmit --strict --skipLibCheck --module ESNext --moduleResolution Bundler --target ES2022 --lib ES2022,DOM exercise-player/*.ts"
+    "test:exercise-types": "tsc --noEmit --strict --skipLibCheck --module ESNext --moduleResolution Bundler --target ES2022 --lib ES2022,DOM exercise-player/*.ts",
+    "build:nutrition": "esbuild src/nutrition-domain.ts --bundle --format=esm --target=es2022 --minify --outfile=web/nutrition-core.js && esbuild src/nutrition-summary.ts --bundle --format=esm --target=es2022 --minify --outfile=web/nutrition-data.js"
   },
   "dependencies": {
     "@simplewebauthn/browser": "^13.3.0",

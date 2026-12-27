@@ -1,3 +1,5 @@
+import {nutritionSummary} from './nutrition-data.js';
+import {createNutrition} from './nutrition.js';
 import { createTraining } from "./training.js";
 import {
   trainingState,
@@ -93,7 +95,8 @@ export function healthState(records) {
     for (const n of years) if (x[n] != null) values[n] ??= x[n];
   const am = routines("AM"),
     pm = routines("PM"),
-    meals = daily("meal");
+    nutrition=nutritionSummary(records,today),
+    meals = nutrition.included.map(r=>({...r.entry,date:r.day,record:r}));
   return {
     today,
     list,
@@ -102,6 +105,7 @@ export function healthState(records) {
     am,
     pm,
     meals,
+    nutrition,
     target: get("health-target")?.entry.ml ?? 2500,
     steps: daily("steps")[0]?.total,
     sleep: slept(daily("sleep")),
@@ -109,8 +113,8 @@ export function healthState(records) {
     paused: trainingState(records).paused,
     wash: get("health-wash")?.entry.next,
     used: daily("hair")[0]?.items ?? [],
-    cal: sum(meals, "cal"),
-    protein: sum(meals, "protein"),
+    cal: nutrition.totals.cal.value,
+    protein: nutrition.totals.protein.value,
   };
 }
 export function updateToday(records) {
@@ -126,12 +130,9 @@ export function updateToday(records) {
     h.steps?.toLocaleString("en-IN") ?? "Unavailable",
     h.steps == null ? "Sync pending" : "Manual · Sync pending",
   );
-  if (h.meals.length) update(3, h.cal + " kcal", h.protein + " g protein");
-  else {
-    cells[3].querySelector(".value").innerHTML =
-      "— <small>kcal</small> &nbsp; — <small>g protein</small>";
-    cells[3].querySelector(".link").textContent = "No meals logged";
-  }
+  const n=h.nutrition,cal=n.totals.cal,protein=n.totals.protein;
+  cells[3].querySelector('.value').innerHTML=(cal.value==null?'—':(cal.missing?'≥ ':'')+cal.value)+' <small>kcal</small> &nbsp; '+(protein.value==null?'—':(protein.missing?'≥ ':'')+protein.value)+' <small>g protein</small>';
+  cells[3].querySelector('.link').textContent=[n.hasData?'Recorded intake':'No meals logged',n.targets.cal==null?'':n.targets.cal.toLocaleString('en-IN')+' kcal target',n.targets.protein==null?'':n.targets.protein.toLocaleString('en-IN')+' g protein target'].filter(Boolean).join(' · ');
   update(
     4,
     h.am.length || h.pm.length
@@ -406,21 +407,7 @@ export function createHealth(api, root, icons) {
       "</select><p class=sub id=detail></p><div class=legend><span>Selected</span><span>Primary</span><span>Secondary</span></div></div>"
     );
   }
-  function food() {
-    let sum = (k) =>
-      Math.round(meals.reduce((s, x) => s + Number(x[k]), 0) * 10) / 10;
-    return metric(
-      "food",
-      "utensils",
-      "Fueling",
-      meals.length ? sum("cal") + " kcal" : "No meals logged",
-      empty(
-        meals.length ? sum("protein") + " g protein" : "Calories & protein",
-      ),
-      6,
-      "Meal",
-    );
-  }
+  function food(){const n=h.nutrition;return metric('food','utensils','Fueling',n.totals.cal.value==null?'Calories unrecorded':n.totals.cal.value+' kcal',empty(n.totals.protein.value==null?'Protein not provided':n.totals.protein.value+' g protein'),6,'Meal')}
   function overview() {
     return (
       '<div class="mainflow overview"><div class=stage><div class="stack left"><div class=brief><div class=eyebrow>' +
@@ -659,45 +646,8 @@ export function createHealth(api, root, icons) {
   function training() {
     return "<div id=trainingApp></div>";
   }
-  function fueling() {
-    return (
-      "<div class=compact>" +
-      food() +
-      card(
-        "Meals · " + date(),
-        (meals
-          .map((x) =>
-            stat(
-              esc(x.name) +
-                " · " +
-                x.cal +
-                " kcal · " +
-                x.protein +
-                " g" +
-                (x.notes ? " · " + esc(x.notes) : ""),
-              edit(x.record),
-            ),
-          )
-          .join("") || empty("No meals recorded today.")) + add(6, "Log meal"),
-      ) +
-      waterCard() +
-      card("Hydration & activity", week()) +
-      card(
-        "Meal history",
-        h
-          .list("meal")
-          .filter((x) => x.date !== today)
-          .map((x) =>
-            stat(
-              x.date + " · " + esc(x.name),
-              edit(x.record, x.cal + " kcal · " + x.protein + " g"),
-            ),
-          )
-          .join("") || empty("No previous meals."),
-      ) +
-      "</div>"
-    );
-  }
+  const nutritionUI=createNutrition(api,root);
+  function fueling(){return '<div id=nutritionApp></div>'}
   function checklist() {
     return [am, pm]
       .map((a, j) =>
@@ -981,30 +931,7 @@ export function createHealth(api, root, icons) {
             d,
           ),
       );
-    if (i === 6)
-      return modal(
-        "Nutrition",
-        fieldDate(d) +
-          nameField("Meal", existing.name) +
-          num("Calories", existing.cal, 0, 50000) +
-          num("Protein (g)", existing.protein, 0, 2000) +
-          "<label>Notes<textarea maxlength=1000 name=notes>" +
-          esc(existing.notes) +
-          "</textarea></label>",
-        record ? "Save meal" : "Add meal",
-        (v) =>
-          save(
-            {
-              type: "meal",
-              name: v.Meal.trim(),
-              cal: +v.Calories,
-              protein: +v["Protein (g)"],
-              notes: v.notes.trim(),
-            },
-            record,
-            v.Date,
-          ),
-      );
+    if(i===6)return nutritionUI.mealForm(record?.id);
     if (i === 7 || i === 8) {
       const period = i === 7 ? "AM" : "PM";
       return modal(
@@ -1124,6 +1051,7 @@ export function createHealth(api, root, icons) {
   }
   function render() {
     sync();
+    if(activeTab===3&&$("#nutritionApp")){nutritionUI.render();return}
     if (activeTab === 2 && $("#trainingApp")) {
       trainingUI.render();
       return;
@@ -1146,6 +1074,7 @@ export function createHealth(api, root, icons) {
       [overview, bodyView, training, fueling, care][activeTab]();
     icons();
     if (activeTab === 2) trainingUI.render();
+    if(activeTab===3)nutritionUI.render();
     if ($("canvas")) {
       const canvas = $("canvas");
       import("./studio/engine.js")

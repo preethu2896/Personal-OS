@@ -1,4 +1,6 @@
-import {exerciseAssets} from './exercise-assets.ts';
+import { isNutrition, validateNutritionWrites } from "./nutrition-domain.ts";
+import { readNutritionRows, nutritionRequest } from "./nutrition-service.ts";
+import { exerciseAssets } from "./exercise-assets.ts";
 import { trainingRecord } from "./training-domain.ts";
 import {
   trainingRows,
@@ -127,6 +129,7 @@ const command = z
   .refine(
     (c) =>
       c.items.every((x) => x.kind === "training") ||
+      (c.items.length <= 16 && c.items.every(isNutrition)) ||
       c.items.length === 1 ||
       financePair(c.items[0], c.items[1]) ||
       (c.items[0]?.kind === "task" &&
@@ -304,6 +307,7 @@ export async function sync(
   url: URL,
   extras: D1PreparedStatement[] = [],
   actor = "owner",
+  allowNutritionImports = false,
 ) {
   if (req.method === "GET") {
     const after = Number(url.searchParams.get("after") ?? 0);
@@ -337,6 +341,23 @@ export async function sync(
     "SHA-256",
     new TextEncoder().encode(JSON.stringify(items)),
   );
+  const nutrition = items.filter(isNutrition);
+  if (nutrition.length) {
+    const existing = await readNutritionRows(db);
+    try {
+      validateNutritionWrites(
+        existing,
+        nutrition,
+        Date.now(),
+        allowNutritionImports,
+      );
+    } catch (e) {
+      return json(
+        { error: "invalid_nutrition", message: (e as Error).message },
+        400,
+      );
+    }
+  }
   let trainingExpected: { id: string; revision: number }[] = [];
   const training = items.filter((x) => x.kind === "training");
   if (training.length) {
@@ -444,7 +465,8 @@ export async function serve(
     }
     if (url.pathname === "/api/today") return await sync(req, env.DB, url);
     if (
-      !exerciseAssets.has(url.pathname)&&![
+      !exerciseAssets.has(url.pathname) &&
+      ![
         "/",
         "/index.html",
         "/sw.js",
@@ -482,6 +504,10 @@ export async function serve(
         "/narrow.svg",
         "/pages.js",
         "/health.js",
+        "/nutrition.js",
+        "/nutrition.css",
+        "/nutrition-core.js",
+        "/nutrition-data.js",
         "/training.js",
         "/training-core.js",
         "/training.css",
@@ -513,6 +539,8 @@ export async function serve(
 export async function handle(req: Request, env: Env, ctx: ExecutionContext) {
   const url = new URL(req.url);
   try {
+    if (url.pathname === "/api/muse/nutrition")
+      return nutritionRequest(req, env.DB);
     if (url.pathname === "/api/muse/training")
       return await trainingAssistant(req, env.DB);
     if (url.pathname.startsWith("/auth/")) return await auth(req, env.DB);

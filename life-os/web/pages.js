@@ -8,7 +8,7 @@ export function mount(api) {
   document.body.append(host);
   const root = host.attachShadow({ mode: "open" });
   root.innerHTML =
-    '<link rel="stylesheet" href="/planner.css"><link rel="stylesheet" href="/routes.css"><link rel="stylesheet" href="/training.css"><link rel="stylesheet" href="/health.css" media="not all"><link rel="stylesheet" href="/projects.css" media="not all"><link rel="stylesheet" href="/money.css" media="not all"><main></main><button id="sync"></button><div id=notice role=status></div>';
+    '<link rel="stylesheet" href="/planner.css"><link rel="stylesheet" href="/routes.css"><link rel="stylesheet" href="/training.css"><link rel="stylesheet" href="/nutrition.css"><link rel="stylesheet" href="/health.css" media="not all"><link rel="stylesheet" href="/projects.css" media="not all"><link rel="stylesheet" href="/money.css" media="not all"><main></main><button id="sync"></button><div id=notice role=status></div>';
   let route = "",
     lastContent = "",
     db = {},
@@ -874,7 +874,7 @@ export function mount(api) {
     for (const link of root.querySelectorAll("link")) {
       const file = link.getAttribute("href");
       link.media =
-        file === "/training.css"
+        (file === "/training.css"||file === "/nutrition.css")
           ? "all"
           : file === "/money.css"
             ? route === "money"

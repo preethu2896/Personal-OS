@@ -1,0 +1,385 @@
+.nutrition-shell {
+  max-width: 1280px;
+  margin: auto;
+  padding: 0 4px 110px;
+  color: #30394a;
+}
+.nutrition-shell * {
+  box-sizing: border-box;
+  min-width: 0;
+}
+.nutrition-shell button {
+  font: inherit;
+  min-height: 44px;
+  min-width: 44px;
+  border: 1px solid #dcdde2;
+  border-radius: 8px;
+  padding: 9px 14px;
+  background: white;
+  color: #42495c;
+  cursor: pointer;
+}
+.nutrition-shell button.primary {
+  background: #7c6a99;
+  color: white;
+  border-color: #7c6a99;
+}
+.nutrition-shell input,
+.nutrition-shell select {
+  font: inherit;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 9px;
+  border: 1px solid #d6d8df;
+  border-radius: 8px;
+  background: white;
+  color: inherit;
+}
+.nutrition-hero {
+  background: #f4ead5;
+  border: 1px solid #e4d8bb;
+  border-radius: 14px;
+  padding: 24px 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+}
+.nutrition-hero h2 {
+  font:
+    32px Georgia,
+    serif;
+  margin: 10px 0;
+}
+.nutrition-hero p {
+  color: #665d54;
+  line-height: 1.6;
+}
+.nutrition-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.nutrition-toolbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin: 22px 0;
+}
+.nutrition-toolbar button[aria-pressed="true"] {
+  background: #e9e0f3;
+  border-color: #cbbddd;
+}
+.nutrition-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 20px;
+}
+.nutrition-metric {
+  padding: 21px;
+  border-radius: 12px;
+  border: 1px solid #e0dcd4;
+  background: #fff;
+}
+.nutrition-metric.cal {
+  background: #fff3d1;
+}
+.nutrition-metric.protein {
+  background: #e4edf9;
+}
+.nutrition-metric.carbs {
+  background: #ece6f6;
+}
+.nutrition-metric.fat {
+  background: #e3eee7;
+}
+.nutrition-metric strong {
+  display: block;
+  font:
+    29px Georgia,
+    serif;
+  margin: 12px 0;
+}
+.nutrition-metric p {
+  font-size: 13px;
+  line-height: 1.5;
+  color: #596171;
+}
+.nutrition-metric progress {
+  width: 100%;
+  accent-color: #8e79ac;
+  height: 6px;
+}
+.nutrition-source {
+  padding: 16px 19px;
+  background: #f0edf5;
+  border: 1px solid #ded8e8;
+  border-radius: 10px;
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  align-items: center;
+  margin: 20px 0;
+}
+.nutrition-source p {
+  font-size: 13px;
+  color: #64687a;
+  margin: 7px 0;
+}
+.nutrition-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.nutrition-heading h2,
+.nutrition-panel h2 {
+  font:
+    24px Georgia,
+    serif;
+  margin: 0 0 12px;
+}
+.nutrition-heading span {
+  font-size: 13px;
+  color: #6b7180;
+}
+.nutrition-category {
+  border-top: 1px solid #dedde1;
+  padding: 22px 0 12px;
+}
+.nutrition-empty {
+  font-size: 14px;
+  line-height: 1.7;
+  color: #6b7180;
+  margin: 15px 0;
+}
+.nutrition-meal {
+  padding: 18px 20px;
+  background: white;
+  border: 1px solid #e0dfe3;
+  border-radius: 10px;
+  margin: 12px 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 15px;
+}
+.nutrition-meal > div:first-child {
+  flex: 1;
+}
+.nutrition-meal h3 {
+  font-size: 17px;
+  margin: 0 0 9px;
+}
+.nutrition-meal p {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #677181;
+  margin: 7px 0;
+}
+.nutrition-meal small {
+  font-size: 12px;
+  color: #6c6481;
+}
+.nutrition-meal-values {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  margin: 12px 0;
+}
+.nutrition-meal-values span {
+  font-size: 12px;
+  color: #656c7a;
+}
+.nutrition-meal-values b {
+  display: block;
+  margin-top: 5px;
+  font-size: 15px;
+  color: #394459;
+}
+.nutrition-panel {
+  padding: 22px;
+  background: white;
+  border: 1px solid #dfdfe2;
+  border-radius: 12px;
+  margin: 20px 0;
+}
+.nutrition-panel p {
+  font-size: 14px;
+  line-height: 1.7;
+  color: #656d7b;
+}
+.nutrition-history {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 17px 0;
+  border-top: 1px solid #eeecf0;
+}
+.nutrition-history p {
+  font-size: 12px;
+  margin: 6px 0;
+}
+.nutrition-trend {
+  margin: 22px 0;
+}
+.nutrition-trend h3 {
+  font-size: 16px;
+}
+.nutrition-trend-row {
+  display: grid;
+  grid-template-columns: 58px 1fr 155px;
+  gap: 14px;
+  align-items: center;
+  padding: 8px 0;
+  font-size: 13px;
+}
+.nutrition-trend-row meter {
+  width: 100%;
+  height: 14px;
+  accent-color: #8a79a7;
+}
+.nutrition-trend-row > span:last-child {
+  text-align: right;
+}
+.nutrition-gap {
+  font-size: 12px;
+  color: #7a7e89;
+}
+.nutrition-notice {
+  padding: 12px;
+  background: #fff0d9;
+  border-radius: 8px;
+}
+.nutrition-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.nutrition-shell :focus-visible {
+  outline: 3px solid #80719e;
+  outline-offset: 2px;
+}
+.nutrition-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.nutrition-form-grid input {
+  min-width: 0;
+  width: 100%;
+}
+.nutrition-template {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px 0;
+  border-bottom: 1px solid #e7e3ec;
+}
+.nutrition-template b {
+  width: 100%;
+}
+.nutrition-template button {
+  min-height: 44px;
+  min-width: 44px;
+}
+@media (max-width: 760px) {
+  .nutrition-shell {
+    padding: 0 0 calc(100px + env(safe-area-inset-bottom));
+  }
+  .nutrition-hero {
+    display: block;
+    padding: 20px;
+  }
+  .nutrition-hero h2 {
+    font-size: 28px;
+  }
+  .nutrition-hero p {
+    font-size: 14px;
+  }
+  .nutrition-hero .nutrition-row {
+    margin-top: 18px;
+  }
+  .nutrition-hero button {
+    flex: 1;
+  }
+  .nutrition-toolbar {
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .nutrition-metrics {
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+  }
+  .nutrition-metric {
+    padding: 16px;
+  }
+  .nutrition-metric strong {
+    font-size: 24px;
+  }
+  .nutrition-metric p {
+    font-size: 12px;
+  }
+  .nutrition-source {
+    display: block;
+    padding: 16px;
+  }
+  .nutrition-source button {
+    margin-top: 7px;
+  }
+  .nutrition-meal {
+    display: block;
+    padding: 16px;
+  }
+  .nutrition-meal > .nutrition-row {
+    margin-top: 15px;
+  }
+  .nutrition-meal-values {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .nutrition-panel {
+    padding: 16px;
+  }
+  .nutrition-trend-row {
+    grid-template-columns: 45px 1fr 108px;
+    gap: 8px;
+    font-size: 12px;
+  }
+  .nutrition-history {
+    align-items: flex-start;
+  }
+  .nutrition-history p {
+    overflow-wrap: anywhere;
+  }
+}
+@media (max-width: 600px) {
+  .nutrition-hero {
+    padding: 18px;
+  }
+  .nutrition-hero h2 {
+    margin: 10px 0;
+    font-size: 27px;
+  }
+  .nutrition-hero > .nutrition-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .nutrition-hero > .nutrition-row > button:first-child {
+    grid-column: 1/-1;
+  }
+  .nutrition-hero button {
+    overflow-wrap: normal;
+    word-break: normal;
+  }
+}

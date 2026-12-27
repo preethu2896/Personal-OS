@@ -9,3 +9,11 @@ Initial verified findings: MyFitnessPal's official API homepage says new access 
 Architecture proposal: extend the existing health_entry JSON payload and shared change stream, retaining legacy meal IDs/data. Unknown nutrient values remain null, genuine zero remains zero. Import contracts distinguish meal records from daily-total snapshots. A selected authoritative source/format is used for a day; competing sources/totals are never blindly added to meals. Import writes are disabled until a source-specific authorization adapter is approved. No SQL migration is currently required. Muse nutrition scopes will need an approved permission adapter in Phase 5.6; existing Training grants must never be reused as implicit nutrition permission.
 
 Milestone 0 next: complete official documentation findings; implement and test the shared nutrition domain, calculations, normalization and import boundaries before connecting the Fueling UI. Main and production remain unchanged.
+
+## Milestone 1 — shared records, Fueling and source boundaries
+
+Implemented the optional-nutrient domain, source-attributed meal/snapshot contracts, stable external identities, unit normalization, source selection, explicit targets, templates and shared Today totals. Fueling now supports four nutrients, categories, dates, partial/unknown values, history/trends and manual CRUD. Prepared Muse nutrition service is denied by default; injected test identities prove independent grants, atomic receipts/audits, revision checks and digest-bound owner confirmation. No live connector/key has been created.
+
+Verification at this checkpoint: 39 application/domain/asset tests passed, including an ephemeral D1 nutrition service test; responsive workflows passed at 1440/390/320px. New time-zone/correction/estimate edge tests and broader page/Training browser regressions are being run next. Tests use isolated data only. No production writes, migrations, builds or deployments occurred. Official research and the import/security contract are recorded in docs/NUTRITION-INTEGRATION.md.
+
+Next: complete independent page/Training regressions, review final mobile screenshots, archive measured bundle sizes and prepare the owner review checkpoint. Main merge remains blocked on owner approval.

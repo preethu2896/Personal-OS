@@ -72,7 +72,7 @@ def flow(a,b):
  quick(a,'Steps');fill(a,{'Steps':0});save(a);settled(a)
  expect(a.locator('.steps .big')).to_have_text('0')
  quick(a,'Measurements');fill(a,{'Weight (kg)':65.4,'Height (cm)':176});save(a);settled(a)
- quick(a,'Meal');fill(a,{'Meal':'Fixture','Calories':250,'Protein (g)':12});save(a);settled(a)
+ quick(a,'Meal');fill(a,{'Meal':'Fixture','cal':250,'protein':12});save(a);settled(a)
  print('sleep, manual zero, measurements and meal PASS')
  button(a,'Self-care').click()
  button(a,'Open Add step').click()
