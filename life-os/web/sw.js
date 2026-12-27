@@ -1,5 +1,5 @@
 // Cache only versioned local shell assets, never API calls or personal entries.
-const cacheName = "life-today-shell-18";
+const cacheName = "life-today-shell-19";
 const assets = [
   "./",
   "./local.css",
@@ -61,7 +61,7 @@ self.onactivate = (e) =>
       await self.clients.claim();
     })(),
   );
-const demoCache='life-exercise-demos-af19398-1',demoBudget=32*1024*1024;
+const demoCache='life-exercise-demos-af19398-2',demoBudget=32*1024*1024;
 let cacheWrites=Promise.resolve();
 function cacheDemo(request,response){const copy=response.clone();const task=cacheWrites.then(async()=>{
  const cache=await caches.open(demoCache),indexUrl=new URL('/__life_demo_cache_index__',self.location.origin).href,old=await cache.match(indexUrl),index=old?await old.json():[];

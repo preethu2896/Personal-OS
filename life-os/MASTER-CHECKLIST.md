@@ -38,3 +38,5 @@ Milestones are preserved on feature/training-retrospective-3d: ed2520f (continui
 - [ ] Physical iPhone/laptop Training/demo acceptance, GPU/memory/battery testing and comprehensive anatomical validation.
 
 Exact next step: owner reviews this branch, screenshots and docs/EXERCISE-INTEGRATION.md, then explicitly approves or requests changes before main is touched. Do not manually deploy or automatically migrate on a push.
+
+Owner refinement: removed the exercise viewer toolbar/status/footer entirely from the ready view. The model remains interactive; required licences remain bundled. Model-only desktop/mobile verification and asset/bundle checks passed. Next: owner review/merge approval; no main or production change.

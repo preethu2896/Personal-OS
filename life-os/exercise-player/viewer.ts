@@ -31,27 +31,21 @@ const muscleIds: Record<string, number> = {
 };
 export async function mountExerciseDemo(container: HTMLElement, demo: Demo) {
   let disposed = false,
-    interactive = false,
-    player: ExercisePlayer | null = null,
-    playButton: HTMLButtonElement | null = null;
-  const dialog = container.closest("dialog");
-  const canvas = document.createElement("canvas");
-  canvas.setAttribute(
-    "aria-label",
-    "Interactive 3D exercise reference. Playback and rotation controls follow.",
-  );
-  const controls = document.createElement("div");
-  controls.className = "exercise-demo-controls";
-  const status = document.createElement("p");
-  status.className = "sub";
-  status.role = "status";
-  status.textContent = "Loading the selected reference…";
-  const label = document.createElement("p");
-  label.className = "sub";
-  label.textContent =
-    "Illustrative coded motion · Not medically validated · Muscle emphasis is approximate.";
-  container.replaceChildren(canvas, status, controls, label);
+    player: ExercisePlayer | null = null;
+  const dialog = container.closest("dialog"),
+    canvas = document.createElement("canvas");
+  canvas.tabIndex = 0;
+  canvas.role = "button";
+  const label = () => {
+    canvas.ariaLabel =
+      (player?.playing ? "Pause" : "Play") +
+      " illustrative exercise animation. Drag horizontally to rotate; pinch or use + and - to zoom. Arrow keys adjust the view.";
+    canvas.ariaPressed = String(player?.playing ?? false);
+  };
+  label();
+  container.replaceChildren(canvas);
   container.dataset.status = "loading";
+  container.ariaBusy = "true";
   const clean = () => {
     if (disposed) return;
     disposed = true;
@@ -71,29 +65,26 @@ export async function mountExerciseDemo(container: HTMLElement, demo: Demo) {
     attributes: true,
     attributeFilter: ["open"],
   });
-  const pauseFor = (reason: string) => {
+  const suspend = () => {
     player?.suspend();
-    if (playButton) playButton.textContent = "Play";
     if (container.dataset.status !== "loading")
       container.dataset.status = "paused";
-    status.textContent = reason;
+    label();
   };
   const hide = () => {
-    if (document.hidden) pauseFor("Paused while the app is hidden.");
+    if (document.hidden) suspend();
   };
   document.addEventListener("visibilitychange", hide);
   const visibility = new IntersectionObserver((entries) => {
-    if (!entries[0]?.isIntersecting) pauseFor("Paused while out of view.");
+    if (!entries[0]?.isIntersecting) suspend();
   });
   visibility.observe(canvas);
-  const button = (text: string, action: () => void, label = text) => {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.textContent = text;
-    if (label !== text) b.ariaLabel = label;
-    b.onclick = action;
-    controls.append(b);
-    return b;
+  const toggle = () => {
+    if (!player) return;
+    if (player.playing) player.pause();
+    else player.play();
+    container.dataset.status = player.playing ? "playing" : "paused";
+    label();
   };
   try {
     player = new ExercisePlayer(canvas, {
@@ -102,11 +93,6 @@ export async function mountExerciseDemo(container: HTMLElement, demo: Demo) {
       background: "#f1f0f5",
       onFrame: (frame) => {
         container.dataset.frame = String(frame);
-      },
-      onMuscle: (id) => {
-        status.textContent = id
-          ? demo.muscles[id - 1]?.name + " · Approximate demonstration region"
-          : "All demonstration muscle groups";
       },
     });
     const weights = demo.muscles.map((m) =>
@@ -120,102 +106,62 @@ export async function mountExerciseDemo(container: HTMLElement, demo: Demo) {
       clean();
       return clean;
     }
-    player.pause();
+    player.setInteractive(true);
+    canvas.style.touchAction = "pan-y";
     container.dataset.status = "ready";
+    container.ariaBusy = "false";
     container.dataset.renderer = "webgl";
-    status.textContent = demo.sourceName + " · Paused. Tap Play to animate.";
-    const play = (playButton = button("Play", () => {
-      if (!player) return;
-      if (player.playing) {
-        player.pause();
-        play.textContent = "Play";
-        container.dataset.status = "paused";
-      } else {
-        player.play();
-        play.textContent = "Pause";
-        container.dataset.status = "playing";
-      }
-    }));
-    button("Restart", () => player?.seek(0));
-    button("↶", () => player?.rotate(-0.35), "Rotate reference left");
-    button("↷", () => player?.rotate(0.35), "Rotate reference right");
-    button("+", () => player?.zoom(0.8), "Zoom reference in");
-    button("−", () => player?.zoom(1.25), "Zoom reference out");
-    button("Reset view", () => player?.resetView());
-    const rotation = button("Enable rotation", () => {
-      interactive = !interactive;
-      player?.setInteractive(interactive);
-      rotation.textContent = interactive ? "Done rotating" : "Enable rotation";
-      rotation.ariaPressed = String(interactive);
-      status.textContent = interactive
-        ? "Drag the model to rotate. Choose Done rotating to scroll normally."
-        : "Page scrolling enabled. Use the arrow and zoom buttons, or Enable rotation.";
+    if (
+      !document.hidden &&
+      !matchMedia("(prefers-reduced-motion: reduce)").matches
+    )
+      player.play();
+    else player.pause();
+    label();
+    let down = { x: 0, y: 0 };
+    canvas.addEventListener("pointerdown", (e) => {
+      down = { x: e.clientX, y: e.clientY };
     });
-    const speedLabel = document.createElement("label");
-    speedLabel.textContent = "Playback speed";
-    const speed = document.createElement("select");
-    speed.ariaLabel = "Playback speed";
-    for (const x of [0.25, 0.5, 1, 1.5]) {
-      const o = document.createElement("option");
-      o.value = String(x);
-      o.textContent = x + "×";
-      o.selected = x === 1;
-      speed.append(o);
-    }
-    speed.onchange = () => {
-      if (player) player.speed = +speed.value;
-    };
-    speedLabel.append(speed);
-    controls.append(speedLabel);
-    const muscleLabel = document.createElement("label");
-    muscleLabel.textContent = "Muscle emphasis";
-    const muscle = document.createElement("select");
-    muscle.ariaLabel = "Demonstration muscle emphasis";
-    for (const [value, text] of [
-      ["all", "Primary + secondary"],
-      ["primary", "Primary"],
-      ["secondary", "Secondary"],
-      ["neutral", "Neutral"],
-    ]) {
-      const o = document.createElement("option");
-      o.value = value!;
-      o.textContent = text!;
-      muscle.append(o);
-    }
-    muscle.onchange = () =>
-      player?.highlight(
-        demo.muscles.map((m, i) =>
-          muscle.value === "neutral"
-            ? 0
-            : muscle.value === "all"
-              ? weights[i]!
-              : muscle.value === "primary"
-                ? demo.primary.includes(muscleIds[m.name]!)
-                  ? 1
-                  : 0
-                : demo.secondary.includes(muscleIds[m.name]!)
-                  ? 0.7
-                  : 0,
-        ),
-      );
-    muscleLabel.append(muscle);
-    controls.append(muscleLabel);
-    const credit = document.createElement("p");
-    credit.className = "sub";
-    const a = document.createElement("a");
-    a.href = "/demos/talktofit-af19398/LICENSES.txt";
-    a.textContent =
-      "Exercise reference © 2026 Mustafa Cihat Aykaş · MIT. Equipment: gym3d · MIT. Three.js · MIT.";
-    a.target = "_blank";
-    a.rel = "noopener";
-    credit.append(a);
-    container.append(credit);
-  } catch (error) {
+    canvas.addEventListener("pointerup", (e) => {
+      if (Math.hypot(e.clientX - down.x, e.clientY - down.y) < 5) toggle();
+    });
+    canvas.addEventListener("keydown", (e) => {
+      if (!player) return;
+      const key = e.key;
+      if (
+        [
+          " ",
+          "Enter",
+          "ArrowLeft",
+          "ArrowRight",
+          "ArrowUp",
+          "ArrowDown",
+          "+",
+          "=",
+          "-",
+          "Home",
+          "r",
+          "R",
+        ].includes(key)
+      )
+        e.preventDefault();
+      if (key === " " || key === "Enter") toggle();
+      if (key === "ArrowLeft") player.rotate(-0.35);
+      if (key === "ArrowRight") player.rotate(0.35);
+      if (["+", "=", "ArrowUp"].includes(key)) player.zoom(0.8);
+      if (["-", "ArrowDown"].includes(key)) player.zoom(1.25);
+      if (key === "Home") player.resetView();
+      if (key === "r" || key === "R") player.seek(0);
+    });
+  } catch {
     clean();
     container.dataset.status = "unavailable";
-    container.replaceChildren(status, label);
-    status.textContent =
-      "3D reference unavailable. If offline, reconnect once to load this exercise. Instructions and workout logging remain available.";
+    container.ariaBusy = "false";
+    const error = document.createElement("p");
+    error.role = "status";
+    error.textContent =
+      "3D reference unavailable. Reconnect to load this exercise. Instructions and workout logging remain available.";
+    container.replaceChildren(error);
   }
   return clean;
 }

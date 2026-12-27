@@ -26,10 +26,15 @@ Selecting an exercise shows instructions, equipment, actual history/PRs and a Lo
 
 The service worker caches versioned demonstration assets separately, with serialized cache writes and a 32 MiB byte budget. Old entries are evicted; offline playback works for warmed references, while missing/evicted references show an honest reconnect state. Personal records and API responses are never added to this asset cache. Revoking browser access also removes its reference cache. Model data is public licensed reference material, not personal measurements.
 
-The player starts paused; playback is opt-in. It caps continuous updates at 30/second and DPR at 1.5. Page scrolling works by default; rotation is opt-in, with buttons for one-handed rotation and zoom. Hidden/out-of-view playback pauses. Closing/Back disposes geometry, materials, controls, observers, fetch lifetime and the WebGL context. No continuous 3D rendering is added to Windows widgets.
+The model-only presentation plays while visible, except when reduced motion is preferred. It caps continuous updates at 30/second and DPR at 1.5. The model supports direct horizontal drag/zoom and accessible keyboard view controls; page scrolling remains enabled. Hidden/out-of-view playback pauses. Closing/Back disposes geometry, materials, controls, observers, fetch lifetime and the WebGL context. No continuous 3D rendering is added to Windows widgets.
 
 ## Measurements and remaining limits
 
 All 105 selected motions passed a real Chromium WebGL rendering sweep and finite/changing-geometry/rig-hash tests. The sweep took 45.15 seconds in software SwiftShader. A bench-press sample measured 6.84 animation geometry updates/second; this is not physical-device FPS. Reported JS heap after the stress sweep was 58.35 MB, which excludes GPU/native memory. Physical iPhone GPU, battery, thermal and memory testing remain pending. Some coded poses/equipment intersections may need visual refinement; no clinical movement correctness is claimed.
 
 Desktop 1440×900, mobile 390×844 and small mobile 320×720 interaction tests cover playback, pause, restart, rotate, zoom, speed, muscle emphasis, close/disposal, unsupported fallback and offline cache use. The existing Body renderer and actual training distribution remain separately tested.
+
+
+## Owner UI refinement
+
+The owner requested removal of the entire circled control/status/footer area. The ready viewer now contains only its canvas. Direct tap or Space toggles playback; horizontal drag rotates, pinch/wheel or keyboard +/− zooms, and arrow/Home keys adjust/reset the view. It plays while visible unless reduced motion is preferred, and still pauses/disposes on hiding/closing. Visible playback/speed/muscle menus and reference/footer captions are removed. Required MIT notices remain in the distributed licence files and source. This is a UI-only development-branch refinement, with no merge, deployment or database changes.

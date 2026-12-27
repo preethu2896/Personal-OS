@@ -44,3 +44,8 @@ Routine and repeat actions now enter the completed-workout draft with blank actu
 Guarded packaging dry-run passed with a synthetic binding; this was not a deployment. Dots' workflow, production-config script, runbook and migration files are unchanged. Main remains e3ae0cd; non-production branch checks show no Cloudflare build. Production release verification is intentionally pending merge approval.
 
 Review assets: docs/screenshots/phase-5.5b1. Exact next step: review and approve merging the verified development branch. Only after approval, merge main and observe the automatic build/deploy; do not substitute a manual Wrangler deployment.
+
+
+## Owner refinement — model-only presentation
+
+Removed the circled exercise control panel, status caption, speed/muscle selectors and visible footer. The licensed model remains interactive through its canvas, with accessible keyboard controls and reduced-motion support. Required notices remain distributed in the asset licence files. PWA cache versions are advanced so the removed UI does not persist in cached bundles after release. Exact next step: owner reviews the revised feature branch and approves a merge; main/production remain unchanged.
