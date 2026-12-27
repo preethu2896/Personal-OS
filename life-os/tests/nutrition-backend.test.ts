@@ -61,6 +61,7 @@ test("nutrition D1 atomic persistence, replay, stale edits, source authorization
       );
     const operation = {
       action: "meal.save",
+      estimate: false,
       day: nutritionDay(),
       meal: {
         name: "Isolated fixture",

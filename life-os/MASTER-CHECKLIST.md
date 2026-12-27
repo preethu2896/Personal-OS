@@ -54,7 +54,14 @@ Verified release: main 469b6fe1f34b86f621d64142ac31bc5989fef168, automatic Cloud
 - [x] Implement Fueling categories, dates, trends/history, quick manual logging/edit/delete and reusable meals.
 - [x] Share authoritative totals/targets with Today; preserve old meals and unknown values.
 - [x] Prepare denied-by-default Muse permissions and shared operations without live connectivity.
-- [ ] Run isolated desktop/mobile/offline/sync/regression tests; preserve Training and Body/demo assets.
-- [ ] Push tested milestones and final screenshots/report; request approval before main merge.
+- [x] Run isolated desktop/mobile/offline/sync/regression tests; preserve Training and Body/demo assets.
+- [x] Push tested milestones and final screenshots/report; request approval before main merge.
 
 Next: final edge-case and page/Training regression checks, screenshots and review receipt. No migration will be applied to production in this phase; any necessary schema change needs a separate compatibility/backup/rollback proposal and approval.
+
+- [ ] Owner approval to merge the nutrition branch into main.
+- [ ] Automatic Cloudflare build/deployment verification after approved merge.
+- [ ] Physical iPhone/laptop nutrition/offline/PWA acceptance.
+- [ ] Phase 5.6 approval and real MyFitnessPal/Health/Shortcuts/Muse source-field, permission and frequency tests.
+
+Final review evidence: docs/PHASE-5.5B.2-REVIEW.md. Exact next step: owner reviews and approves the nutrition merge; no production or integration changes before approval.

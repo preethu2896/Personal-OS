@@ -217,11 +217,21 @@ test("authorized import normalization, stable identity, replay, correction order
 test("Muse estimates are labelled, not converted into verified imports; templates create no personal intake", () => {
   const r = plan(
     [],
-    meal({ cal: 400 }),
+    { ...meal({ cal: 400 }), estimate: false },
     { actor: "muse", permissions: ["nutrition.write"] },
     now,
   );
   assert.equal(r[0]!.entry.source.quality, "recorded");
+  assert.throws(
+    () =>
+      plan(
+        [],
+        meal({ cal: 400 }),
+        { actor: "muse", permissions: ["nutrition.write"] },
+        now,
+      ),
+    /explicitly/,
+  );
   const est = plan(
     [],
     { ...meal({ cal: 450 }), estimate: true },

@@ -145,6 +145,7 @@ export async function nutritionRequest(
       )
         return reject("nutrition_permission_denied", 403);
     }
+    action = raw.action;
     const fingerprint = await digest("nutrition-v1:" + JSON.stringify(raw));
     const old = await db
       .prepare(

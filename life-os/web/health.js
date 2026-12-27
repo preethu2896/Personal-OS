@@ -132,7 +132,7 @@ export function updateToday(records) {
   );
   const n=h.nutrition,cal=n.totals.cal,protein=n.totals.protein;
   cells[3].querySelector('.value').innerHTML=(cal.value==null?'—':(cal.missing?'≥ ':'')+cal.value)+' <small>kcal</small> &nbsp; '+(protein.value==null?'—':(protein.missing?'≥ ':'')+protein.value)+' <small>g protein</small>';
-  cells[3].querySelector('.link').textContent=[n.hasData?'Recorded intake':'No meals logged',n.targets.cal==null?'':n.targets.cal.toLocaleString('en-IN')+' kcal target',n.targets.protein==null?'':n.targets.protein.toLocaleString('en-IN')+' g protein target'].filter(Boolean).join(' · ');
+  cells[3].querySelector('.link').textContent=[n.hasEstimates?'Includes estimated values':n.hasData?'Recorded intake':'No meals logged',n.targets.cal==null?'':n.targets.cal.toLocaleString('en-IN')+' kcal target',n.targets.protein==null?'':n.targets.protein.toLocaleString('en-IN')+' g protein target'].filter(Boolean).join(' · ');
   update(
     4,
     h.am.length || h.pm.length
@@ -407,7 +407,7 @@ export function createHealth(api, root, icons) {
       "</select><p class=sub id=detail></p><div class=legend><span>Selected</span><span>Primary</span><span>Secondary</span></div></div>"
     );
   }
-  function food(){const n=h.nutrition;return metric('food','utensils','Fueling',n.totals.cal.value==null?'Calories unrecorded':n.totals.cal.value+' kcal',empty(n.totals.protein.value==null?'Protein not provided':n.totals.protein.value+' g protein'),6,'Meal')}
+  function food(){const n=h.nutrition;return metric('food','utensils','Fueling',n.totals.cal.value==null?'Calories unrecorded':(n.totals.cal.missing?'≥ ':'')+n.totals.cal.value+' kcal',empty(n.totals.protein.value==null?'Protein not provided':(n.totals.protein.missing?'≥ ':'')+n.totals.protein.value+' g protein'+(n.hasEstimates?' · Includes estimates':'')),6,'Meal')}
   function overview() {
     return (
       '<div class="mainflow overview"><div class=stage><div class="stack left"><div class=brief><div class=eyebrow>' +

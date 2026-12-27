@@ -191,6 +191,14 @@ export function planNutritionOperation(
     access,
     op.action === "targets.set" ? "nutrition.targets.write" : "nutrition.write",
   );
+  if (
+    access.actor === "muse" &&
+    op.action === "meal.save" &&
+    op.estimate === undefined
+  )
+    throw Error(
+      "Muse must explicitly identify recorded or estimated nutrient values.",
+    );
   const rows = nutritionRows(input),
     get = (id: string) => {
       const r = rows.find((x) => x.id === id);

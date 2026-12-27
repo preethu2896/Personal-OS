@@ -17,3 +17,9 @@ Implemented the optional-nutrient domain, source-attributed meal/snapshot contra
 Verification at this checkpoint: 39 application/domain/asset tests passed, including an ephemeral D1 nutrition service test; responsive workflows passed at 1440/390/320px. New time-zone/correction/estimate edge tests and broader page/Training browser regressions are being run next. Tests use isolated data only. No production writes, migrations, builds or deployments occurred. Official research and the import/security contract are recorded in docs/NUTRITION-INTEGRATION.md.
 
 Next: complete independent page/Training regressions, review final mobile screenshots, archive measured bundle sizes and prepare the owner review checkpoint. Main merge remains blocked on owner approval.
+
+## Final review checkpoint
+
+Shared Fueling implementation milestone `8cef1a9` is pushed. Final refinements preserve estimated reusable meals, label partial/estimated values consistently on Today and Overview, bind assistant confirmations to request digests and require Muse to explicitly declare known versus estimated nutrients. Final automated suites, regression evidence and screenshots are recorded in docs/PHASE-5.5B.2-REVIEW.md. No migration or production/account action has occurred.
+
+Exact next step: owner reviews the nutrition branch and archived 1440/390/320px screenshots and approves merge into main. Until then, no production deployment, migration or external integration. After approval, verify the automatic Cloudflare build/deployment and then request physical iPhone/laptop nutrition acceptance.

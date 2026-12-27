@@ -383,3 +383,38 @@
     word-break: normal;
   }
 }
+@media (max-width: 600px) {
+  .nutrition-hero > div > p {
+    display: none;
+  }
+  .nutrition-hero > .nutrition-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .nutrition-hero > .nutrition-row > button:first-child {
+    grid-column: auto;
+  }
+  .nutrition-hero button {
+    font-size: 13px;
+    line-height: 18px;
+    padding: 10px 5px;
+  }
+}
+@media (max-width: 360px) {
+  .nutrition-toolbar > .nutrition-row:first-child {
+    gap: 6px;
+  }
+  .nutrition-toolbar > .nutrition-row:first-child button {
+    padding: 0;
+    min-width: 44px;
+    width: 44px;
+  }
+  .nutrition-toolbar > .nutrition-row:first-child button:nth-child(2) {
+    width: 52px;
+  }
+  .nutrition-toolbar input[type="date"] {
+    min-width: 0;
+    width: 128px;
+    padding: 8px;
+    font-size: 13px;
+  }
+}

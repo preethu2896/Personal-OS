@@ -36,6 +36,8 @@ Targets have no default numeric values or automatic estimates. Partially known i
 - A client must be enabled/not revoked. Nutrition imports additionally require importer actor and explicitly authorized provider/connection lane.
 - Targets, source changes and deletions from a non-owner require **server-verified owner approval bound to request ID and canonical request digest**. A `confirm:true` supplied by Muse is insufficient. The actual approval UI/key-grant adapter remains Phase 5.6 work; no token/credential has been generated.
 - Existing receipt/audit storage is reused with a nutrition namespace and atomic record writes. No meal text/notes are included in audit rows. Sixty requests/minute per client; strict schemas, unit compatibility and date checks.
+- Muse meal writes must explicitly specify whether values are estimates; an omitted estimate declaration is rejected.
+- Existing database grant CHECK constraints do not include nutrition. Persistent grant storage/Settings controls and the live key/owner-approval adapter are pending Phase 5.6; propose any required migration separately before production application. This phase does not claim live Muse authorization is complete.
 - No Git, code, deploy, infrastructure or unrestricted DB operations are exposed.
 
 Exact next integration step after approval: inspect real iPhone Health nutrient samples and Shortcuts field/source permissions, then choose meal versus daily-total transfer and test duplicate/correction/revocation behavior with the owner. Until then statuses remain not connected/not configured.
