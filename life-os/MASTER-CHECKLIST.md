@@ -97,7 +97,8 @@ Owner approved feasibility and implementation of a connectivity-only proof. This
 - [x] Implement one HTTPS/JSON probe, fixed connectivity-only scope, verifier-secret separation and early denial on all other routes.
 - [x] Isolated security tests prove strict validation, denied personal access, atomic rate/replay and no non-audit table changes.
 - [x] Complete 45 application/security tests, five deployment guards, local browser regressions, bundle dry run and measured request overhead.
-- [ ] Push final reviewed feature checkpoint; obtain owner merge approval.
+- [x] Push reviewed implementation checkpoints 66c2822 and 3b28272.
+- [ ] Obtain owner approval to merge the feature branch.
 - [ ] Verify automatic deployment after approval; no manual deploy/migration.
 - [ ] Obtain separate production credential approval; finalize secure generator/hash-only operator workflow and vault setup.
 - [ ] Verify a real Muse request, response/audit correlation, expired/revoked denial; never infer this from fixtures.

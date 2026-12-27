@@ -75,7 +75,8 @@ The exact Muse field compatibility is owner-reported. Secure header insertion, a
 - [x] Endpoint, fixed capability, credential separation, strict validation, non-personal audit/replay and rate safeguards implemented locally.
 - [x] Isolated endpoint/security tests: missing/invalid/disabled/expired/rotated credentials, bad verifier/payload/encoding/size/method/query, body cancellation, denied personal routes including owner-cookie combinations, concurrent rate/replay, redacted output and unchanged non-audit tables.
 - [x] Full application/security suite (45 tests), five deployment guards, viewer type check and guarded synthetic-binding dry run passed; local overhead measured.
-- [ ] Final tested GitHub checkpoint and owner approval to merge main.
+- [x] Tested implementation checkpoints 66c2822 and 3b28272 pushed to the feature branch.
+- [ ] Owner approval to merge main.
 - [ ] Automatic production deployment verified after merge approval.
 - [ ] Production credential workflow separately approved and securely provisioned.
 - [ ] Actual Muse request and post-revocation denial verified.
