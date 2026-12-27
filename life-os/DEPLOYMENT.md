@@ -72,3 +72,7 @@ The existing repository and main branch were verified. Preview branch builds wer
 ## Nutrition review branch — Phase 5.5B.2
 
 The nutrition branch requires explicit owner approval before main merge. It adds no SQL migrations and must not invoke production migration commands. Rebuild shared nutrition bundles with `npm run build:nutrition` when changing their TypeScript sources; the test suite rejects stale bundles. Existing Cloudflare build/deploy commands, DB binding generation, migration fingerprint and main-only safeguards remain unchanged. See `docs/PHASE-5.5B.2-REVIEW.md` for evidence and remaining live-connector boundaries. Do not enable a Muse nutrition grant/key adapter implicitly from existing Training permissions.
+
+## Owner authorization update
+
+The owner explicitly instructed “Continue where stopped and also everytime push and merge.” This authorizes pushing and merging completed, tested changes without another confirmation round. Unfinished work remains on development branches. Separate migration, paid-service, account-connection and Phase 5.6 gates remain unchanged. Nutrition implementation checkpoint `689cf73` passed 40 application tests and the documented browser/deployment guard checks. Next: merge this verified branch into main and verify the Git-triggered Cloudflare build, active version, private access and unchanged D1 binding/records. No manual deployment or migration.

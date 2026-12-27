@@ -46,3 +46,7 @@ Production remains the prior approved main release at https://life-os-today.pree
 Branch `feature/nutrition-improvements`; initial scope checkpoint `49da9dd`, implemented/shared Fueling milestone `8cef1a9`. The final review checkpoint includes source-provenance refinements, screenshots, tests and this receipt; its exact hash is supplied in the owner reply/Git log. Each checkpoint is pushed to origin, never main.
 
 Next: owner reviews screenshots and this branch, then approves merging into main. Only after that approval may the existing automatic Cloudflare workflow run; verify its build SHA, active deployment, private access and existing binding/records. No manual deployment or automatic migration is authorized. Physical iPhone/laptop nutrition sync, offline behavior and PWA acceptance follow that deployment; live external integrations still require the separate Phase 5.6 gate.
+
+## Owner authorization update
+
+The owner explicitly instructed “Continue where stopped and also everytime push and merge.” This authorizes pushing and merging completed, tested changes without another confirmation round. Unfinished work remains on development branches. Separate migration, paid-service, account-connection and Phase 5.6 gates remain unchanged. Nutrition implementation checkpoint `689cf73` passed 40 application tests and the documented browser/deployment guard checks. Next: merge this verified branch into main and verify the Git-triggered Cloudflare build, active version, private access and unchanged D1 binding/records. No manual deployment or migration.
