@@ -84,3 +84,8 @@ The owner's latest milestone explicitly requires a documentation-only non-produc
 ## Phase 5.6.1A restricted proof
 
 Use feature/muse-connectivity-proof, preserving feasibility 005d505. Owner approval is required before main merge; production credential provisioning requires separate explicit approval. The optional MUSE_CONNECTIVITY_CONFIG runtime secret is absent/unconfigured by default and holds only a versioned connectivity verifier, never a raw token. No migration or public wrangler binding/variable is added. Follow docs/PHASE-5.6.1A-MUSE-CONNECTIVITY.md; do not run provisioning or deployment as a local test. Existing main-only CI, private D1 binding generation, keep_vars and migration fingerprint safeguards stay unchanged.
+
+
+## Restricted connectivity release receipt
+
+Exact main 0cf4714 was owner-approved and automatically deployed; see docs/VERIFIED-MUSE-CONNECTIVITY-RELEASE.md. No MUSE_CONNECTIVITY_CONFIG verifier exists in production. Do not create it under deployment approval. Proposed credential-only procedure is docs/MUSE-CONNECTIVITY-PROVISIONING.md and requires separate explicit approval before generation or setup. The raw token goes only to Muse Secure Vault; Cloudflare receives its verifier, not the raw credential. This documentation receipt stays on checkpoint/muse-connectivity-release so the approved production commit is not changed for bookkeeping.

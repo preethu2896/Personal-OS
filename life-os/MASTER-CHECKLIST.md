@@ -98,11 +98,26 @@ Owner approved feasibility and implementation of a connectivity-only proof. This
 - [x] Isolated security tests prove strict validation, denied personal access, atomic rate/replay and no non-audit table changes.
 - [x] Complete 45 application/security tests, five deployment guards, local browser regressions, bundle dry run and measured request overhead.
 - [x] Push reviewed implementation checkpoints 66c2822 and 3b28272.
-- [ ] Obtain owner approval to merge the feature branch.
-- [ ] Verify automatic deployment after approval; no manual deploy/migration.
+- [x] Owner approved exact commit 0cf4714; fast-forward main push verified.
+- [x] Automatic Workers Builds success 2fb217df-cf8d-48dc-a4fa-3572c939ed47; active ed08eea7-6895-4fac-b649-464884fb5372 at 100%; exact code bundle verified.
 - [ ] Obtain separate production credential approval; finalize secure generator/hash-only operator workflow and vault setup.
 - [ ] Verify a real Muse request, response/audit correlation, expired/revoked denial; never infer this from fixtures.
 
 Exact next step: finish local checks and push the feature branch for review. Scope, setup and remaining gates: docs/PHASE-5.6.1A-MUSE-CONNECTIVITY.md.
 
 Connectivity implementation checkpoint 66c2822 is pushed. Final local security suite passes, including explicit HTTPS rejection; all personal/auth/financial tables remained unchanged in isolated tests. Performance receipt: docs/performance/MUSE-CONNECTIVITY.json. Exact next step: owner merge approval; deployment and credential/live-Muse proof remain distinct pending stages. No production/account actions occurred.
+
+
+## Phase 5.6.1A release verification
+
+- [x] Latest main compatible; deployment guards, migrations, browser auth, assets and existing assistant permissions unchanged.
+- [x] Re-run 45 application/security tests and five deployment guards; strict app/viewer types pass.
+- [x] Live missing/invalid credential and unauthorized-operation rejection; reserved probe tokens cannot access protected data APIs.
+- [x] Automated production owner-browser opening/Back/refresh and all six pages at 1440/390/320; no personal writes. Temporary owner verification browser revoked; existing devices untouched.
+- [x] Same D1/ASSETS/runtime settings, absent verifier, exact eleven migration names, matching personal record/revision/change-cursor and assistant permission aggregates.
+- [x] Publish release receipt and exact proposed secure provisioning instructions on checkpoint/muse-connectivity-release without another main deployment.
+- [ ] Separate explicit owner approval for production credential generation/provisioning.
+- [ ] Owner-run secure local generation, hash-only verifier setup and Muse Secure Vault entry; no values in chat/logs/Git/files.
+- [ ] Real Muse response/audit nonce correlation and production revocation proof.
+
+Release: main 0cf471453b64512e4a6d50ae24aa1c0ab007de48. Evidence: docs/VERIFIED-MUSE-CONNECTIVITY-RELEASE.md. Exact next step: owner reviews docs/MUSE-CONNECTIVITY-PROVISIONING.md and approves or revises that credential-only procedure. No credential has been created/provisioned; do not begin other integrations.

@@ -14,7 +14,7 @@ No MCP or Poppy implementation is added. Those would add discovery/OAuth/session
 
 ## Operation and response contract
 
-Planned deployed URL: `https://life-os-today.preethambhandary384.workers.dev/api/muse/connectivity`. This feature branch is not deployed yet.
+Deployed URL: `https://life-os-today.preethambhandary384.workers.dev/api/muse/connectivity`. Exact approved release 0cf4714 is verified; no production verifier is configured, so requests currently receive 401.
 
 - Only `POST`, HTTPS, JSON (optional UTF-8 charset); no query parameters.
 - Maximum request body: **512 UTF-8 bytes**, checked while streaming even without Content-Length.
@@ -76,8 +76,8 @@ The exact Muse field compatibility is owner-reported. Secure header insertion, a
 - [x] Isolated endpoint/security tests: missing/invalid/disabled/expired/rotated credentials, bad verifier/payload/encoding/size/method/query, body cancellation, denied personal routes including owner-cookie combinations, concurrent rate/replay, redacted output and unchanged non-audit tables.
 - [x] Full application/security suite (45 tests), five deployment guards, viewer type check and guarded synthetic-binding dry run passed; local overhead measured.
 - [x] Tested implementation checkpoints 66c2822 and 3b28272 pushed to the feature branch.
-- [ ] Owner approval to merge main.
-- [ ] Automatic production deployment verified after merge approval.
+- [x] Owner approved exact 0cf4714; main push and automatic release verified.
+- [x] Automatic production deployment verified; verifier still absent.
 - [ ] Production credential workflow separately approved and securely provisioned.
 - [ ] Actual Muse request and post-revocation denial verified.
 
@@ -94,8 +94,13 @@ Implementation checkpoint `66c2822` was pushed after the five focused security t
 - Local Node/Miniflare timing, five warmups and twenty samples: **19.8 ms p50 / 23.6 ms p95 wall time**. Ordinary non-probe credential guard averaged **0.70 microseconds** locally and does no database work. These numbers are **not Cloudflare CPU**, actual Muse latency or physical-device measurements; Free CPU headroom still needs post-deployment telemetry. Machine-readable results and reproducible local scripts are in `docs/performance/MUSE-CONNECTIVITY.json` and `scripts/measure-muse-connectivity.*`.
 - No dependency, migration, paid service, replacement Worker/database, background job or frontend change. Expected incremental cost target: **₹0 within existing Free quotas**, not an audited billing guarantee. Probe audit/index writes count toward D1 usage. Initial 60-minute credential lifetime limits the proof window; authorization remains absent until separately approved provisioning.
 
-## Acceptance state at handoff
+## Acceptance state at pre-release handoff (historical)
 
 Implemented locally: yes. Automated security/regression checks: passed. Feature checkpoints: pushed (final hash in owner report). Production deployment: **not attempted / awaiting merge approval**. Production credential: **not created or provisioned**. Real Muse request, secure header insertion and production unauthorized-data denial: **not yet physically verified**; only isolated boundary tests passed. Overall milestone acceptance remains pending these later stages. There is no outstanding local test failure, and no claim of a live connection.
 
 Exact next action: approve or request changes to the feature branch. After approved merge, verify the existing automatic Cloudflare deployment first. Only then request separate approval for the precise secure credential generation/verifier handoff and production provisioning workflow, followed by the owner's real Muse test. Do not paste a token into chat or start Gmail/Health/Nutrition/general assistant work.
+
+
+## Subsequent approved release
+
+Owner approved merging exact 0cf4714, and automatic Cloudflare build 2fb217df-cf8d-48dc-a4fa-3572c939ed47 succeeded. Active version ed08eea7-6895-4fac-b649-464884fb5372 receives 100% traffic and exactly matches the approved local Worker artifact. Live denial/owner-access checks and unchanged data/bindings/permissions were verified. See VERIFIED-MUSE-CONNECTIVITY-RELEASE.md for the release receipt and MUSE-CONNECTIVITY-PROVISIONING.md for the precise proposed future setup. Production credential and real Muse success remain pending separate owner approval; the historical handoff above is superseded only for the now-verified deployment stage.
