@@ -1,4 +1,4 @@
-import {exerciseDemos} from './exercise-demo-map.js';
+import { exerciseDemos } from "./exercise-demo-map.js";
 import {
   trainingState,
   planTrainingOperation,
@@ -23,6 +23,11 @@ const esc = (v) =>
     .replaceAll('"', "&quot;");
 const button = (text, act, cls = "") =>
   `<button type=button class="${cls}" data-tr="${act}">${text}</button>`;
+const searchText = (value) =>
+  String(value)
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
 const empty = (text) => `<p class=tr-empty>${text}</p>`;
 const field = (label, name, value = "", type = "text", attrs = "") =>
   `<label>${label}<input name="${name}" type="${type}" value="${esc(value)}" ${attrs}></label>`;
@@ -54,6 +59,7 @@ export function createTraining(api, root) {
     group = "",
     chain = Promise.resolve(),
     routineDraft = null;
+  let liveExpanded = false;
   let completedDraft = null,
     draftReady = false,
     draftQueue = Promise.resolve(),
@@ -253,7 +259,7 @@ export function createTraining(api, root) {
       p = plannedWorkout(rows());
     return (
       `<div class=tr-log-entry><div><span class=eyebrow>AFTER YOUR SESSION</span><h2>Your workout, recorded.</h2><p>Add the exercises and sets you actually completed. No timer needed.</p></div>${button(completedDraft ? "Continue workout log" : "Log completed workout", "completedLog", "primary")}</div>` +
-      `<section class="tr-banner ${s.paused ? "paused" : ""}"><div><span class=eyebrow>YOUR TRAINING JOURNAL</span><h2>${s.paused ? "A little space to begin again." : s.active ? "Your workout, ready to resume." : "Make room for your next session."}</h2><p>${s.paused ? "Training is paused until you choose to restart. Your records stay here." : p ? esc(p.name) + " · Planned today" : "No workout planned for today."}</p></div><div class=tr-actions>${s.paused ? button("Restart training", "restart", "primary") : s.active ? button("Resume workout", "resumeView", "primary") : button("Track live · optional", "start", "soft")}${!s.paused ? button("Pause training", "pauseTraining", "soft") : ""}</div><svg class=tr-art viewBox="0 0 200 140" aria-hidden=true><path d="M-10 140Q40 20 105 72T220 20V150" fill="#c8b8ec"/><path d="M-10 140Q50 70 120 108T230 65V150" fill="#95c8bd"/><g transform="rotate(-25 110 65)" fill="#516a7d"><rect x="55" y="61" width="110" height="9" rx="4"/><rect x="57" y="35" width="18" height="61" rx="5"/><rect x="146" y="35" width="18" height="61" rx="5"/><rect x="46" y="45" width="9" height="42" rx="3"/><rect x="167" y="45" width="9" height="42" rx="3"/></g></svg></section><div class=tr-stats>${[
+      `<details class=tr-live-options ${liveExpanded ? "open" : ""}><summary>Optional live tracking</summary><section class="tr-banner ${s.paused ? "paused" : ""}"><div><span class=eyebrow>YOUR TRAINING JOURNAL</span><h2>${s.paused ? "A little space to begin again." : s.active ? "Your workout, ready to resume." : "Make room for your next session."}</h2><p>${s.paused ? "Training is paused until you choose to restart. Your records stay here." : p ? esc(p.name) + " · Planned today" : "No workout planned for today."}</p></div><div class=tr-actions>${s.paused ? button("Restart training", "restart", "primary") : s.active ? button("Resume workout", "resumeView", "primary") : button("Track live · optional", "start", "soft")}${!s.paused ? button("Pause training", "pauseTraining", "soft") : ""}</div><svg class=tr-art viewBox="0 0 200 140" aria-hidden=true><path d="M-10 140Q40 20 105 72T220 20V150" fill="#c8b8ec"/><path d="M-10 140Q50 70 120 108T230 65V150" fill="#95c8bd"/><g transform="rotate(-25 110 65)" fill="#516a7d"><rect x="55" y="61" width="110" height="9" rx="4"/><rect x="57" y="35" width="18" height="61" rx="5"/><rect x="146" y="35" width="18" height="61" rx="5"/><rect x="46" y="45" width="9" height="42" rx="3"/><rect x="167" y="45" width="9" height="42" rx="3"/></g></svg></section></details><div class=tr-stats>${[
         ["This week", a.history.length ? a.week + " sessions" : "Not recorded"],
         [
           "This month",
@@ -438,7 +444,7 @@ export function createTraining(api, root) {
     const list = state().library.filter(
       (e) =>
         !e.archived &&
-        (!query || e.name.toLowerCase().includes(query.toLowerCase())) &&
+        (!query || searchText(e.name).includes(searchText(query))) &&
         (!equipment || e.equipment === equipment) &&
         (!group ||
           (group === "0"
@@ -539,6 +545,7 @@ export function createTraining(api, root) {
   function render() {
     const el = host();
     if (!el) return;
+    liveExpanded = el.querySelector(".tr-live-options")?.open ?? liveExpanded;
     const focused = root.activeElement,
       key = focused?.dataset.key,
       selection = focused?.selectionStart;
@@ -619,9 +626,24 @@ export function createTraining(api, root) {
         .slice(0, 8);
     api.modal(
       ex.name,
-      `<section class=exercise-demo id=exerciseDemo>${exerciseDemos[id]?'<h3>3D exercise reference</h3><button type=button id=loadExerciseDemo>Load 3D demonstration</button><p>Loads only this exercise and its shared model. Illustrative coded movement, not medically validated guidance.</p>':'<h3>Exercise demonstration</h3><p>No compatible 3D animation is included for this exercise. Instructions and your recorded history remain available.</p>'}</section><p>${esc(ex.equipment)} · ${esc(ex.mode)}</p><p><b>Primary:</b> ${ex.primary.map((m) => muscleNames[m]).join(", ") || "Cardio"}</p><p><b>Secondary:</b> ${ex.secondary.map((m) => muscleNames[m]).join(", ") || "None specified"}</p><p>${esc(ex.instructions)}</p><p>${p ? "Recorded PR · " + (p.weight ? p.weight + " kg · " : "") + p.reps + " reps" + (p.estimated1rm ? " · Estimated 1RM " + p.estimated1rm.toFixed(1) + " kg" : "") : "No personal performance recorded."}</p><h3>Recorded progression</h3>${p ? spark(p.points, "weight", "External weight · kg") + spark(p.points, "reps", "Repetitions") + p.points.map((x) => `<p>${x.date}: ${x.weight} kg · ${x.reps} reps · ${x.volume} kg working volume</p>`).join("") : empty("No relevant workout history.")}<h3>Alternatives</h3><p>${alternatives.map((e) => esc(e.name)).join(" · ") || "No matching alternatives."}</p>${ex.archived !== undefined ? "<div id=trCustomActions></div>" : ""}`,
+      `<section class=exercise-demo id=exerciseDemo>${exerciseDemos[id] ? "<h3>3D exercise reference</h3><button type=button id=loadExerciseDemo>Load 3D demonstration</button><p>Loads only this exercise and its shared model. Illustrative coded movement, not medically validated guidance.</p>" : "<h3>Exercise demonstration</h3><p>No compatible 3D animation is included for this exercise. Instructions and your recorded history remain available.</p>"}</section><p>${esc(ex.equipment)} · ${esc(ex.mode)}</p><p><b>Primary:</b> ${ex.primary.map((m) => muscleNames[m]).join(", ") || "Cardio"}</p><p><b>Secondary:</b> ${ex.secondary.map((m) => muscleNames[m]).join(", ") || "None specified"}</p><p>${esc(ex.instructions)}</p><p>${p ? "Recorded PR · " + (p.weight ? p.weight + " kg · " : "") + p.reps + " reps" + (p.estimated1rm ? " · Estimated 1RM " + p.estimated1rm.toFixed(1) + " kg" : "") : "No personal performance recorded."}</p><h3>Recorded progression</h3>${p ? spark(p.points, "weight", "External weight · kg") + spark(p.points, "reps", "Repetitions") + p.points.map((x) => `<p>${x.date}: ${x.weight} kg · ${x.reps} reps · ${x.volume} kg working volume</p>`).join("") : empty("No relevant workout history.")}<h3>Alternatives</h3><p>${alternatives.map((e) => esc(e.name)).join(" · ") || "No matching alternatives."}</p>${ex.archived !== undefined ? "<div id=trCustomActions></div>" : ""}`,
     );
-    const demoButton=document.querySelector('#loadExerciseDemo');if(demoButton)demoButton.onclick=async()=>{demoButton.disabled=true;demoButton.textContent='Loading reference…';const el=document.querySelector('#exerciseDemo');try{const {mountExerciseDemo}=await import('./exercise-viewer.js');if(el.isConnected&&document.querySelector('dialog').open)await mountExerciseDemo(el,exerciseDemos[id])}catch(e){if(el.isConnected)el.innerHTML='<p>3D reference unavailable. Reconnect to load it. Exercise instructions remain available.</p>'}};
+    const demoButton = document.querySelector("#loadExerciseDemo");
+    if (demoButton)
+      demoButton.onclick = async () => {
+        demoButton.disabled = true;
+        demoButton.textContent = "Loading reference…";
+        const el = document.querySelector("#exerciseDemo");
+        try {
+          const { mountExerciseDemo } = await import("./exercise-viewer.js");
+          if (el.isConnected && document.querySelector("dialog").open)
+            await mountExerciseDemo(el, exerciseDemos[id]);
+        } catch (e) {
+          if (el.isConnected)
+            el.innerHTML =
+              "<p>3D reference unavailable. Reconnect to load it. Exercise instructions remain available.</p>";
+        }
+      };
     if (ex.archived !== undefined) {
       const div = document.querySelector("#trCustomActions");
       div.innerHTML =
@@ -712,7 +734,7 @@ export function createTraining(api, root) {
     const draw = (q) => {
       list.innerHTML = state()
         .library.filter(
-          (e) => !e.archived && e.name.toLowerCase().includes(q.toLowerCase()),
+          (e) => !e.archived && searchText(e.name).includes(searchText(q)),
         )
         .map(
           (e) =>

@@ -205,6 +205,65 @@ test("training D1 atomic sessions, receipts, stale edits, readback, Muse scopes,
         .status,
       403,
     );
+    const recordId = crypto.randomUUID(),
+      recordOp = {
+        action: "workout.record",
+        workout: {
+          name: "Muse completed fixture",
+          date: "2026-01-04",
+          durationMinutes: null,
+          notes: "Private fixture note",
+          exercises: [
+            {
+              exerciseId: "barbell-bench-press",
+              notes: "",
+              sets: [
+                {
+                  ...emptyPrescription(),
+                  weight: 35,
+                  reps: 6,
+                  state: "complete",
+                },
+              ],
+            },
+          ],
+        },
+      };
+    const recorded = await trainingAssistant(request(recordOp, recordId), db);
+    assert.equal(recorded.status, 201);
+    assert.equal(
+      (await trainingAssistant(request(recordOp, recordId), db)).status,
+      200,
+    );
+    await db
+      .prepare("INSERT INTO training_grant VALUES('test','exercise','read')")
+      .run();
+    await db
+      .prepare("INSERT INTO training_grant VALUES('test','analytics','read')")
+      .run();
+    const instructions = await trainingAssistant(
+      new Request(
+        origin +
+          "/api/muse/training?resource=exercise&exerciseId=barbell-bench-press",
+        { headers: { "x-api-key": token } },
+      ),
+      db,
+    );
+    const instructionsBody = await instructions.json();
+    assert.equal(instructionsBody.data.length, 1);
+    assert.ok(instructionsBody.data[0].instructions);
+    const analytics = await trainingAssistant(
+      new Request(
+        origin +
+          "/api/muse/training?resource=analytics&exerciseId=barbell-bench-press",
+        { headers: { "x-api-key": token } },
+      ),
+      db,
+    );
+    const analyticsBody = await analytics.json();
+    assert.ok(analyticsBody.data.prs["barbell-bench-press"]);
+    assert.ok(!JSON.stringify(analyticsBody).includes("Private fixture note"));
+    assert.ok(analyticsBody.data.history.every((h: any) => !("record" in h)));
     const confirmId = crypto.randomUUID(),
       destructive = { action: "session.discard", id: s.id, confirm: true };
     const awaiting = await trainingAssistant(
@@ -249,7 +308,7 @@ test("training D1 atomic sessions, receipts, stale edits, readback, Muse scopes,
       await db
         .prepare("SELECT COUNT(*) n FROM training_assistant_receipt")
         .first<number>("n"),
-      2,
+      3,
     );
   } finally {
     await mf.dispose();

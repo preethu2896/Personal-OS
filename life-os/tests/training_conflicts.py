@@ -11,10 +11,10 @@ def profile(b,key):
 try:
  assert host.stdout.readline().strip()=='Ready'
  with sync_playwright() as p:
-  b=p.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox']);a=profile(b,'desktop');click(a,'Restart training');save(a);sync(a);m=profile(b,'phone')
-  a.context.set_offline(True);m.context.set_offline(True)
+  b=p.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox']);a=profile(b,'desktop');a.locator('.tr-live-options summary').click();click(a,'Restart training');save(a);sync(a);m=profile(b,'phone')
+  m.locator('.tr-live-options summary').click();a.context.set_offline(True);m.context.set_offline(True)
   for page in [a,m]:
-   click(page,'Start workout');click(page,'Add exercise');page.locator('#trPickSearch').fill('barbell bench');page.locator('#trPickList button').first.click();page.locator('[data-field=weight]').fill('20');page.locator('[data-field=weight]').blur();page.locator('[data-field=reps]').fill('8');page.locator('[data-field=reps]').blur();click(page,'Complete set 1');expect(page.locator('.tr-set.complete')).to_have_count(1)
+   click(page,'Track live · optional');click(page,'Add exercise');page.locator('#trPickSearch').fill('barbell bench');page.locator('#trPickList button').first.click();page.locator('[data-field=weight]').fill('20');page.locator('[data-field=weight]').blur();page.locator('[data-field=reps]').fill('8');page.locator('[data-field=reps]').blur();click(page,'Complete set 1');expect(page.locator('.tr-set.complete')).to_have_count(1)
   a.context.set_offline(False);sync(a);m.context.set_offline(False);expect(m.locator('#state')).to_contain_text('Conflicting edit',timeout=20000);m.locator('#workspacePage #sync').click();expect(m.get_by_role('button',name='Download local workout copy')).to_be_visible();expect(m.get_by_role('button',name='Use this device',exact=True)).not_to_be_visible();m.get_by_role('button',name='Use other device',exact=True).click();expect(m.locator('dialog')).not_to_be_visible();sync(m)
   count=m.evaluate('''async()=>{const {openJournal}=await import('/store.js');const j=await openJournal('life-os-owner-v1');const s=await j.snapshot();return s.records.filter(r=>r.kind==='training'&&r.entry.type==='session').length}''');assert count==1
   archives=m.evaluate('''()=>new Promise((resolve,reject)=>{const r=indexedDB.open('life-os-owner-v1');r.onsuccess=()=>{const q=r.result.transaction('meta').objectStore('meta').getAll();q.onsuccess=()=>resolve(q.result.filter(x=>x.id.startsWith('review:')&&x.local?.kind==='training').length)}})''');assert archives>=3

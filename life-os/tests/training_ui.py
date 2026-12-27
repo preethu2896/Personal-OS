@@ -22,7 +22,7 @@ with sync_playwright() as p:
  a=profile(b,1440,'desktop');click(a,'Dashboard');expect(a.locator('#trainingApp')).to_contain_text('Training is paused')
  for w,h in [(1440,900),(390,844),(320,720)]:
   a.set_viewport_size({'width':w,'height':h});nooverflow(a);a.screenshot(path=f'local/training-{w}-paused.png',full_page=True)
- click(a,'Restart training');save(a);click(a,'Start workout');expect(a.locator('.tr-session')).to_be_visible();click(a,'Add exercise')
+ a.locator('.tr-live-options summary').click();click(a,'Restart training');save(a);click(a,'Track live · optional');expect(a.locator('.tr-session')).to_be_visible();click(a,'Add exercise')
  a.locator('#trPickSearch').fill('barbell bench');a.locator('#trPickList button').first.click();expect(a.locator('dialog')).not_to_be_visible()
  a.locator('[data-field=weight]').fill('40');a.locator('[data-field=weight]').blur();a.locator('[data-field=reps]').fill('10');a.locator('[data-field=reps]').blur();click(a,'Complete set 1');expect(a.locator('.tr-set.complete')).to_have_count(1);synced(a)
  expect(a.locator('.tr-rest')).to_contain_text('1:')

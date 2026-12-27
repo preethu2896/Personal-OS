@@ -675,3 +675,28 @@ dialog [name="secondary"] {
     font-size: 27px;
   }
 }
+.tr-live-options {
+  margin: 0 0 16px;
+}
+.tr-live-options > summary {
+  cursor: pointer;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  padding: 10px 13px;
+  color: #656077;
+  border: 1px solid #ddd7e5;
+  border-radius: 9px;
+  background: #f6f3fa;
+}
+.tr-live-options > summary:before {
+  content: "›";
+  font-size: 22px;
+  margin-right: 10px;
+}
+.tr-live-options[open] > summary:before {
+  transform: rotate(90deg);
+}
+.tr-live-options .tr-banner {
+  margin-top: 10px;
+}

@@ -22,3 +22,14 @@ Catalogue: 127 unchanged Life OS IDs, 105 matched (46 exact IDs plus 59 reviewed
 Official Cloudflare platform limits currently list 20,000 static files per Free Worker and 25 MiB per file. Our protected asset requests still invoke the Worker (run_worker_first), so its 100,000/day Free request and 10ms CPU limits apply. Source: https://developers.cloudflare.com/workers/platform/limits/ and https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/ . These are platform limits, not measured account headroom.
 
 Viewer integration is on this development branch, not production. Exact next step: browser-verify real animation playback/rotation/zoom, unsupported states, cache behaviour and WebGL disposal; add asset/mapping/API checks before final screenshots and review. No merge or deployment has been requested.
+
+
+## Milestone 2 — real viewer and shared API verification
+
+Previous pushed implementation checkpoint: 30f2027. All 105 selected clips now pass actual WebGL rendering checks, with nonempty triangles and valid frames; all also pass finite/changing geometry checks and rig-hash checks. Browser interaction tests passed playback/pause/restart, rotate/zoom/reset, speed, muscle emphasis, missing-animation fallback, lazy requests, offline warmed-cache playback, disposal and preserved Body inspection at 1440/390/320px. An accessible-label issue was corrected during verification.
+
+33 application/domain/asset tests and 5 deployment guard tests passed. The viewer bundle is compared to rebuilt source by a deterministic test, without modifying Dots' CI commands. Muse now accepts completed-workout writes under session.write, preserves idempotency, supports exercise-specific instructions/history/PR reads and excludes private session notes from analytics-only responses. Confirmed historical exercise additions were corrected and tested.
+
+Measured in Chromium with software SwiftShader, not a physical GPU: all 105 rendered in 45.15 seconds; the bench-press sample produced 6.84 animation geometry updates/second over 3.216 seconds. This does not certify mobile performance or presentation FPS. Reported JS heap after the stress sequence was 58,353,406 bytes, not total/GPU memory. One cold bench reference requested 8 files totalling approximately 2.94 MB; warm loads reused local cached assets. Full raw measurements are in docs/performance. Cache has a 32 MiB bound and only contains versioned reference assets, never personal records. The renderer is paused by default, capped at 30 updates/second and DPR 1.5; it releases its WebGL context on close and stops on hiding.
+
+Exact next step: finish the sequential legacy Training/auth/Planner/Health/Projects/Money regressions, capture final isolated screenshots, update the master checklist and push the review checkpoint. No production build, migration, account connection or merge was performed.

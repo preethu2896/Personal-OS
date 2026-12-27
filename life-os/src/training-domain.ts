@@ -308,6 +308,7 @@ export const trainingOperation = z.discriminatedUnion("action", [
   }),
   z.strictObject({
     action: z.literal("session.exercise.add"),
+    ...confirm,
     ...sid,
     exerciseId: z.string().min(1).max(150),
   }),
@@ -671,17 +672,22 @@ export function planTrainingOperation(
     ordinal: number,
     values: Partial<z.infer<typeof prescription>> = {},
   ) {
-    return put({
-      type: "set",
-      sessionId,
-      slotId,
-      ordinal,
-      ...emptyPrescription(),
-      ...values,
-      state: "pending",
-      completedAt: null,
-      deleted: false,
-    });
+    return put(
+      {
+        type: "set",
+        sessionId,
+        slotId,
+        ordinal,
+        ...emptyPrescription(),
+        ...values,
+        state: "pending",
+        completedAt: null,
+        deleted: false,
+      },
+      newId(),
+      undefined,
+      confirmation,
+    );
   }
   function rest(id: string, end: number | null, remaining = 0) {
     return put({ type: "rest", sessionId: id, end, remaining }, "rest-" + id);
@@ -1168,7 +1174,7 @@ export function trainingAnalytics(
         estimated1rm: number;
         points: {
           date: string;
-          at: number;
+          at: number | null;
           weight: number;
           reps: number;
           volume: number;
@@ -1208,7 +1214,7 @@ export function trainingAnalytics(
       );
       const values = {
         date: sessionDay(r),
-        at: r.entry.started ?? r.created,
+        at: r.entry.started,
         weight: Math.max(0, ...weighted.map((s) => s.entry.weight ?? 0)),
         reps: Math.max(0, ...working.map((s) => s.entry.reps ?? 0)),
         seconds: Math.max(0, ...working.map((s) => s.entry.seconds ?? 0)),

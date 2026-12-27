@@ -305,6 +305,7 @@ test("retrospective workouts preserve dates, unknown duration and paused state w
   assert.equal(trainingState(f.rows).active, undefined);
   const a = trainingAnalytics(f.rows, f.now);
   assert.equal(a.history[0]!.duration, null);
+  assert.equal(a.prs["barbell-bench-press"]!.points[0]!.at, null);
   assert.equal(a.history[0]!.date, "2026-05-30");
   assert.equal(a.volume, 400);
   assert.equal(muscleDistribution(f.rows, "today", f.now)[1], undefined);
@@ -360,4 +361,35 @@ test("retrospective workouts preserve dates, unknown duration and paused state w
       }),
     /future/,
   );
+});
+
+test("confirmed historical exercise additions preserve original sets and allow subsequent set corrections", () => {
+  const f = fixture();
+  f.run({
+    action: "workout.record",
+    workout: {
+      name: "Historical fixture",
+      date: "2026-05-30",
+      durationMinutes: null,
+      notes: "",
+      exercises: [
+        {
+          exerciseId: "barbell-bench-press",
+          notes: "",
+          sets: [
+            { ...emptyPrescription(), weight: 40, reps: 10, state: "complete" },
+          ],
+        },
+      ],
+    },
+  });
+  const session = trainingState(f.rows).of("session")[0]!;
+  f.run({
+    action: "session.exercise.add",
+    id: session.id,
+    exerciseId: "lat-pulldown",
+    confirm: true,
+  });
+  assert.equal(sessionSets(f.rows, session.id).length, 2);
+  assert.equal(trainingAnalytics(f.rows, f.now).volume, 400);
 });

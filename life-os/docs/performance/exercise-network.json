@@ -1,0 +1,102 @@
+{
+  "coldRequests": 8,
+  "allRequests": 16,
+  "resources": [
+    {
+      "name": "talktofit-af19398/clips/barbell-bench-press-male.bin",
+      "transferSize": 154268,
+      "encodedBodySize": 153968,
+      "duration": 39.10000000009313
+    },
+    {
+      "name": "talktofit-af19398/rigs/body-grip-male.json",
+      "transferSize": 655,
+      "encodedBodySize": 355,
+      "duration": 97.4000000001397
+    },
+    {
+      "name": "talktofit-af19398/rigs/body-grip-male.bin",
+      "transferSize": 1231212,
+      "encodedBodySize": 1230912,
+      "duration": 118.30000000004657
+    },
+    {
+      "name": "talktofit-af19398/equipment/bar-heavy.json",
+      "transferSize": 451,
+      "encodedBodySize": 151,
+      "duration": 115.19999999995343
+    },
+    {
+      "name": "talktofit-af19398/equipment/bar-heavy.bin",
+      "transferSize": 454976,
+      "encodedBodySize": 454676,
+      "duration": 118.9000000001397
+    },
+    {
+      "name": "talktofit-af19398/equipment/gym-olympic-flat-bench.json",
+      "transferSize": 463,
+      "encodedBodySize": 163,
+      "duration": 162.39999999990687
+    },
+    {
+      "name": "talktofit-af19398/equipment/gym-olympic-flat-bench.bin",
+      "transferSize": 348512,
+      "encodedBodySize": 348212,
+      "duration": 161.9000000001397
+    },
+    {
+      "name": "talktofit-af19398/skins/male.jpg",
+      "transferSize": 752693,
+      "encodedBodySize": 752393,
+      "duration": 168.9000000001397
+    },
+    {
+      "name": "talktofit-af19398/clips/barbell-bench-press-male.bin",
+      "transferSize": 0,
+      "encodedBodySize": 153968,
+      "duration": 30.100000000093132
+    },
+    {
+      "name": "talktofit-af19398/rigs/body-grip-male.json",
+      "transferSize": 0,
+      "encodedBodySize": 355,
+      "duration": 89.70000000018626
+    },
+    {
+      "name": "talktofit-af19398/rigs/body-grip-male.bin",
+      "transferSize": 0,
+      "encodedBodySize": 1230912,
+      "duration": 100.5
+    },
+    {
+      "name": "talktofit-af19398/equipment/bar-heavy.json",
+      "transferSize": 0,
+      "encodedBodySize": 151,
+      "duration": 97.5
+    },
+    {
+      "name": "talktofit-af19398/equipment/bar-heavy.bin",
+      "transferSize": 0,
+      "encodedBodySize": 454676,
+      "duration": 108.4000000001397
+    },
+    {
+      "name": "talktofit-af19398/equipment/gym-olympic-flat-bench.json",
+      "transferSize": 0,
+      "encodedBodySize": 163,
+      "duration": 102.30000000004657
+    },
+    {
+      "name": "talktofit-af19398/equipment/gym-olympic-flat-bench.bin",
+      "transferSize": 0,
+      "encodedBodySize": 348212,
+      "duration": 109.10000000009313
+    },
+    {
+      "name": "talktofit-af19398/skins/male.jpg",
+      "transferSize": 0,
+      "encodedBodySize": 752393,
+      "duration": 136.89999999990687
+    }
+  ]
+}

@@ -29,7 +29,11 @@ for (const file of readdirSync("migrations")
       .map((s) => db.prepare(s)),
   );
 }
-await db.prepare("UPDATE loan SET outstanding_paise=10000000,next_paise=250000,next_due='2030-01-15',source='fixture' WHERE id='canara'").run();
+await db
+  .prepare(
+    "UPDATE loan SET outstanding_paise=10000000,next_paise=250000,next_due='2030-01-15',source='fixture' WHERE id='canara'",
+  )
+  .run();
 const origin = process.argv.includes("--devices")
   ? "http://localhost:4567"
   : "http://127.0.0.1:4567";
@@ -82,9 +86,19 @@ const app = createServer(async (req, res) => {
             ? "text/html"
             : file.endsWith(".svg")
               ? "image/svg+xml"
-              : "text/css";
+              : file.endsWith(".jpg")
+                ? "image/jpeg"
+                : file.endsWith(".webp")
+                  ? "image/webp"
+                  : file.endsWith(".bin")
+                    ? "application/octet-stream"
+                    : file.endsWith(".json")
+                      ? "application/json"
+                      : "text/css";
         return new Response(
-          file.endsWith(".bin") || file.endsWith(".webp")
+          file.endsWith(".bin") ||
+            file.endsWith(".webp") ||
+            file.endsWith(".jpg")
             ? readFileSync("web" + file)
             : readFileSync("web" + file, "utf8")
                 .replace('location.hostname==="life.test"', "true")

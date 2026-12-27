@@ -20,3 +20,6 @@
 
 # Private transient CI configuration (never commit)
 **/.wrangler.production.json
+
+# Isolated exercise viewer measurements (reviewed reports live in docs/performance)
+**/local/exercise-*.json

@@ -118,14 +118,63 @@ export async function trainingAssistant(req: Request, db: D1Database) {
         : resource === "session"
           ? ["session", "set"]
           : [resource];
+    const exerciseId = url.searchParams.get("exerciseId");
+    if (exerciseId && !state.library.some((e) => e.id === exerciseId))
+      return reject("exercise_not_found", 404);
+    if (resource === "analytics") {
+      const analytics = trainingAnalytics(rows),
+        history = analytics.history.filter(
+          (h) =>
+            !exerciseId ||
+            h.record.entry.exercises.some((e) => e.exerciseId === exerciseId),
+        );
+      return reply({
+        resource,
+        data: {
+          ...analytics,
+          prs: exerciseId
+            ? { [exerciseId]: analytics.prs[exerciseId] ?? null }
+            : analytics.prs,
+          history: history.map((h) => ({
+            id: h.record.id,
+            name: h.record.entry.name,
+            date: h.date,
+            volume: h.volume,
+            sets: h.sets,
+            duration: h.duration,
+          })),
+        },
+      });
+    }
+    const sessions = exerciseId
+      ? state
+          .of("session")
+          .filter((r) =>
+            r.entry.exercises.some((e) => e.exerciseId === exerciseId),
+          )
+      : [];
     return reply({
       resource,
       data:
-        resource === "analytics"
-          ? trainingAnalytics(rows)
-          : resource === "exercise"
-            ? state.library
-            : rows.filter((r) => types.includes(r.entry.type)),
+        resource === "exercise"
+          ? state.library.filter((e) => !exerciseId || e.id === exerciseId)
+          : rows.filter((r) => {
+              const e = r.entry;
+              if (!types.includes(e.type)) return false;
+              if (!exerciseId) return true;
+              if (e.type === "session")
+                return sessions.some((s) => s.id === r.id);
+              if (e.type === "set")
+                return sessions.some(
+                  (s) =>
+                    s.id === e.sessionId &&
+                    s.entry.exercises.some(
+                      (x) =>
+                        x.slotId === e.slotId && x.exerciseId === exerciseId,
+                    ),
+                );
+              return false;
+            }),
     });
   }
   if (!z.uuid().safeParse(requestId).success)

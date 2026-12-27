@@ -1,0 +1,643 @@
+{
+  "renderer": "Chromium SwiftShader (software), not physical GPU verification",
+  "count": 105,
+  "elapsedSeconds": 45.1537710099999,
+  "animations": [
+    {
+      "id": "barbell-bench-press",
+      "frames": 108,
+      "error": 0,
+      "triangles": 64229
+    },
+    {
+      "id": "barbell-incline-bench-press",
+      "frames": 108,
+      "error": 0,
+      "triangles": 67594
+    },
+    {
+      "id": "dumbbell-bench-press",
+      "frames": 102,
+      "error": 0,
+      "triangles": 56073
+    },
+    {
+      "id": "dumbbell-incline-bench-press",
+      "frames": 102,
+      "error": 0,
+      "triangles": 56074
+    },
+    {
+      "id": "dumbbell-decline-bench-press",
+      "frames": 102,
+      "error": 0,
+      "triangles": 57946
+    },
+    {
+      "id": "machine-chest-press",
+      "frames": 102,
+      "error": 0,
+      "triangles": 63817
+    },
+    {
+      "id": "smith-machine-bench-press",
+      "frames": 108,
+      "error": 0,
+      "triangles": 76056
+    },
+    {
+      "id": "cable-chest-press",
+      "frames": 96,
+      "error": 0,
+      "triangles": 66076
+    },
+    {
+      "id": "dumbbell-chest-fly",
+      "frames": 114,
+      "error": 0,
+      "triangles": 56073
+    },
+    {
+      "id": "dumbbell-incline-chest-fly",
+      "frames": 114,
+      "error": 0,
+      "triangles": 56074
+    },
+    {
+      "id": "cable-pec-fly",
+      "frames": 102,
+      "error": 0,
+      "triangles": 99355
+    },
+    {
+      "id": "machine-pec-fly",
+      "frames": 102,
+      "error": 0,
+      "triangles": 69832
+    },
+    {
+      "id": "push-up",
+      "frames": 90,
+      "error": 0,
+      "triangles": 43519
+    },
+    {
+      "id": "incline-push-up",
+      "frames": 90,
+      "error": 0,
+      "triangles": 45787
+    },
+    {
+      "id": "decline-push-up",
+      "frames": 90,
+      "error": 0,
+      "triangles": 45787
+    },
+    {
+      "id": "barbell-bent-over-row",
+      "frames": 96,
+      "error": 0,
+      "triangles": 51251
+    },
+    {
+      "id": "dumbbell-row-unilateral",
+      "frames": 96,
+      "error": 0,
+      "triangles": 45711
+    },
+    {
+      "id": "chest-supported-dumbbell-row",
+      "frames": 96,
+      "error": 0,
+      "triangles": 50387
+    },
+    {
+      "id": "machine-seated-cable-row",
+      "frames": 96,
+      "error": 0,
+      "triangles": 77197
+    },
+    {
+      "id": "machine-plate-loaded-t-bar-row",
+      "frames": 96,
+      "error": 0,
+      "triangles": 45139
+    },
+    {
+      "id": "machine-neutral-row",
+      "frames": 96,
+      "error": 0,
+      "triangles": 56715
+    },
+    {
+      "id": "meadows-row",
+      "frames": 96,
+      "error": 0,
+      "triangles": 44251
+    },
+    {
+      "id": "lat-pulldown",
+      "frames": 102,
+      "error": 0,
+      "triangles": 64742
+    },
+    {
+      "id": "straight-arm-lat-pulldown",
+      "frames": 96,
+      "error": 0,
+      "triangles": 71413
+    },
+    {
+      "id": "machine-lat-pullover",
+      "frames": 114,
+      "error": 0,
+      "triangles": 69328
+    },
+    {
+      "id": "inverted-row",
+      "frames": 96,
+      "error": 0,
+      "triangles": 44587
+    },
+    {
+      "id": "machine-assisted-pull-up",
+      "frames": 102,
+      "error": 0,
+      "triangles": 66136
+    },
+    {
+      "id": "barbell-overhead-press",
+      "frames": 102,
+      "error": 0,
+      "triangles": 51251
+    },
+    {
+      "id": "dumbbell-seated-overhead-press",
+      "frames": 96,
+      "error": 0,
+      "triangles": 56100
+    },
+    {
+      "id": "arnold-press",
+      "frames": 114,
+      "error": 0,
+      "triangles": 47903
+    },
+    {
+      "id": "selectorized-overhead-press-machine",
+      "frames": 102,
+      "error": 0,
+      "triangles": 65402
+    },
+    {
+      "id": "landmine-press",
+      "frames": 96,
+      "error": 0,
+      "triangles": 44251
+    },
+    {
+      "id": "dumbbell-lateral-raise",
+      "frames": 96,
+      "error": 0,
+      "triangles": 47903
+    },
+    {
+      "id": "dumbbell-front-raise",
+      "frames": 96,
+      "error": 0,
+      "triangles": 47903
+    },
+    {
+      "id": "reverse-pec-deck",
+      "frames": 102,
+      "error": 0,
+      "triangles": 69316
+    },
+    {
+      "id": "dumbbell-rear-delt-fly",
+      "frames": 96,
+      "error": 0,
+      "triangles": 47903
+    },
+    {
+      "id": "cable-rope-face-pulls",
+      "frames": 96,
+      "error": 0,
+      "triangles": 73141
+    },
+    {
+      "id": "dumbbell-shrug",
+      "frames": 78,
+      "error": 0,
+      "triangles": 47903
+    },
+    {
+      "id": "barbell-shrug",
+      "frames": 78,
+      "error": 0,
+      "triangles": 55778
+    },
+    {
+      "id": "barbell-curl",
+      "frames": 96,
+      "error": 0,
+      "triangles": 51088
+    },
+    {
+      "id": "dumbbell-curl",
+      "frames": 102,
+      "error": 0,
+      "triangles": 47903
+    },
+    {
+      "id": "dumbbell-hammer-curl",
+      "frames": 96,
+      "error": 0,
+      "triangles": 47903
+    },
+    {
+      "id": "dumbbell-incline-curl",
+      "frames": 96,
+      "error": 0,
+      "triangles": 56063
+    },
+    {
+      "id": "ez-bar-preacher-curl",
+      "frames": 96,
+      "error": 0,
+      "triangles": 59806
+    },
+    {
+      "id": "cable-bar-curl",
+      "frames": 96,
+      "error": 0,
+      "triangles": 71413
+    },
+    {
+      "id": "dumbbell-concentration-curl",
+      "frames": 96,
+      "error": 0,
+      "triangles": 53881
+    },
+    {
+      "id": "reverse-grip-barbell-curl",
+      "frames": 96,
+      "error": 0,
+      "triangles": 51088
+    },
+    {
+      "id": "cable-bar-pushdown",
+      "frames": 90,
+      "error": 0,
+      "triangles": 71413
+    },
+    {
+      "id": "cable-rope-overhead-tricep-extension",
+      "frames": 96,
+      "error": 0,
+      "triangles": 73141
+    },
+    {
+      "id": "dumbbell-seated-overhead-tricep-extension",
+      "frames": 96,
+      "error": 0,
+      "triangles": 53908
+    },
+    {
+      "id": "ez-bar-skullcrusher",
+      "frames": 102,
+      "error": 0,
+      "triangles": 59701
+    },
+    {
+      "id": "dumbbell-tricep-kickback",
+      "frames": 90,
+      "error": 0,
+      "triangles": 47903
+    },
+    {
+      "id": "barbell-close-grip-bench-press",
+      "frames": 108,
+      "error": 0,
+      "triangles": 64229
+    },
+    {
+      "id": "bench-dips",
+      "frames": 96,
+      "error": 0,
+      "triangles": 45787
+    },
+    {
+      "id": "barbell-wrist-curl",
+      "frames": 78,
+      "error": 0,
+      "triangles": 54909
+    },
+    {
+      "id": "barbell-wrist-curl",
+      "frames": 78,
+      "error": 0,
+      "triangles": 54909
+    },
+    {
+      "id": "dead-hang",
+      "frames": 120,
+      "error": 0,
+      "triangles": 44479
+    },
+    {
+      "id": "barbell-squat",
+      "frames": 120,
+      "error": 0,
+      "triangles": 55778
+    },
+    {
+      "id": "front-squat",
+      "frames": 120,
+      "error": 0,
+      "triangles": 51251
+    },
+    {
+      "id": "dumbbell-goblet-squat",
+      "frames": 120,
+      "error": 0,
+      "triangles": 45711
+    },
+    {
+      "id": "machine-hack-squat",
+      "frames": 120,
+      "error": 0,
+      "triangles": 71450
+    },
+    {
+      "id": "machine-leg-press",
+      "frames": 114,
+      "error": 0,
+      "triangles": 66841
+    },
+    {
+      "id": "smith-machine-squat",
+      "frames": 120,
+      "error": 0,
+      "triangles": 67886
+    },
+    {
+      "id": "machine-leg-extension",
+      "frames": 102,
+      "error": 0,
+      "triangles": 66133
+    },
+    {
+      "id": "bulgarian-split-squat",
+      "frames": 114,
+      "error": 0,
+      "triangles": 45787
+    },
+    {
+      "id": "dumbbell-reverse-lunge",
+      "frames": 168,
+      "error": 0,
+      "triangles": 47903
+    },
+    {
+      "id": "dumbbell-walking-lunges",
+      "frames": 156,
+      "error": 0,
+      "triangles": 47903
+    },
+    {
+      "id": "bodyweight-squat",
+      "frames": 120,
+      "error": 0,
+      "triangles": 43519
+    },
+    {
+      "id": "barbell-romanian-deadlift",
+      "frames": 120,
+      "error": 0,
+      "triangles": 55778
+    },
+    {
+      "id": "barbell-deadlift",
+      "frames": 126,
+      "error": 0,
+      "triangles": 55778
+    },
+    {
+      "id": "trap-bar-deadlift",
+      "frames": 120,
+      "error": 0,
+      "triangles": 51015
+    },
+    {
+      "id": "good-mornings",
+      "frames": 120,
+      "error": 0,
+      "triangles": 51251
+    },
+    {
+      "id": "single-legged-romanian-deadlifts",
+      "frames": 132,
+      "error": 0,
+      "triangles": 43519
+    },
+    {
+      "id": "seated-leg-curl",
+      "frames": 102,
+      "error": 0,
+      "triangles": 68411
+    },
+    {
+      "id": "lying-leg-curl",
+      "frames": 102,
+      "error": 0,
+      "triangles": 65088
+    },
+    {
+      "id": "nordic-hamstring-curl",
+      "frames": 138,
+      "error": 0,
+      "triangles": 45331
+    },
+    {
+      "id": "barbell-hip-thrust",
+      "frames": 102,
+      "error": 0,
+      "triangles": 58142
+    },
+    {
+      "id": "cable-pull-through",
+      "frames": 108,
+      "error": 0,
+      "triangles": 73141
+    },
+    {
+      "id": "sumo-deadlift",
+      "frames": 126,
+      "error": 0,
+      "triangles": 55778
+    },
+    {
+      "id": "machine-hip-abduction",
+      "frames": 90,
+      "error": 0,
+      "triangles": 69280
+    },
+    {
+      "id": "glute-bridge",
+      "frames": 96,
+      "error": 0,
+      "triangles": 43819
+    },
+    {
+      "id": "machine-hip-adduction",
+      "frames": 90,
+      "error": 0,
+      "triangles": 69280
+    },
+    {
+      "id": "standing-calf-raise-machine",
+      "frames": 84,
+      "error": 0,
+      "triangles": 65404
+    },
+    {
+      "id": "seated-calf-raise",
+      "frames": 84,
+      "error": 0,
+      "triangles": 50579
+    },
+    {
+      "id": "calf-press",
+      "frames": 90,
+      "error": 0,
+      "triangles": 66841
+    },
+    {
+      "id": "single-leg-standing-calf-raise",
+      "frames": 84,
+      "error": 0,
+      "triangles": 44263
+    },
+    {
+      "id": "tibialis-raise",
+      "frames": 78,
+      "error": 0,
+      "triangles": 43819
+    },
+    {
+      "id": "crunches",
+      "frames": 84,
+      "error": 0,
+      "triangles": 43819
+    },
+    {
+      "id": "reverse-crunch",
+      "frames": 90,
+      "error": 0,
+      "triangles": 43819
+    },
+    {
+      "id": "hanging-knee-raises",
+      "frames": 96,
+      "error": 0,
+      "triangles": 44479
+    },
+    {
+      "id": "hanging-leg-raise",
+      "frames": 96,
+      "error": 0,
+      "triangles": 44479
+    },
+    {
+      "id": "dead-bug",
+      "frames": 168,
+      "error": 0,
+      "triangles": 43819
+    },
+    {
+      "id": "kneeling-cable-crunch",
+      "frames": 90,
+      "error": 0,
+      "triangles": 73441
+    },
+    {
+      "id": "machine-crunch",
+      "frames": 90,
+      "error": 0,
+      "triangles": 63807
+    },
+    {
+      "id": "pallof-press",
+      "frames": 108,
+      "error": 0,
+      "triangles": 44131
+    },
+    {
+      "id": "front-plank-on-elbows",
+      "frames": 120,
+      "error": 0,
+      "triangles": 43819
+    },
+    {
+      "id": "hollow-body-hold",
+      "frames": 120,
+      "error": 0,
+      "triangles": 43819
+    },
+    {
+      "id": "elbow-side-plank",
+      "frames": 120,
+      "error": 0,
+      "triangles": 43819
+    },
+    {
+      "id": "treadmill-run",
+      "frames": 22,
+      "error": 0,
+      "triangles": 53931
+    },
+    {
+      "id": "indoor-cycling-spin-bike",
+      "frames": 22,
+      "error": 0,
+      "triangles": 46951
+    },
+    {
+      "id": "steady-state-rowing-machine",
+      "frames": 78,
+      "error": 0,
+      "triangles": 50832
+    },
+    {
+      "id": "elliptical",
+      "frames": 34,
+      "error": 0,
+      "triangles": 45871
+    },
+    {
+      "id": "stair-climber",
+      "frames": 135,
+      "error": 0,
+      "triangles": 56081
+    },
+    {
+      "id": "jump-rope",
+      "frames": 17,
+      "error": 0,
+      "triangles": 44863
+    },
+    {
+      "id": "assault-bike",
+      "frames": 26,
+      "error": 0,
+      "triangles": 55932
+    }
+  ],
+  "sample": {
+    "updates": 22,
+    "elapsedMs": 3215.600000000093,
+    "heap": 58353406,
+    "updatesPerSecond": 6.841646971016098
+  }
+}
