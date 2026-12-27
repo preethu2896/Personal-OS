@@ -49,3 +49,8 @@ Review assets: docs/screenshots/phase-5.5b1. Exact next step: review and approve
 ## Owner refinement — model-only presentation
 
 Removed the circled exercise control panel, status caption, speed/muscle selectors and visible footer. The licensed model remains interactive through its canvas, with accessible keyboard controls and reduced-motion support. Required notices remain distributed in the asset licence files. PWA cache versions are advanced so the removed UI does not persist in cached bundles after release. Exact next step: owner reviews the revised feature branch and approves a merge; main/production remain unchanged.
+
+
+## Approved release
+
+Owner explicitly approved merging the model-only viewer update and Training improvements into main. Reviewed code checkpoint: a6cdc52517c5792a8d1ee17a6e9389b93e56ba71. Local pre-release verification passed 33 application/asset tests and 5 deployment guards. Existing production version and D1 record-revision aggregates were recorded read-only. The approved release uses the existing automatic Workers Builds workflow; no manual deployment or migration is authorized/needed. Next: observe the main build, active version, binding, private website and saved-record preservation.
