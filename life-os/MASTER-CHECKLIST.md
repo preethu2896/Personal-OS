@@ -44,3 +44,17 @@ Owner refinement: removed the exercise viewer toolbar/status/footer entirely fro
 Owner explicitly approved merging and deploying the reviewed branch. Approved code checkpoint: a6cdc52517c5792a8d1ee17a6e9389b93e56ba71. Next: push the approved fast-forward merge to main and verify automatic Cloudflare build/deployment, unchanged binding and saved records. No migration is required.
 
 Verified release: main 469b6fe1f34b86f621d64142ac31bc5989fef168, automatic Cloudflare build 9b3662c1-7a82-4e7d-a36d-a29d2b611971 succeeded, active version b494574e-712f-4ef6-b709-a6c5185e6ea6 at 100% traffic. Live 390px owner access/refresh and the model-only viewer passed read-only verification. Existing D1 binding, record aggregates and 11 migrations are unchanged. Next: owner reopens the mobile app and performs physical-device acceptance with real records.
+
+## Phase 5.5B.2 — Nutrition
+
+- [x] Inspect clean local state, fetch latest main, preserve Training release receipt and review deployment runbook.
+- [x] Create feature/nutrition-improvements; no production changes or live account connections.
+- [ ] Verify current official MyFitnessPal/Apple Health/Shortcuts capabilities and limitations.
+- [ ] Implement shared optional-nutrient records, targets, source selection, totals and import contracts.
+- [ ] Implement Fueling categories, dates, trends/history, quick manual logging/edit/delete and reusable meals.
+- [ ] Share authoritative totals/targets with Today; preserve old meals and unknown values.
+- [ ] Prepare denied-by-default Muse permissions and shared operations without live connectivity.
+- [ ] Run isolated desktop/mobile/offline/sync/regression tests; preserve Training and Body/demo assets.
+- [ ] Push tested milestones and final screenshots/report; request approval before main merge.
+
+Next: shared nutrition domain and official capability research. No migration will be applied to production in this phase; any necessary schema change needs a separate compatibility/backup/rollback proposal and approval.
