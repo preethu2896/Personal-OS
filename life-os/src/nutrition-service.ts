@@ -6,6 +6,7 @@ import {
   authorizeNutritionRead,
   type NutritionAccess,
   nutritionSummary,
+  nutritionDay,
   nutritionRows,
   nutritionOperation,
 } from "./nutrition-domain.ts";
@@ -205,7 +206,7 @@ export async function nutritionRequest(
       edits.push({
         id: syncId,
         kind: "health",
-        day: edits[0]!.day,
+        day: nutritionDay(),
         created: previous?.created ?? Date.now(),
         revision: previous?.revision ?? 0,
         entry: {

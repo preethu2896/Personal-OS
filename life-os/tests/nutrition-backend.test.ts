@@ -211,6 +211,23 @@ test("nutrition D1 atomic persistence, replay, stale edits, source authorization
     const rows = await readNutritionRows(db),
       external = rows.find((r) => r.entry.type === "nutrition-total")!;
     assert.equal(external.entry.cal, 100);
+    const historic = {
+      ...imported,
+      record: {
+        ...imported.record,
+        externalId: "prior-day",
+        day: nutritionDay(Date.now() - 86400000),
+        timeZone: "Pacific/Kiritimati",
+      },
+    };
+    const recovered = await api(historic, scope);
+    assert.equal(recovered.status, 201, await recovered.clone().text());
+    const state = await readNutritionRows(db);
+    assert.equal(
+      state.find((r) => r.entry.type === "nutrition-sync")!.day,
+      nutritionDay(),
+    );
+
     assert.equal(rows.filter((r) => r.entry.type === "meal").length, 2);
     assert.equal(
       (
@@ -242,7 +259,7 @@ test("nutrition D1 atomic persistence, replay, stale edits, source authorization
         )
         .bind("nutrition-fixture")
         .first("n"),
-      11,
+      12,
     );
   } finally {
     await mf.dispose();

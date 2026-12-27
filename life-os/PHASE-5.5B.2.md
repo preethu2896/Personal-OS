@@ -31,3 +31,5 @@ The owner explicitly instructed “Continue where stopped and also everytime pus
 ## Verified authorized release
 
 Main `12db7af` activated Worker version `ed5ad9e4-97b2-4c3b-a270-44dfea118a8b` through the existing automatic workflow. Exact served asset hashes, protected access, 1440/390/320px Fueling, Training/Body navigation and unchanged D1 aggregate records/11 migrations were verified read-only. No personal record writes or manual deploy. Build job ID/log visibility remains blocked by current authorization. Next: physical nutrition acceptance. See docs/VERIFIED-NUTRITION-RELEASE.md.
+
+Final backend boundary: import synchronization metadata is dated on the current owner day, independently of a historical or differently zoned nutrient sample. An isolated D1 regression covers historical imports and preserves source date/zone. Next: push/merge the tested correction under owner authorization and verify automatic release. No live adapter, migration or personal data write.

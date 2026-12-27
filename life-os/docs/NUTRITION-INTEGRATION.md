@@ -41,3 +41,5 @@ Targets have no default numeric values or automatic estimates. Partially known i
 - No Git, code, deploy, infrastructure or unrestricted DB operations are exposed.
 
 Exact next integration step after approval: inspect real iPhone Health nutrient samples and Shortcuts field/source permissions, then choose meal versus daily-total transfer and test duplicate/correction/revocation behavior with the owner. Until then statuses remain not connected/not configured.
+
+Sync-status metadata uses the current owner day, independently of the imported meal/snapshot date or time zone. This avoids rejecting a valid historical or differently zoned sample because its status record used the sample day. Source timestamps and day remain unchanged. Covered by the isolated D1 service regression.

@@ -12,3 +12,5 @@
 Pending: physical iPhone/laptop nutrition synchronization, offline and installed-PWA acceptance; current MyFitnessPal→Health→Shortcuts fields/permissions/frequency and live Muse nutrition grant/approval adapter remain Phase 5.6 work. MyFitnessPal API access is not open to new applicants; official CSV export is paid-tier, not implemented or purchased. No external integration is claimed connected.
 
 Exact next step: owner logs one actual meal on iPhone, confirms it appears once on laptop/Today/Fueling, and checks an optional target update. Do not add test meals to production or begin Phase 5.6 without its approval.
+
+Follow-up boundary check: the prepared importer now dates synchronization metadata on the current owner day while retaining the nutrient sample's historical date/time zone. The isolated D1 historical-import assertion and all 40 application tests pass. This changes only the disabled-by-default import service, not the UI, live integrations, schema, authentication or personal records. The follow-up GitHub SHA and active deployment verification are recorded in the final owner reply.
