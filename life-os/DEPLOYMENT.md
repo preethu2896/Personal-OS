@@ -80,3 +80,7 @@ The owner explicitly instructed “Continue where stopped and also everytime pus
 ## Phase 5.6.0 investigation exception
 
 The owner's latest milestone explicitly requires a documentation-only non-production checkpoint and **no main merge without approval**, overriding the earlier standing push-and-merge instruction for this milestone. Use `checkpoint/muse-first-feasibility`. Do not run setup/deployment/provider operations, create credentials, access personal records or apply migrations. No code, dependency, binding or workflow change is required. Evidence, unresolved connector capabilities and the proposed approval-gated transport proof are in `docs/PHASE-5.6.0-MUSE-FEASIBILITY.md`. Publishing a documentation checkpoint is not proof that a Muse/Gmail/Health integration works.
+
+## Phase 5.6.1A restricted proof
+
+Use feature/muse-connectivity-proof, preserving feasibility 005d505. Owner approval is required before main merge; production credential provisioning requires separate explicit approval. The optional MUSE_CONNECTIVITY_CONFIG runtime secret is absent/unconfigured by default and holds only a versioned connectivity verifier, never a raw token. No migration or public wrangler binding/variable is added. Follow docs/PHASE-5.6.1A-MUSE-CONNECTIVITY.md; do not run provisioning or deployment as a local test. Existing main-only CI, private D1 binding generation, keep_vars and migration fingerprint safeguards stay unchanged.

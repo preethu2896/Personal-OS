@@ -88,3 +88,18 @@ This phase supersedes the earlier general push-and-merge instruction: **checkpoi
 - [ ] Source-specific direct integration proposal only where Muse is inadequate; Dodo stays direct and required for Zipora at full launch.
 
 Exact next task after approval: restricted Muse↔Life OS transport proof, then qualify each existing source connection. Do not grant owner-browser/admin access, create credentials, migrate, connect accounts or start provider sync under this investigation authorization. Final checkpoint hash is recorded in Git history and the owner report.
+
+## Phase 5.6.1A — Restricted Muse connectivity proof
+
+Owner approved feasibility and implementation of a connectivity-only proof. This does not authorize main merge, production credentials, provider sync, or general assistant operations. Feasibility 005d505 is preserved in feature/muse-connectivity-proof, based on main e9070b9.
+
+- [x] Owner confirms Muse custom HTTP API with api_key/bearer_header and Secure Vault; exact request compatibility still needs live proof.
+- [x] Implement one HTTPS/JSON probe, fixed connectivity-only scope, verifier-secret separation and early denial on all other routes.
+- [x] Isolated security tests prove strict validation, denied personal access, atomic rate/replay and no non-audit table changes.
+- [ ] Complete existing regressions and measured bundle/local request overhead.
+- [ ] Push final reviewed feature checkpoint; obtain owner merge approval.
+- [ ] Verify automatic deployment after approval; no manual deploy/migration.
+- [ ] Obtain separate production credential approval; finalize secure generator/hash-only operator workflow and vault setup.
+- [ ] Verify a real Muse request, response/audit correlation, expired/revoked denial; never infer this from fixtures.
+
+Exact next step: finish local checks and push the feature branch for review. Scope, setup and remaining gates: docs/PHASE-5.6.1A-MUSE-CONNECTIVITY.md.

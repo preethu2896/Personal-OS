@@ -1,3 +1,9 @@
+import {
+  connectivityPath,
+  connectivityRequest,
+  hasConnectivityCredential,
+  connectivityForbidden,
+} from "./muse-connectivity.ts";
 import { isNutrition, validateNutritionWrites } from "./nutrition-domain.ts";
 import { readNutritionRows, nutritionRequest } from "./nutrition-service.ts";
 import { exerciseAssets } from "./exercise-assets.ts";
@@ -32,6 +38,7 @@ import type { D1Database } from "@cloudflare/workers-types";
 import type { ExecutionContext } from "@cloudflare/workers-types";
 import { z } from "zod";
 export interface Env {
+  MUSE_CONNECTIVITY_CONFIG?: string;
   DB: D1Database;
   ASSETS: { fetch: (r: Request) => Promise<Response> };
 }
@@ -538,6 +545,9 @@ export async function serve(
 }
 export async function handle(req: Request, env: Env, ctx: ExecutionContext) {
   const url = new URL(req.url);
+  if (url.pathname === connectivityPath)
+    return connectivityRequest(req, env.DB, env.MUSE_CONNECTIVITY_CONFIG);
+  if (hasConnectivityCredential(req)) return connectivityForbidden();
   try {
     if (url.pathname === "/api/muse/nutrition")
       return nutritionRequest(req, env.DB);
