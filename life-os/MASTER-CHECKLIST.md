@@ -60,10 +60,13 @@ Verified release: main 469b6fe1f34b86f621d64142ac31bc5989fef168, automatic Cloud
 Next: final edge-case and page/Training regression checks, screenshots and review receipt. No migration will be applied to production in this phase; any necessary schema change needs a separate compatibility/backup/rollback proposal and approval.
 
 - [x] Owner approval to push and merge verified nutrition changes (explicit latest chat instruction).
-- [ ] Automatic Cloudflare build/deployment verification after approved merge.
+- [x] Automatic release active and exact source assets/private access/runtime binding/D1 aggregates verified.
+- [ ] Cloudflare build job ID/log inspection (current operator authorization returns 403; dashboard sign-in required).
 - [ ] Physical iPhone/laptop nutrition/offline/PWA acceptance.
 - [ ] Phase 5.6 approval and real MyFitnessPal/Health/Shortcuts/Muse source-field, permission and frequency tests.
 
 Final review evidence: docs/PHASE-5.5B.2-REVIEW.md. Exact next step: owner reviews and approves the nutrition merge; no production or integration changes before approval.
 
 Owner approved push/merge of verified work. Next: GitHub main merge and automatic Cloudflare verification; integration/migration gates remain separate.
+
+Nutrition release `12db7af` is live and read-only verified at all three widths; see docs/VERIFIED-NUTRITION-RELEASE.md. No migrations or personal data writes. Next: physical iPhone/laptop nutrition acceptance using a real meal; external integration approval remains separate.

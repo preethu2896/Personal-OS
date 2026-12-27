@@ -27,3 +27,7 @@ Exact next step: owner reviews the nutrition branch and archived 1440/390/320px 
 ## Owner authorization update
 
 The owner explicitly instructed “Continue where stopped and also everytime push and merge.” This authorizes pushing and merging completed, tested changes without another confirmation round. Unfinished work remains on development branches. Separate migration, paid-service, account-connection and Phase 5.6 gates remain unchanged. Nutrition implementation checkpoint `689cf73` passed 40 application tests and the documented browser/deployment guard checks. Next: merge this verified branch into main and verify the Git-triggered Cloudflare build, active version, private access and unchanged D1 binding/records. No manual deployment or migration.
+
+## Verified authorized release
+
+Main `12db7af` activated Worker version `ed5ad9e4-97b2-4c3b-a270-44dfea118a8b` through the existing automatic workflow. Exact served asset hashes, protected access, 1440/390/320px Fueling, Training/Body navigation and unchanged D1 aggregate records/11 migrations were verified read-only. No personal record writes or manual deploy. Build job ID/log visibility remains blocked by current authorization. Next: physical nutrition acceptance. See docs/VERIFIED-NUTRITION-RELEASE.md.

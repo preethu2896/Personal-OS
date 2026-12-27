@@ -37,15 +37,15 @@ Measured artifact bytes (raw / locally gzip-compressed; not a physical network b
 
 ## Database and production boundaries
 
-**No SQL migration, new table, hosted database, production write, account connection, paid service or infrastructure change.** No backup/rollback procedure was executed because no production change was applied. An eventual grant-schema change must receive a separate compatibility/backup/rollback proposal and approval. New JSON entries flow through the existing revision-checked protocol; production data remains untouched.
+**No SQL migration, new table, hosted database, personal/business record write, account connection, paid service or infrastructure replacement. A temporary verification browser was approved and revoked; existing trusted devices were untouched.** No backup/rollback procedure was executed because no production change was applied. An eventual grant-schema change must receive a separate compatibility/backup/rollback proposal and approval. New JSON entries flow through the existing revision-checked protocol; production data remains untouched.
 
-Production remains the prior approved main release at https://life-os-today.preethambhandary384.workers.dev. Feature-branch pushes do not release it. No Cloudflare production build/deployment was triggered or manually performed. New nutrition functionality is locally verified and awaiting merge approval; it is not production verified.
+Owner-authorized main release `12db7af170272ff12b0764b7a29514ebdf3282f8` is live at https://life-os-today.preethambhandary384.workers.dev, active Worker version `ed5ad9e4-97b2-4c3b-a270-44dfea118a8b` at 100% traffic. The exact Nutrition/Health/offline-shell asset hashes and live owner UI were verified at 1440/390/320px. Runtime bindings and compatibility date remain unchanged. No manual deployment occurred. Cloudflare build-detail endpoints return 403 with the current operator permission; the shared dashboard requires sign-in and GitHub exposes no corresponding check run. Therefore build job ID/logs are not independently verified, while the active deployment and exact release assets are verified. See VERIFIED-NUTRITION-RELEASE.md.
 
 ## Git checkpoints and exact next step
 
 Branch `feature/nutrition-improvements`; initial scope checkpoint `49da9dd`, implemented/shared Fueling milestone `8cef1a9`. The final review checkpoint includes source-provenance refinements, screenshots, tests and this receipt; its exact hash is supplied in the owner reply/Git log. Each checkpoint is pushed to origin, never main.
 
-Next: owner reviews screenshots and this branch, then approves merging into main. Only after that approval may the existing automatic Cloudflare workflow run; verify its build SHA, active deployment, private access and existing binding/records. No manual deployment or automatic migration is authorized. Physical iPhone/laptop nutrition sync, offline behavior and PWA acceptance follow that deployment; live external integrations still require the separate Phase 5.6 gate.
+The owner subsequently authorized pushing and merging verified work. The release is deployed and read-only verified. Next: physical iPhone/laptop nutrition acceptance with a real meal and target update. No manual deployment or automatic migration is authorized. Physical iPhone/laptop nutrition sync, offline behavior and PWA acceptance follow that deployment; live external integrations still require the separate Phase 5.6 gate.
 
 ## Owner authorization update
 
