@@ -76,3 +76,7 @@ The nutrition branch requires explicit owner approval before main merge. It adds
 ## Owner authorization update
 
 The owner explicitly instructed “Continue where stopped and also everytime push and merge.” This authorizes pushing and merging completed, tested changes without another confirmation round. Unfinished work remains on development branches. Separate migration, paid-service, account-connection and Phase 5.6 gates remain unchanged. Nutrition implementation checkpoint `689cf73` passed 40 application tests and the documented browser/deployment guard checks. Next: merge this verified branch into main and verify the Git-triggered Cloudflare build, active version, private access and unchanged D1 binding/records. No manual deployment or migration.
+
+## Phase 5.6.0 investigation exception
+
+The owner's latest milestone explicitly requires a documentation-only non-production checkpoint and **no main merge without approval**, overriding the earlier standing push-and-merge instruction for this milestone. Use `checkpoint/muse-first-feasibility`. Do not run setup/deployment/provider operations, create credentials, access personal records or apply migrations. No code, dependency, binding or workflow change is required. Evidence, unresolved connector capabilities and the proposed approval-gated transport proof are in `docs/PHASE-5.6.0-MUSE-FEASIBILITY.md`. Publishing a documentation checkpoint is not proof that a Muse/Gmail/Health integration works.

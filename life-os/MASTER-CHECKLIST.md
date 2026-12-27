@@ -70,3 +70,21 @@ Final review evidence: docs/PHASE-5.5B.2-REVIEW.md. Exact next step: owner revie
 Owner approved push/merge of verified work. Next: GitHub main merge and automatic Cloudflare verification; integration/migration gates remain separate.
 
 Nutrition release `12db7af` is live and read-only verified at all three widths; see docs/VERIFIED-NUTRITION-RELEASE.md. No migrations or personal data writes. Next: physical iPhone/laptop nutrition acceptance using a real meal; external integration approval remains separate.
+
+## Phase 5.6.0 — Muse-first feasibility (documentation only)
+
+This phase supersedes the earlier general push-and-merge instruction: **checkpoint branch only; owner approval required before main merge**. Baseline fetched main: e9070b90be8f1162874f7abee78429adba5512e2; clean initial working tree and existing checkpoint branches preserved. Latest repository migration remains 0011. No production/account/data/schema changes.
+
+- [x] Confirm exact Muse from Meta identity against owner links, official India App Store and Meta publisher. Store version 21.0; installed version unknown.
+- [x] Review official custom API/CLI, secure VM, background work, permission/credential and Poppy API/MCP/OAuth documentation.
+- [x] Distinguish documented primitives from unverified per-account Gmail/Health fields, background freshness and source exports.
+- [x] Recheck MyFitnessPal API/export/Health limitations and Google/Cloudflare pricing; ₹0 incremental cost remains a target, not a promise.
+- [x] Audit existing assistant routes: generic scaffold is not mounted; Training handler exists; Nutrition authorization remains disabled; broad page control is incomplete.
+- [x] Record conditional hybrid provider decisions, provenance/dedup/security rules and physical-test plan in docs/PHASE-5.6.0-MUSE-FEASIBILITY.md.
+- [ ] Confirm installed Muse version and Custom Connector transport/auth/data-type metadata without record values.
+- [ ] Owner approval of feasibility report and exact Phase 5.6.1 scope.
+- [ ] Approved isolated no-personal-data connectivity/authorization/schedule/revocation proof.
+- [ ] Separately approved Gmail/Health/MFP account/device tests; reliable automatic synchronization remains unverified.
+- [ ] Source-specific direct integration proposal only where Muse is inadequate; Dodo stays direct and required for Zipora at full launch.
+
+Exact next task after approval: restricted Muse↔Life OS transport proof, then qualify each existing source connection. Do not grant owner-browser/admin access, create credentials, migrate, connect accounts or start provider sync under this investigation authorization. Final checkpoint hash is recorded in Git history and the owner report.
