@@ -117,6 +117,35 @@ test("training D1 atomic sessions, receipts, stale edits, readback, Muse scopes,
       if (!data.more) break;
     }
     assert.equal(found, 204);
+    const retrospective = await apply({
+      action: "workout.record",
+      workout: {
+        name: "Isolated past session",
+        date: "2026-01-02",
+        durationMinutes: null,
+        notes: "",
+        exercises: [
+          {
+            exerciseId: "barbell-bench-press",
+            notes: "",
+            sets: [
+              {
+                ...emptyPrescription(),
+                weight: 25,
+                reps: 8,
+                state: "complete",
+              },
+            ],
+          },
+        ],
+      },
+    });
+    const logged = (await trainingRows(db)).find(
+      (r) => r.id === retrospective[0]!.id,
+    )!;
+    assert.equal(logged.entry.type, "session");
+    assert.equal(logged.day, "2026-01-02");
+    assert.equal(trainingState(await trainingRows(db)).active?.id, s.id);
     const token = "isolated-fixture-token-not-a-real-credential-123456";
     await db
       .prepare("INSERT INTO muse_client(id,enabled) VALUES('test',1)")

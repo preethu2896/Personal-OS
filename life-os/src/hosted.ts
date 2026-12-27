@@ -1,3 +1,4 @@
+import {exerciseAssets} from './exercise-assets.ts';
 import { trainingRecord } from "./training-domain.ts";
 import {
   trainingRows,
@@ -443,7 +444,7 @@ export async function serve(
     }
     if (url.pathname === "/api/today") return await sync(req, env.DB, url);
     if (
-      ![
+      !exerciseAssets.has(url.pathname)&&![
         "/",
         "/index.html",
         "/sw.js",

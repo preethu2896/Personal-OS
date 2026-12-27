@@ -14,9 +14,9 @@
 - [x] Read DEPLOYMENT.md; preserve guarded CI commands, workflow, public binding template and owner-controlled migration fingerprint.
 - [x] GitHub reports Workers Builds success for e3ae0cd; preview builds are documented as disabled. No setup or deploy workflow was triggered.
 - [x] Create non-production branch feature/training-retrospective-3d.
-- [ ] Implement retrospective logging as the primary experience, optional duration and optional secondary live mode.
-- [ ] Verify upstream code and separate model/animation/equipment licences before reuse.
-- [ ] Map the 127 stable exercise IDs and document matched, unmatched and candidate additions.
+- [x] Implement retrospective logging as the primary experience, optional duration and optional secondary live mode.
+- [x] Verify upstream code and separate model/animation/equipment licences before reuse.
+- [x] Map the 127 stable exercise IDs and document matched, unmatched and candidate additions.
 - [ ] Build a lazy, disposable exercise viewer with honest unsupported states.
 - [ ] Extend shared assistant operations with permissions, confirmations, audits and idempotency.
 - [ ] Verify isolated persistence, offline replay, conflicts, PRs, Body highlighting and application regressions at 1440/390/320px.
@@ -26,3 +26,5 @@
 ## Current checkpoint
 
 Baseline: e3ae0cd (Dots' guarded production build setup). Next: inspect pinned upstream licences/metadata and implement completed-workout records without inventing start times or requiring a running session. Production and hosted schema remain unchanged.
+
+Milestone 1: retrospective logging and the licensed 105-exercise subset are checkpointed on the development branch. Next: real viewer/browser, cache/resource and full regression validation. No hosted schema or production changes.

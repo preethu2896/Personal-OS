@@ -1,8 +1,10 @@
+import {exerciseDemos} from './exercise-demo-map.js';
 import {
   trainingState,
   planTrainingOperation,
   sessionSets,
   sessionDuration,
+  sessionDay,
   trainingAnalytics,
   muscleDistribution,
   plannedWorkout,
@@ -32,6 +34,7 @@ const select = (label, name, values, value) =>
     })
     .join("")}</select></label>`;
 const clock = (ms) => {
+  if (ms == null) return "Duration not logged";
   const s = Math.floor(Math.max(0, ms) / 1000);
   return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
 };
@@ -45,12 +48,16 @@ const date = (ms) =>
 const dt = (ms) => new Date(ms + 19800000).toISOString().slice(0, 16);
 export function createTraining(api, root) {
   let tab = history.state?.trainingTab ?? "Dashboard",
-    opened = null,
+    opened = history.state?.trainingSession ?? null,
     query = "",
     equipment = "",
     group = "",
     chain = Promise.resolve(),
     routineDraft = null;
+  let completedDraft = null,
+    draftReady = false,
+    draftQueue = Promise.resolve(),
+    draftSaving = false;
   const rows = () => api.snapshot().records,
     state = () => trainingState(rows()),
     host = () => root.querySelector("#trainingApp");
@@ -81,7 +88,10 @@ export function createTraining(api, root) {
   }
   function switchTab(t) {
     tab = t;
-    history.replaceState({ ...history.state, trainingTab: t }, "");
+    history.replaceState(
+      { ...history.state, trainingTab: t, trainingSession: opened },
+      "",
+    );
     render();
   }
   const section = (title, body, actions = "") =>
@@ -101,28 +111,170 @@ export function createTraining(api, root) {
       switchTab("Workout");
     });
   }
+  async function loadCompleted() {
+    try {
+      await draftQueue;
+      if (!completedDraft) completedDraft = await api.trainingDraft();
+      if (completedDraft && state().byId.has(completedDraft.id)) {
+        await api.trainingDraft(null, completedDraft.revision);
+        completedDraft = null;
+      }
+      if (!completedDraft) {
+        completedDraft = {
+          id: crypto.randomUUID(),
+          revision: 0,
+          name: "Workout",
+          date: localDay(),
+          durationMinutes: null,
+          notes: "",
+          exercises: [],
+        };
+        await persistCompleted();
+      }
+      draftReady = true;
+      switchTab("Log workout");
+    } catch (e) {
+      fail(e);
+    }
+  }
+  function persistCompleted() {
+    const copy = structuredClone(completedDraft);
+    const job = draftQueue.then(async () => {
+      const saved = await api.trainingDraft(
+        copy,
+        completedDraft?.revision ?? 0,
+      );
+      if (completedDraft?.id === copy.id)
+        completedDraft.revision = saved.revision;
+      const status = root.querySelector("#trDraftStatus");
+      if (status) status.textContent = "Draft saved on this device";
+    });
+    draftQueue = job.catch(() => {});
+    return job;
+  }
+  function captureCompleted() {
+    const el = host();
+    if (!completedDraft || !el) return;
+    for (const t of el.querySelectorAll("[data-draft]")) {
+      const [a, b, c] = t.dataset.draft.split(":");
+      if (a === "header") {
+        completedDraft[b] =
+          b === "durationMinutes"
+            ? t.value === ""
+              ? null
+              : +t.value
+            : t.value;
+      } else if (a === "note") completedDraft.exercises[+b].notes = t.value;
+      else {
+        const [j, k] = c.split("-");
+        completedDraft.exercises[+b].sets[+j][k] = ["kind", "state"].includes(k)
+          ? t.value
+          : t.value === ""
+            ? null
+            : +t.value;
+      }
+    }
+  }
+  function completedLog() {
+    if (!completedDraft) {
+      if (!draftReady) {
+        draftReady = true;
+        void loadCompleted();
+      }
+      return empty("Opening locally saved workout draft…");
+    }
+    const d = completedDraft,
+      session = {
+        id: d.id,
+        day: d.date,
+        created: Date.now(),
+        entry: { mode: "retrospective", workoutDate: d.date },
+      };
+    const input = (label, key, value, type = "text", attrs = "") =>
+      `<label>${label}<input data-draft="header:${key}" type=${type} value="${esc(value ?? "")}" ${attrs}></label>`;
+    return `<section class=tr-completed><div class=tr-heading><div><span class=eyebrow>COMPLETED WORKOUT</span><h2>Log your session</h2><p>Actual sets, on the day you trained. Duration is optional.</p></div>${button("Use saved routine", "completedRoutine", "soft")}</div><div class=tr-completed-fields>${input("Workout date", "date", d.date, "date", 'required max="' + localDay() + '"')}${input("Workout name", "name", d.name, "text", "maxlength=120")}${input("Duration · minutes, optional", "durationMinutes", d.durationMinutes, "number", "min=1 max=1440")}</div><label>Workout notes · optional<textarea data-draft="header:notes" maxlength=2000>${esc(d.notes)}</textarea></label>${
+      d.exercises
+        .map((ex, i) => {
+          const def = state().library.find((x) => x.id === ex.exerciseId),
+            columns =
+              def.mode === "duration"
+                ? ["seconds"]
+                : def.mode === "distance"
+                  ? ["distance", "seconds"]
+                  : ["weight", "reps"];
+          return `<article class=tr-exercise><div class=tr-heading><div><h3>${i + 1}. ${esc(def.name)}</h3><small>${esc(previous({ exerciseId: ex.exerciseId }, session))}</small></div><div class=tr-actions>${button("3D & details", "completedDemo:" + i)}${button("↑", "completedUp:" + i)}${button("↓", "completedDown:" + i)}${button("Remove", "completedRemove:" + i)}</div></div>${ex.sets.map((s, j) => `<fieldset class=tr-completed-set><legend>Set ${j + 1}${ex.targets?.[j] ? " · Target " + [ex.targets[j].weight != null ? ex.targets[j].weight + " kg" : "", ex.targets[j].reps != null ? ex.targets[j].reps + " reps" : ""].filter(Boolean).join(" × ") : ""}</legend><div class=tr-completed-values>${columns.map((k) => `<label>${k === "weight" ? (def.mode === "assisted" ? "Assistance · kg" : def.mode === "bodyweight" ? "Added kg · optional" : "Weight · kg") : k === "distance" ? "Distance · metres" : k === "seconds" ? "Duration · seconds" : "Repetitions"}<input data-draft="set:${i}:${j}-${k}" aria-label="Exercise ${i + 1} set ${j + 1} ${k}" type=number inputmode=decimal min=0 step=${k === "weight" ? "0.5" : "1"} value="${s[k] ?? ""}"></label>`).join("")}<label>Type<select data-draft="set:${i}:${j}-kind">${["working", "warmup", "drop", "failure"].map((k) => `<option ${s.kind === k ? "selected" : ""}>${k}</option>`).join("")}</select></label><label>State<select data-draft="set:${i}:${j}-state"><option ${s.state === "complete" ? "selected" : ""}>complete</option><option ${s.state === "skipped" ? "selected" : ""}>skipped</option></select></label></div>${button("Remove set", "completedRemoveSet:" + i + ":" + j)}</fieldset>`).join("")}<div class=tr-actions>${button("Add set", "completedSet:" + i)}</div><label>Exercise notes · optional<textarea data-draft="note:${i}" maxlength=2000>${esc(ex.notes)}</textarea></label></article>`;
+        })
+        .join("") ||
+      empty(
+        "Add the exercises you completed. No targets or performances are filled in automatically.",
+      )
+    }<div class=tr-actions>${button("Add exercise", "completedAdd", "soft")}${button("Save completed workout", "saveCompleted", "primary")}${button("Discard draft", "discardCompleted", "danger")}</div><p id=trDraftStatus role=status>Draft saved on this device · Not a synced workout until you save</p><p id=trCompletedError role=alert></p></section>`;
+  }
+  async function saveCompleted() {
+    if (draftSaving) return;
+    draftSaving = true;
+    host()?.querySelector(".tr-completed")?.setAttribute("inert", "");
+    try {
+      captureCompleted();
+      await persistCompleted();
+      await draftQueue;
+      const d = completedDraft;
+      await execute({
+        action: "workout.record",
+        id: d.id,
+        workout: {
+          name: d.name,
+          date: d.date,
+          durationMinutes: d.durationMinutes,
+          notes: d.notes,
+          exercises: d.exercises.map((e) => ({
+            exerciseId: e.exerciseId,
+            notes: e.notes,
+            sets: e.sets,
+          })),
+        },
+      });
+      await api.trainingDraft(null, completedDraft.revision);
+      completedDraft = null;
+      opened = d.id;
+      switchTab("Workout");
+    } catch (e) {
+      const error = root.querySelector("#trCompletedError");
+      if (error) error.textContent = e.message;
+      else fail(e);
+    } finally {
+      draftSaving = false;
+      host()?.querySelector(".tr-completed")?.removeAttribute("inert");
+    }
+  }
   function dashboard() {
     const s = state(),
       a = trainingAnalytics(rows()),
       p = plannedWorkout(rows());
-    return `<section class="tr-banner ${s.paused ? "paused" : ""}"><div><span class=eyebrow>YOUR TRAINING JOURNAL</span><h2>${s.paused ? "A little space to begin again." : s.active ? "Your workout, ready to resume." : "Make room for your next session."}</h2><p>${s.paused ? "Training is paused until you choose to restart. Your records stay here." : p ? esc(p.name) + " · Planned today" : "No workout planned for today."}</p></div><div class=tr-actions>${s.paused ? button("Restart training", "restart", "primary") : s.active ? button("Resume workout", "resumeView", "primary") : button("Start workout", "start", "primary")}${!s.paused ? button("Pause training", "pauseTraining", "soft") : ""}</div><svg class=tr-art viewBox="0 0 200 140" aria-hidden=true><path d="M-10 140Q40 20 105 72T220 20V150" fill="#c8b8ec"/><path d="M-10 140Q50 70 120 108T230 65V150" fill="#95c8bd"/><g transform="rotate(-25 110 65)" fill="#516a7d"><rect x="55" y="61" width="110" height="9" rx="4"/><rect x="57" y="35" width="18" height="61" rx="5"/><rect x="146" y="35" width="18" height="61" rx="5"/><rect x="46" y="45" width="9" height="42" rx="3"/><rect x="167" y="45" width="9" height="42" rx="3"/></g></svg></section><div class=tr-stats>${[
-      ["This week", a.history.length ? a.week + " sessions" : "Not recorded"],
-      ["This month", a.history.length ? a.month + " sessions" : "Not recorded"],
-      [
-        "Working volume",
-        a.history.length
-          ? a.volume.toLocaleString("en-IN") + " kg"
-          : "No completed workouts",
-      ],
-      [
-        "Training state",
-        s.paused ? "Paused" : (s.active?.entry.status ?? "Active"),
-      ],
-    ]
-      .map(([n, v]) => `<div><small>${n}</small><b>${v}</b></div>`)
-      .join(
-        "",
-      )}</div><div class=tr-columns>${section("Today & this week", weekly(), button("Edit schedule", "schedule"))}${section("Saved routines", routineList(), button("New routine", "newRoutine") + button("Templates", "templates"))}${section("Recent sessions", historyList(4), button("All history", "history"))}${section("Personal records", prList(a, 4), button("Progress", "progress"))}</div>${legacy()}`;
+    return (
+      `<div class=tr-log-entry><div><span class=eyebrow>AFTER YOUR SESSION</span><h2>Your workout, recorded.</h2><p>Add the exercises and sets you actually completed. No timer needed.</p></div>${button(completedDraft ? "Continue workout log" : "Log completed workout", "completedLog", "primary")}</div>` +
+      `<section class="tr-banner ${s.paused ? "paused" : ""}"><div><span class=eyebrow>YOUR TRAINING JOURNAL</span><h2>${s.paused ? "A little space to begin again." : s.active ? "Your workout, ready to resume." : "Make room for your next session."}</h2><p>${s.paused ? "Training is paused until you choose to restart. Your records stay here." : p ? esc(p.name) + " · Planned today" : "No workout planned for today."}</p></div><div class=tr-actions>${s.paused ? button("Restart training", "restart", "primary") : s.active ? button("Resume workout", "resumeView", "primary") : button("Track live · optional", "start", "soft")}${!s.paused ? button("Pause training", "pauseTraining", "soft") : ""}</div><svg class=tr-art viewBox="0 0 200 140" aria-hidden=true><path d="M-10 140Q40 20 105 72T220 20V150" fill="#c8b8ec"/><path d="M-10 140Q50 70 120 108T230 65V150" fill="#95c8bd"/><g transform="rotate(-25 110 65)" fill="#516a7d"><rect x="55" y="61" width="110" height="9" rx="4"/><rect x="57" y="35" width="18" height="61" rx="5"/><rect x="146" y="35" width="18" height="61" rx="5"/><rect x="46" y="45" width="9" height="42" rx="3"/><rect x="167" y="45" width="9" height="42" rx="3"/></g></svg></section><div class=tr-stats>${[
+        ["This week", a.history.length ? a.week + " sessions" : "Not recorded"],
+        [
+          "This month",
+          a.history.length ? a.month + " sessions" : "Not recorded",
+        ],
+        [
+          "Working volume",
+          a.history.length
+            ? a.volume.toLocaleString("en-IN") + " kg"
+            : "No completed workouts",
+        ],
+        [
+          "Training state",
+          s.paused ? "Paused" : (s.active?.entry.status ?? "Active"),
+        ],
+      ]
+        .map(([n, v]) => `<div><small>${n}</small><b>${v}</b></div>`)
+        .join(
+          "",
+        )}</div><div class=tr-columns>${section("Today & this week", weekly(), button("Edit schedule", "schedule"))}${section("Saved routines", routineList(), button("New routine", "newRoutine") + button("Templates", "templates"))}${section("Recent sessions", historyList(4), button("All history", "history"))}${section("Personal records", prList(a, 4), button("Progress", "progress"))}</div>${legacy()}`
+    );
   }
   function weekly() {
     const s = state();
@@ -178,7 +330,7 @@ export function createTraining(api, root) {
         .slice(0, limit)
         .map(
           (h) =>
-            `<div class=tr-list><div><b>${sessionName(h.record)}</b><small>${date(h.record.entry.started)} · ${clock(h.duration)} · ${h.sets} sets · ${h.volume} kg</small></div>${button("Review", "session:" + h.record.id)}</div>`,
+            `<div class=tr-list><div><b>${sessionName(h.record)}</b><small>${h.date} · ${clock(h.duration)} · ${h.sets} sets · ${h.volume} kg</small></div>${button("Review", "session:" + h.record.id)}</div>`,
         )
         .join("") ||
       empty(
@@ -211,19 +363,21 @@ export function createTraining(api, root) {
         ),
         s.paused
           ? button("Restart training", "restart", "primary")
-          : button("Start workout", "start", "primary"),
+          : button("Track live · optional", "start", "soft"),
       );
     const e = r.entry,
       historical = e.status === "finished",
       complete = sessionSets(rows(), r.id).filter(
         (s) => s.entry.state === "complete",
       ).length;
-    return `<section class=tr-session><div class=tr-heading><div><span class=eyebrow>${historical ? "SAVED WORKOUT" : e.status.toUpperCase() + " WORKOUT"}</span><h2>${sessionName(r)}</h2><p>${date(e.started)} · <span data-duration="${r.id}">${clock(sessionDuration(e))}</span> · ${complete} completed sets</p></div><div class=tr-actions>${button("Notes", "notes:" + r.id)}${historical ? button("Correct date & name", "correct:" + r.id) : button(e.status === "paused" ? "Resume" : "Pause", (e.status === "paused" ? "resume:" : "pause:") + r.id)}${!historical ? button("Minimize", "dashboard") : ""}</div></div>${!historical ? restPanel(r) : ""}${e.notes ? `<p>${esc(e.notes)}</p>` : ""}${e.exercises.map((ex, i) => exerciseCard(r, ex, i, historical)).join("") || empty("Choose your first exercise. No sets have been recorded.")}<div class=tr-actions>${button("Add exercise", "addExercise:" + r.id, "soft")}${historical ? button("Repeat workout", "repeat:" + r.id) + button("Save as routine", "saveRoutine:" + r.id) : button("Finish workout", "finish:" + r.id, "primary") + button("Discard", "discard:" + r.id, "danger")}</div></section>`;
+    return `<section class=tr-session><div class=tr-heading><div><span class=eyebrow>${historical ? "SAVED WORKOUT" : e.status.toUpperCase() + " WORKOUT"}</span><h2>${sessionName(r)}</h2><p>${sessionDay(r)} · <span ${e.mode === "retrospective" ? "" : 'data-duration="' + r.id + '"'}>${clock(sessionDuration(e))}</span> · ${complete} completed sets</p></div><div class=tr-actions>${button("Notes", "notes:" + r.id)}${historical ? button("Correct date & name", "correct:" + r.id) : button(e.status === "paused" ? "Resume" : "Pause", (e.status === "paused" ? "resume:" : "pause:") + r.id)}${!historical ? button("Minimize", "dashboard") : ""}</div></div>${!historical ? restPanel(r) : ""}${e.notes ? `<p>${esc(e.notes)}</p>` : ""}${e.exercises.map((ex, i) => exerciseCard(r, ex, i, historical)).join("") || empty("Choose your first exercise. No sets have been recorded.")}<div class=tr-actions>${button("Add exercise", "addExercise:" + r.id, "soft")}${historical ? button("Repeat workout", "repeat:" + r.id) + button("Save as routine", "saveRoutine:" + r.id) : button("Finish workout", "finish:" + r.id, "primary") + button("Discard", "discard:" + r.id, "danger")}</div></section>`;
   }
   function previous(ex, session) {
     const history = trainingAnalytics(rows()).history.filter(
       (h) =>
-        h.record.entry.started < session.entry.started &&
+        (sessionDay(h.record) < sessionDay(session) ||
+          (sessionDay(h.record) === sessionDay(session) &&
+            h.record.created < session.created)) &&
         h.record.id !== session.id,
     );
     for (const h of history.reverse()) {
@@ -236,7 +390,7 @@ export function createTraining(api, root) {
         );
         if (sets.length)
           return (
-            date(h.record.entry.started) +
+            h.date +
             " · " +
             sets
               .map((s) =>
@@ -388,7 +542,7 @@ export function createTraining(api, root) {
     const focused = root.activeElement,
       key = focused?.dataset.key,
       selection = focused?.selectionStart;
-    el.innerHTML = `<div class=tr-shell><div class=tr-tabs role=group aria-label="Training sections">${["Dashboard", "Workout", "Routines", "Exercises", "Schedule", "History", "Progress"].map((t) => button(t, "tab:" + t, t === tab ? "selected" : "")).join("")}</div><p id=trStatus role=status></p>${({ Dashboard: dashboard, Workout: workout, Routines: () => section("Your routines", routineList(), button("New routine", "newRoutine", "primary") + button("Optional templates", "templates")), Exercises: library, Schedule: () => section("Weekly training schedule", weekly(), button("Edit week", "schedule")), History: () => section("Workout history", historyList()) + legacy(), Progress: progress }[tab] ?? dashboard)()}</div>`;
+    el.innerHTML = `<div class=tr-shell><div class=tr-tabs role=group aria-label="Training sections">${["Dashboard", "Log workout", "Workout", "Routines", "Exercises", "Schedule", "History", "Progress"].map((t) => button(t, "tab:" + t, t === tab ? "selected" : "")).join("")}</div><p id=trStatus role=status></p>${({ Dashboard: dashboard, "Log workout": completedLog, Workout: workout, Routines: () => section("Your routines", routineList(), button("New routine", "newRoutine", "primary") + button("Optional templates", "templates")), Exercises: library, Schedule: () => section("Weekly training schedule", weekly(), button("Edit week", "schedule")), History: () => section("Workout history", historyList()) + legacy(), Progress: progress }[tab] ?? dashboard)()}</div>`;
     for (const b of el.querySelectorAll('[data-tr^="tab:"]'))
       b.setAttribute("aria-pressed", String(b.dataset.tr === "tab:" + tab));
     el.onclick = (e) => {
@@ -436,6 +590,13 @@ export function createTraining(api, root) {
       if (selection != null && f?.type !== "number")
         f?.setSelectionRange(selection, selection);
     }
+    if (tab === "Log workout")
+      el.addEventListener("input", () => {
+        captureCompleted();
+        void persistCompleted().catch(fail);
+      });
+    if (draftSaving)
+      el.querySelector(".tr-completed")?.setAttribute("inert", "");
     tick();
   }
   function maybeHistorical(id, op, title = "Correct workout?") {
@@ -458,8 +619,9 @@ export function createTraining(api, root) {
         .slice(0, 8);
     api.modal(
       ex.name,
-      `<p>${esc(ex.equipment)} · ${esc(ex.mode)}</p><p><b>Primary:</b> ${ex.primary.map((m) => muscleNames[m]).join(", ") || "Cardio"}</p><p><b>Secondary:</b> ${ex.secondary.map((m) => muscleNames[m]).join(", ") || "None specified"}</p><p>${esc(ex.instructions)}</p><p>${p ? "Recorded PR · " + (p.weight ? p.weight + " kg · " : "") + p.reps + " reps" + (p.estimated1rm ? " · Estimated 1RM " + p.estimated1rm.toFixed(1) + " kg" : "") : "No personal performance recorded."}</p><h3>Recorded progression</h3>${p ? spark(p.points, "weight", "External weight · kg") + spark(p.points, "reps", "Repetitions") + p.points.map((x) => `<p>${x.date}: ${x.weight} kg · ${x.reps} reps · ${x.volume} kg working volume</p>`).join("") : empty("No relevant workout history.")}<h3>Alternatives</h3><p>${alternatives.map((e) => esc(e.name)).join(" · ") || "No matching alternatives."}</p>${ex.archived !== undefined ? "<div id=trCustomActions></div>" : ""}`,
+      `<section class=exercise-demo id=exerciseDemo>${exerciseDemos[id]?'<h3>3D exercise reference</h3><button type=button id=loadExerciseDemo>Load 3D demonstration</button><p>Loads only this exercise and its shared model. Illustrative coded movement, not medically validated guidance.</p>':'<h3>Exercise demonstration</h3><p>No compatible 3D animation is included for this exercise. Instructions and your recorded history remain available.</p>'}</section><p>${esc(ex.equipment)} · ${esc(ex.mode)}</p><p><b>Primary:</b> ${ex.primary.map((m) => muscleNames[m]).join(", ") || "Cardio"}</p><p><b>Secondary:</b> ${ex.secondary.map((m) => muscleNames[m]).join(", ") || "None specified"}</p><p>${esc(ex.instructions)}</p><p>${p ? "Recorded PR · " + (p.weight ? p.weight + " kg · " : "") + p.reps + " reps" + (p.estimated1rm ? " · Estimated 1RM " + p.estimated1rm.toFixed(1) + " kg" : "") : "No personal performance recorded."}</p><h3>Recorded progression</h3>${p ? spark(p.points, "weight", "External weight · kg") + spark(p.points, "reps", "Repetitions") + p.points.map((x) => `<p>${x.date}: ${x.weight} kg · ${x.reps} reps · ${x.volume} kg working volume</p>`).join("") : empty("No relevant workout history.")}<h3>Alternatives</h3><p>${alternatives.map((e) => esc(e.name)).join(" · ") || "No matching alternatives."}</p>${ex.archived !== undefined ? "<div id=trCustomActions></div>" : ""}`,
     );
+    const demoButton=document.querySelector('#loadExerciseDemo');if(demoButton)demoButton.onclick=async()=>{demoButton.disabled=true;demoButton.textContent='Loading reference…';const el=document.querySelector('#exerciseDemo');try{const {mountExerciseDemo}=await import('./exercise-viewer.js');if(el.isConnected&&document.querySelector('dialog').open)await mountExerciseDemo(el,exerciseDemos[id])}catch(e){if(el.isConnected)el.innerHTML='<p>3D reference unavailable. Reconnect to load it. Exercise instructions remain available.</p>'}};
     if (ex.archived !== undefined) {
       const div = document.querySelector("#trCustomActions");
       div.innerHTML =
@@ -772,9 +934,117 @@ export function createTraining(api, root) {
     );
   }
   function act(command) {
+    if (command === "completedLog") {
+      void loadCompleted();
+      return;
+    }
+    if (command === "saveCompleted") {
+      void saveCompleted();
+      return;
+    }
+    if (command === "discardCompleted") {
+      api.modal(
+        "Discard workout draft?",
+        empty(
+          "Your locally saved draft will be removed. Saved workouts stay unchanged.",
+        ),
+        "Discard draft",
+        async () => {
+          await draftQueue;
+          await api.trainingDraft(null, completedDraft.revision);
+          completedDraft = null;
+          switchTab("Dashboard");
+        },
+      );
+      return;
+    }
+    if (command === "completedAdd") {
+      captureCompleted();
+      chooseExercise(async (exerciseId) => {
+        completedDraft.exercises.push({
+          key: crypto.randomUUID(),
+          exerciseId,
+          notes: "",
+          sets: [{ ...emptyPrescription(), state: "complete" }],
+        });
+        await persistCompleted();
+        api.dismiss();
+        render();
+      });
+      return;
+    }
+    if (command === "completedRoutine") {
+      captureCompleted();
+      api.modal(
+        "Use saved routine",
+        select(
+          "Routine",
+          "routine",
+          routines().map((r) => [r.id, r.entry.name]),
+          routines()[0]?.id ?? "",
+        ) +
+          empty(
+            "This replaces draft exercises. Targets are references, not recorded results.",
+          ),
+        "Use routine",
+        async (v) => {
+          const r = state().byId.get(v.routine);
+          if (!r) throw Error("Choose a saved routine.");
+          completedDraft.name = r.entry.name;
+          completedDraft.exercises = r.entry.exercises.map((e) => ({
+            key: crypto.randomUUID(),
+            exerciseId: e.exerciseId,
+            notes: e.notes,
+            targets: e.sets,
+            sets: e.sets.map(() => ({
+              ...emptyPrescription(),
+              state: "complete",
+            })),
+          }));
+          await persistCompleted();
+          render();
+        },
+      );
+      return;
+    }
+    if (
+      command.startsWith("completedSet:") ||
+      command.startsWith("completedRemove:") ||
+      command.startsWith("completedUp:") ||
+      command.startsWith("completedDown:") ||
+      command.startsWith("completedRemoveSet:") ||
+      command.startsWith("completedDemo:")
+    ) {
+      captureCompleted();
+      const [a, i0, j0] = command.split(":"),
+        i = +i0,
+        j = +j0,
+        e = completedDraft.exercises[i];
+      if (a === "completedDemo") return exerciseDetails(e.exerciseId);
+      if (a === "completedSet")
+        e.sets.push({ ...emptyPrescription(), state: "complete" });
+      if (a === "completedRemoveSet") e.sets.splice(j, 1);
+      if (a === "completedRemove") completedDraft.exercises.splice(i, 1);
+      if (a === "completedUp" && i > 0)
+        [completedDraft.exercises[i - 1], completedDraft.exercises[i]] = [
+          e,
+          completedDraft.exercises[i - 1],
+        ];
+      if (a === "completedDown" && i < completedDraft.exercises.length - 1)
+        [completedDraft.exercises[i + 1], completedDraft.exercises[i]] = [
+          e,
+          completedDraft.exercises[i + 1],
+        ];
+      void persistCompleted().then(render).catch(fail);
+      return;
+    }
+
     const [a, id, slot] = command.split(":"),
       s = state();
-    if (a === "tab") return switchTab(id);
+    if (a === "tab") {
+      if (id === "Log workout") return void loadCompleted();
+      return switchTab(id);
+    }
     if (a === "dashboard") return switchTab("Dashboard");
     if (a === "restart" || a === "pauseTraining")
       return confirm(
@@ -876,6 +1146,37 @@ export function createTraining(api, root) {
     }
     if (a === "correct") {
       const r = s.byId.get(id);
+      if (r.entry.mode === "retrospective")
+        return api.modal(
+          "Correct completed workout",
+          field(
+            "Workout date",
+            "date",
+            sessionDay(r),
+            "date",
+            'required max="' + localDay() + '"',
+          ) +
+            field("Name", "name", r.entry.name, "text", "required") +
+            field(
+              "Duration · minutes, optional",
+              "duration",
+              r.entry.durationMinutes ?? "",
+              "number",
+              "min=1 max=1440",
+            ) +
+            `<label>Notes<textarea name=notes>${esc(r.entry.notes)}</textarea></label><label><input type=checkbox required name=confirm> Confirm historical correction</label>`,
+          "Save correction",
+          (v) =>
+            execute({
+              action: "workout.correct",
+              id,
+              date: v.date,
+              name: v.name,
+              notes: v.notes,
+              durationMinutes: v.duration === "" ? null : +v.duration,
+              confirm: true,
+            }),
+        );
       return api.modal(
         "Correct saved workout",
         field("Name", "name", r.entry.name, "text", "required") +
@@ -1089,6 +1390,7 @@ export function createTraining(api, root) {
     },
     init() {
       tab = history.state?.trainingTab ?? "Dashboard";
+      opened = history.state?.trainingSession ?? null;
     },
   };
 }

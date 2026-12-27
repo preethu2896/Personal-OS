@@ -58,7 +58,8 @@ export async function trainingAssistant(req: Request, db: D1Database) {
     if (req.headers.get("Content-Type") !== "application/json")
       return reject("content_type", 415);
     const body = await req.text();
-    if (body.length > 32768) return reject("size", 413);
+    if (new TextEncoder().encode(body).length > 131072)
+      return reject("size", 413);
     const p = trainingOperation.safeParse(
       (() => {
         try {

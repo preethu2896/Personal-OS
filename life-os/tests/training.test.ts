@@ -275,3 +275,89 @@ test("paused rest resumes its exact remaining time and unfinished sets become ex
   );
   assert.equal(trainingAnalytics(f.rows, f.now).volume, 160);
 });
+test("retrospective workouts preserve dates, unknown duration and paused state without inventing session times", () => {
+  const f = fixture(),
+    old = structuredClone(f.rows);
+  const edits = f.run({
+    action: "workout.record",
+    workout: {
+      name: "Completed fixture",
+      date: "2026-05-30",
+      durationMinutes: null,
+      notes: "Actual recorded sets",
+      exercises: [
+        {
+          exerciseId: "barbell-bench-press",
+          notes: "",
+          sets: [
+            { ...emptyPrescription(), weight: 40, reps: 10, state: "complete" },
+          ],
+        },
+      ],
+    },
+  });
+  const session = trainingState(f.rows).of("session")[0]!;
+  assert.equal(session.entry.started, null);
+  assert.equal(session.entry.ended, null);
+  assert.equal(session.entry.status, "finished");
+  assert.equal(session.day, "2026-05-30");
+  assert.equal(trainingState(f.rows).paused, true);
+  assert.equal(trainingState(f.rows).active, undefined);
+  const a = trainingAnalytics(f.rows, f.now);
+  assert.equal(a.history[0]!.duration, null);
+  assert.equal(a.history[0]!.date, "2026-05-30");
+  assert.equal(a.volume, 400);
+  assert.equal(muscleDistribution(f.rows, "today", f.now)[1], undefined);
+  assert.equal(muscleDistribution(f.rows, "week", f.now)[1]!.primary, 1);
+  assert.throws(
+    () =>
+      f.run({
+        action: "workout.correct",
+        id: session.id,
+        date: "2026-05-31",
+        durationMinutes: 45,
+        name: "Corrected fixture",
+        notes: "",
+      }),
+    /Confirm/,
+  );
+  f.run({
+    action: "workout.correct",
+    id: session.id,
+    date: "2026-05-31",
+    durationMinutes: 45,
+    name: "Corrected fixture",
+    notes: "",
+    confirm: true,
+  });
+  assert.equal(trainingAnalytics(f.rows, f.now).history[0]!.duration, 2700000);
+  assert.equal(trainingAnalytics(f.rows, f.now).history[0]!.date, "2026-05-31");
+  assert.deepEqual(old, []);
+  assert.throws(
+    () =>
+      f.run({
+        action: "workout.record",
+        workout: {
+          name: "Future",
+          date: "2099-01-01",
+          durationMinutes: null,
+          notes: "",
+          exercises: [
+            {
+              exerciseId: "barbell-bench-press",
+              notes: "",
+              sets: [
+                {
+                  ...emptyPrescription(),
+                  weight: 40,
+                  reps: 10,
+                  state: "complete",
+                },
+              ],
+            },
+          ],
+        },
+      }),
+    /future/,
+  );
+});

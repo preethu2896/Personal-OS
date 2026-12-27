@@ -1,0 +1,3536 @@
+[
+  {
+    "exerciseId": "barbell-bench-press",
+    "name": "Barbell Bench Press",
+    "sourceId": "barbell-bench-press",
+    "sourceName": "Barbell Bench Press",
+    "match": "exact-id",
+    "equipment": "Barbell",
+    "muscles": [
+      {
+        "name": "Chest",
+        "share": 1
+      },
+      {
+        "name": "Front Delts",
+        "share": 0.6
+      },
+      {
+        "name": "Triceps",
+        "share": 0.6
+      }
+    ],
+    "primary": [
+      1
+    ],
+    "secondary": [
+      2,
+      4
+    ]
+  },
+  {
+    "exerciseId": "incline-barbell-bench-press",
+    "name": "Incline Barbell Bench Press",
+    "sourceId": "barbell-incline-bench-press",
+    "sourceName": "Barbell Incline Bench Press",
+    "match": "reviewed-name-variant",
+    "equipment": "Barbell",
+    "muscles": [
+      {
+        "name": "Chest",
+        "share": 0.9
+      },
+      {
+        "name": "Front Delts",
+        "share": 0.8
+      },
+      {
+        "name": "Triceps",
+        "share": 0.6
+      }
+    ],
+    "primary": [
+      1
+    ],
+    "secondary": [
+      2,
+      4
+    ]
+  },
+  {
+    "exerciseId": "dumbbell-bench-press",
+    "name": "Dumbbell Bench Press",
+    "sourceId": "dumbbell-bench-press",
+    "sourceName": "Dumbbell Bench Press",
+    "match": "exact-id",
+    "equipment": "Dumbbell",
+    "muscles": [
+      {
+        "name": "Chest",
+        "share": 1
+      },
+      {
+        "name": "Front Delts",
+        "share": 0.6
+      },
+      {
+        "name": "Triceps",
+        "share": 0.6
+      }
+    ],
+    "primary": [
+      1
+    ],
+    "secondary": [
+      2,
+      4
+    ]
+  },
+  {
+    "exerciseId": "incline-dumbbell-press",
+    "name": "Incline Dumbbell Press",
+    "sourceId": "dumbbell-incline-bench-press",
+    "sourceName": "Dumbbell Incline Bench Press",
+    "match": "reviewed-name-variant",
+    "equipment": "Dumbbell",
+    "muscles": [
+      {
+        "name": "Chest",
+        "share": 0.9
+      },
+      {
+        "name": "Front Delts",
+        "share": 0.8
+      },
+      {
+        "name": "Triceps",
+        "share": 0.6
+      }
+    ],
+    "primary": [
+      1
+    ],
+    "secondary": [
+      2,
+      4
+    ]
+  },
+  {
+    "exerciseId": "decline-dumbbell-press",
+    "name": "Decline Dumbbell Press",
+    "sourceId": "dumbbell-decline-bench-press",
+    "sourceName": "Dumbbell Decline Bench Press",
+    "match": "reviewed-name-variant",
+    "equipment": "Dumbbell",
+    "muscles": [
+      {
+        "name": "Chest",
+        "share": 1
+      },
+      {
+        "name": "Triceps",
+        "share": 0.6
+      },
+      {
+        "name": "Front Delts",
+        "share": 0.4
+      }
+    ],
+    "primary": [
+      1
+    ],
+    "secondary": [
+      2,
+      4
+    ]
+  },
+  {
+    "exerciseId": "machine-chest-press",
+    "name": "Machine Chest Press",
+    "sourceId": "machine-chest-press",
+    "sourceName": "Machine Chest Press",
+    "match": "exact-id",
+    "equipment": "Machine",
+    "muscles": [
+      {
+        "name": "Chest",
+        "share": 1
+      },
+      {
+        "name": "Front Delts",
+        "share": 0.6
+      },
+      {
+        "name": "Triceps",
+        "share": 0.6
+      }
+    ],
+    "primary": [
+      1
+    ],
+    "secondary": [
+      2,
+      4
+    ]
+  },
+  {
+    "exerciseId": "smith-machine-bench-press",
+    "name": "Smith Machine Bench Press",
+    "sourceId": "smith-machine-bench-press",
+    "sourceName": "Smith Machine Bench Press",
+    "match": "exact-id",
+    "equipment": "Smith machine",
+    "muscles": [
+      {
+        "name": "Chest",
+        "share": 1
+      },
+      {
+        "name": "Front Delts",
+        "share": 0.6
+      },
+      {
+        "name": "Triceps",
+        "share": 0.6
+      }
+    ],
+    "primary": [
+      1
+    ],
+    "secondary": [
+      2,
+      4
+    ]
+  },
+  {
+    "exerciseId": "cable-chest-press",
+    "name": "Cable Chest Press",
+    "sourceId": "cable-chest-press",
+    "sourceName": "Cable Chest Press",
+    "match": "exact-id",
+    "equipment": "Cable",
+    "muscles": [
+      {
+        "name": "Chest",
+        "share": 1
+      },
+      {
+        "name": "Front Delts",
+        "share": 0.6
+      },
+      {
+        "name": "Triceps",
+        "share": 0.6
+      }
+    ],
+    "primary": [
+      1
+    ],
+    "secondary": [
+      2,
+      4
+    ]
+  },
+  {
+    "exerciseId": "dumbbell-fly",
+    "name": "Dumbbell Fly",
+    "sourceId": "dumbbell-chest-fly",
+    "sourceName": "Dumbbell Chest Fly",
+    "match": "reviewed-name-variant",
+    "equipment": "Dumbbell",
+    "muscles": [
+      {
+        "name": "Chest",
+        "share": 1
+      },
+      {
+        "name": "Front Delts",
+        "share": 0.5
+      },
+      {
+        "name": "Biceps",
+        "share": 0.25
+      }
+    ],
+    "primary": [
+      1
+    ],
+    "secondary": [
+      2,
+      10
+    ]
+  },
+  {
+    "exerciseId": "incline-dumbbell-fly",
+    "name": "Incline Dumbbell Fly",
+    "sourceId": "dumbbell-incline-chest-fly",
+    "sourceName": "Dumbbell Incline Chest Fly",
+    "match": "reviewed-name-variant",
+    "equipment": "Dumbbell",
+    "muscles": [
+      {
+        "name": "Chest",
+        "share": 1
+      },
+      {
+        "name": "Front Delts",
+        "share": 0.5
+      },
+      {
+        "name": "Biceps",
+        "share": 0.25
+      }
+    ],
+    "primary": [
+      1
+    ],
+    "secondary": [
+      2,
+      10
+    ]
+  },
+  {
+    "exerciseId": "cable-fly",
+    "name": "Cable Fly",
+    "sourceId": "cable-pec-fly",
+    "sourceName": "Cable Pec Fly",
+    "match": "reviewed-name-variant",
+    "equipment": "Cable",
+    "muscles": [
+      {
+        "name": "Chest",
+        "share": 1
+      },
+      {
+        "name": "Front Delts",
+        "share": 0.5
+      }
+    ],
+    "primary": [
+      1
+    ],
+    "secondary": [
+      2,
+      10
+    ]
+  },
+  {
+    "exerciseId": "low-to-high-cable-fly",
+    "name": "Low-to-High Cable Fly",
+    "sourceId": null,
+    "sourceName": null,
+    "match": "unmatched",
+    "equipment": "Cable",
+    "muscles": [],
+    "primary": [
+      1
+    ],
+    "secondary": [
+      2,
+      10
+    ]
+  },
+  {
+    "exerciseId": "pec-deck-fly",
+    "name": "Pec Deck Fly",
+    "sourceId": "machine-pec-fly",
+    "sourceName": "Machine Pec Fly",
+    "match": "reviewed-name-variant",
+    "equipment": "Machine",
+    "muscles": [
+      {
+        "name": "Chest",
+        "share": 1
+      },
+      {
+        "name": "Front Delts",
+        "share": 0.5
+      }
+    ],
+    "primary": [
+      1
+    ],
+    "secondary": [
+      2,
+      10
+    ]
+  },
+  {
+    "exerciseId": "push-up",
+    "name": "Push-up",
+    "sourceId": "push-up",
+    "sourceName": "Push Up",
+    "match": "exact-id",
+    "equipment": "Bodyweight",
+    "muscles": [
+      {
+        "name": "Chest",
+        "share": 1
+      },
+      {
+        "name": "Triceps",
+        "share": 0.8
+      },
+      {
+        "name": "Front Delts",
+        "share": 0.7
+      },
+      {
+        "name": "Core",
+        "share": 0.4
+      }
+    ],
+    "primary": [
+      1
+    ],
+    "secondary": [
+      4,
+      2,
+      6
+    ]
+  },
+  {
+    "exerciseId": "incline-push-up",
+    "name": "Incline Push-up",
+    "sourceId": "incline-push-up",
+    "sourceName": "Incline Push Up",
+    "match": "exact-id",
+    "equipment": "Bodyweight",
+    "muscles": [
+      {
+        "name": "Chest",
+        "share": 1
+      },
+      {
+        "name": "Triceps",
+        "share": 0.8
+      },
+      {
+        "name": "Front Delts",
+        "share": 0.7
+      },
+      {
+        "name": "Core",
+        "share": 0.4
+      }
+    ],
+    "primary": [
+      1
+    ],
+    "secondary": [
+      4,
+      2,
+      6
+    ]
+  },
+  {
+    "exerciseId": "decline-push-up",
+    "name": "Decline Push-up",
+    "sourceId": "decline-push-up",
+    "sourceName": "Decline Push Up",
+    "match": "exact-id",
+    "equipment": "Bodyweight",
+    "muscles": [
+      {
+        "name": "Chest",
+        "share": 0.9
+      },
+      {
+        "name": "Front Delts",
+        "share": 0.9
+      },
+      {
+        "name": "Triceps",
+        "share": 0.7
+      },
+      {
+        "name": "Core",
+        "share": 0.5
+      }
+    ],
+    "primary": [
+      1
+    ],
+    "secondary": [
+      4,
+      2,
+      6
+    ]
+  },
+  {
+    "exerciseId": "barbell-bent-over-row",
+    "name": "Barbell Bent-over Row",
+    "sourceId": "barbell-bent-over-row",
+    "sourceName": "Barbell Bent Over Row",
+    "match": "exact-id",
+    "equipment": "Barbell",
+    "muscles": [
+      {
+        "name": "Upper Back",
+        "share": 1
+      },
+      {
+        "name": "Lats",
+        "share": 0.9
+      },
+      {
+        "name": "Rear Delts",
+        "share": 0.6
+      },
+      {
+        "name": "Biceps",
+        "share": 0.6
+      },
+      {
+        "name": "Traps",
+        "share": 0.5
+      },
+      {
+        "name": "Lower Back",
+        "share": 0.4
+      }
+    ],
+    "primary": [
+      9,
+      18
+    ],
+    "secondary": [
+      3,
+      5,
+      8
+    ]
+  },
+  {
+    "exerciseId": "one-arm-dumbbell-row",
+    "name": "One-arm Dumbbell Row",
+    "sourceId": "dumbbell-row-unilateral",
+    "sourceName": "Dumbbell Row Unilateral",
+    "match": "reviewed-name-variant",
+    "equipment": "Dumbbell",
+    "muscles": [
+      {
+        "name": "Upper Back",
+        "share": 1
+      },
+      {
+        "name": "Lats",
+        "share": 0.9
+      },
+      {
+        "name": "Rear Delts",
+        "share": 0.6
+      },
+      {
+        "name": "Biceps",
+        "share": 0.6
+      },
+      {
+        "name": "Traps",
+        "share": 0.5
+      },
+      {
+        "name": "Lower Back",
+        "share": 0.4
+      }
+    ],
+    "primary": [
+      9,
+      18
+    ],
+    "secondary": [
+      3,
+      5,
+      8
+    ]
+  },
+  {
+    "exerciseId": "chest-supported-dumbbell-row",
+    "name": "Chest-supported Dumbbell Row",
+    "sourceId": "chest-supported-dumbbell-row",
+    "sourceName": "Chest-Supported Dumbbell Row",
+    "match": "exact-id",
+    "equipment": "Dumbbell",
+    "muscles": [
+      {
+        "name": "Upper Back",
+        "share": 1
+      },
+      {
+        "name": "Lats",
+        "share": 0.9
+      },
+      {
+        "name": "Rear Delts",
+        "share": 0.6
+      },
+      {
+        "name": "Biceps",
+        "share": 0.6
+      },
+      {
+        "name": "Traps",
+        "share": 0.5
+      },
+      {
+        "name": "Lower Back",
+        "share": 0.4
+      }
+    ],
+    "primary": [
+      9,
+      18
+    ],
+    "secondary": [
+      3,
+      5,
+      8
+    ]
+  },
+  {
+    "exerciseId": "seated-cable-row",
+    "name": "Seated Cable Row",
+    "sourceId": "machine-seated-cable-row",
+    "sourceName": "Machine Seated Cable Row",
+    "match": "reviewed-name-variant",
+    "equipment": "Cable",
+    "muscles": [
+      {
+        "name": "Upper Back",
+        "share": 1
+      },
+      {
+        "name": "Lats",
+        "share": 0.9
+      },
+      {
+        "name": "Rear Delts",
+        "share": 0.6
+      },
+      {
+        "name": "Biceps",
+        "share": 0.6
+      },
+      {
+        "name": "Traps",
+        "share": 0.5
+      },
+      {
+        "name": "Lower Back",
+        "share": 0.4
+      }
+    ],
+    "primary": [
+      9,
+      18
+    ],
+    "secondary": [
+      3,
+      5,
+      8
+    ]
+  },
+  {
+    "exerciseId": "t-bar-row",
+    "name": "T-bar Row",
+    "sourceId": "machine-plate-loaded-t-bar-row",
+    "sourceName": "Machine Plate Loaded T Bar Row",
+    "match": "reviewed-name-variant",
+    "equipment": "Machine",
+    "muscles": [
+      {
+        "name": "Upper Back",
+        "share": 1
+      },
+      {
+        "name": "Lats",
+        "share": 0.9
+      },
+      {
+        "name": "Rear Delts",
+        "share": 0.6
+      },
+      {
+        "name": "Biceps",
+        "share": 0.6
+      },
+      {
+        "name": "Traps",
+        "share": 0.5
+      },
+      {
+        "name": "Lower Back",
+        "share": 0.4
+      }
+    ],
+    "primary": [
+      9,
+      18
+    ],
+    "secondary": [
+      3,
+      5,
+      8
+    ]
+  },
+  {
+    "exerciseId": "machine-row",
+    "name": "Machine Row",
+    "sourceId": "machine-neutral-row",
+    "sourceName": "Machine Neutral Row",
+    "match": "reviewed-name-variant",
+    "equipment": "Machine",
+    "muscles": [
+      {
+        "name": "Upper Back",
+        "share": 1
+      },
+      {
+        "name": "Lats",
+        "share": 0.9
+      },
+      {
+        "name": "Rear Delts",
+        "share": 0.6
+      },
+      {
+        "name": "Biceps",
+        "share": 0.6
+      },
+      {
+        "name": "Traps",
+        "share": 0.5
+      },
+      {
+        "name": "Lower Back",
+        "share": 0.4
+      }
+    ],
+    "primary": [
+      9,
+      18
+    ],
+    "secondary": [
+      3,
+      5,
+      8
+    ]
+  },
+  {
+    "exerciseId": "meadows-row",
+    "name": "Meadows Row",
+    "sourceId": "meadows-row",
+    "sourceName": "Meadows Row",
+    "match": "exact-id",
+    "equipment": "Landmine",
+    "muscles": [
+      {
+        "name": "Upper Back",
+        "share": 1
+      },
+      {
+        "name": "Rear Delts",
+        "share": 0.8
+      },
+      {
+        "name": "Lats",
+        "share": 0.8
+      },
+      {
+        "name": "Traps",
+        "share": 0.6
+      },
+      {
+        "name": "Biceps",
+        "share": 0.5
+      }
+    ],
+    "primary": [
+      9,
+      18
+    ],
+    "secondary": [
+      3,
+      5,
+      8
+    ]
+  },
+  {
+    "exerciseId": "lat-pulldown",
+    "name": "Lat Pulldown",
+    "sourceId": "lat-pulldown",
+    "sourceName": "Lat Pulldown",
+    "match": "exact-id",
+    "equipment": "Cable",
+    "muscles": [
+      {
+        "name": "Lats",
+        "share": 1
+      },
+      {
+        "name": "Upper Back",
+        "share": 0.7
+      },
+      {
+        "name": "Biceps",
+        "share": 0.6
+      },
+      {
+        "name": "Rear Delts",
+        "share": 0.4
+      },
+      {
+        "name": "Forearms",
+        "share": 0.4
+      },
+      {
+        "name": "Traps",
+        "share": 0.3
+      }
+    ],
+    "primary": [
+      9
+    ],
+    "secondary": [
+      3,
+      18
+    ]
+  },
+  {
+    "exerciseId": "close-grip-lat-pulldown",
+    "name": "Close-grip Lat Pulldown",
+    "sourceId": null,
+    "sourceName": null,
+    "match": "unmatched",
+    "equipment": "Cable",
+    "muscles": [],
+    "primary": [
+      9
+    ],
+    "secondary": [
+      3,
+      18
+    ]
+  },
+  {
+    "exerciseId": "straight-arm-pulldown",
+    "name": "Straight-arm Pulldown",
+    "sourceId": "straight-arm-lat-pulldown",
+    "sourceName": "Straight-Arm Lat Pulldown",
+    "match": "reviewed-name-variant",
+    "equipment": "Cable",
+    "muscles": [
+      {
+        "name": "Lats",
+        "share": 1
+      },
+      {
+        "name": "Triceps",
+        "share": 0.4
+      },
+      {
+        "name": "Chest",
+        "share": 0.3
+      },
+      {
+        "name": "Rear Delts",
+        "share": 0.3
+      },
+      {
+        "name": "Core",
+        "share": 0.3
+      }
+    ],
+    "primary": [
+      9
+    ],
+    "secondary": [
+      3,
+      18
+    ]
+  },
+  {
+    "exerciseId": "machine-pullover",
+    "name": "Machine Pullover",
+    "sourceId": "machine-lat-pullover",
+    "sourceName": "Machine Lat Pullover",
+    "match": "reviewed-name-variant",
+    "equipment": "Machine",
+    "muscles": [
+      {
+        "name": "Lats",
+        "share": 1
+      },
+      {
+        "name": "Chest",
+        "share": 0.4
+      },
+      {
+        "name": "Triceps",
+        "share": 0.3
+      },
+      {
+        "name": "Upper Back",
+        "share": 0.4
+      }
+    ],
+    "primary": [
+      9
+    ],
+    "secondary": [
+      3,
+      18
+    ]
+  },
+  {
+    "exerciseId": "pull-up",
+    "name": "Pull-up",
+    "sourceId": null,
+    "sourceName": null,
+    "match": "unmatched",
+    "equipment": "Bodyweight",
+    "muscles": [],
+    "primary": [
+      9
+    ],
+    "secondary": [
+      3,
+      18,
+      5
+    ]
+  },
+  {
+    "exerciseId": "chin-up",
+    "name": "Chin-up",
+    "sourceId": null,
+    "sourceName": null,
+    "match": "unmatched",
+    "equipment": "Bodyweight",
+    "muscles": [],
+    "primary": [
+      9
+    ],
+    "secondary": [
+      3,
+      18,
+      5
+    ]
+  },
+  {
+    "exerciseId": "inverted-row",
+    "name": "Inverted Row",
+    "sourceId": "inverted-row",
+    "sourceName": "Inverted Row",
+    "match": "exact-id",
+    "equipment": "Bodyweight",
+    "muscles": [
+      {
+        "name": "Upper Back",
+        "share": 1
+      },
+      {
+        "name": "Lats",
+        "share": 0.8
+      },
+      {
+        "name": "Rear Delts",
+        "share": 0.7
+      },
+      {
+        "name": "Biceps",
+        "share": 0.6
+      },
+      {
+        "name": "Core",
+        "share": 0.4
+      }
+    ],
+    "primary": [
+      9
+    ],
+    "secondary": [
+      3,
+      18,
+      5
+    ]
+  },
+  {
+    "exerciseId": "assisted-pull-up",
+    "name": "Assisted Pull-up",
+    "sourceId": "machine-assisted-pull-up",
+    "sourceName": "Machine Assisted Pull Up",
+    "match": "reviewed-name-variant",
+    "equipment": "Assisted machine",
+    "muscles": [
+      {
+        "name": "Lats",
+        "share": 1
+      },
+      {
+        "name": "Upper Back",
+        "share": 0.8
+      },
+      {
+        "name": "Biceps",
+        "share": 0.7
+      },
+      {
+        "name": "Rear Delts",
+        "share": 0.4
+      },
+      {
+        "name": "Forearms",
+        "share": 0.5
+      },
+      {
+        "name": "Traps",
+        "share": 0.3
+      }
+    ],
+    "primary": [
+      9
+    ],
+    "secondary": [
+      3,
+      18
+    ]
+  },
+  {
+    "exerciseId": "barbell-overhead-press",
+    "name": "Barbell Overhead Press",
+    "sourceId": "barbell-overhead-press",
+    "sourceName": "Barbell Overhead Press",
+    "match": "exact-id",
+    "equipment": "Barbell",
+    "muscles": [
+      {
+        "name": "Front Delts",
+        "share": 1
+      },
+      {
+        "name": "Side Delts",
+        "share": 0.7
+      },
+      {
+        "name": "Triceps",
+        "share": 0.7
+      },
+      {
+        "name": "Traps",
+        "share": 0.3
+      }
+    ],
+    "primary": [
+      2
+    ],
+    "secondary": [
+      4,
+      8
+    ]
+  },
+  {
+    "exerciseId": "seated-dumbbell-shoulder-press",
+    "name": "Seated Dumbbell Shoulder Press",
+    "sourceId": "dumbbell-seated-overhead-press",
+    "sourceName": "Dumbbell Seated Overhead Press",
+    "match": "reviewed-name-variant",
+    "equipment": "Dumbbell",
+    "muscles": [
+      {
+        "name": "Front Delts",
+        "share": 1
+      },
+      {
+        "name": "Side Delts",
+        "share": 0.7
+      },
+      {
+        "name": "Triceps",
+        "share": 0.7
+      },
+      {
+        "name": "Traps",
+        "share": 0.3
+      }
+    ],
+    "primary": [
+      2
+    ],
+    "secondary": [
+      4,
+      8
+    ]
+  },
+  {
+    "exerciseId": "arnold-press",
+    "name": "Arnold Press",
+    "sourceId": "arnold-press",
+    "sourceName": "Arnold Press",
+    "match": "exact-id",
+    "equipment": "Dumbbell",
+    "muscles": [
+      {
+        "name": "Front Delts",
+        "share": 1
+      },
+      {
+        "name": "Side Delts",
+        "share": 0.7
+      },
+      {
+        "name": "Triceps",
+        "share": 0.7
+      },
+      {
+        "name": "Traps",
+        "share": 0.3
+      }
+    ],
+    "primary": [
+      2
+    ],
+    "secondary": [
+      4,
+      8
+    ]
+  },
+  {
+    "exerciseId": "machine-shoulder-press",
+    "name": "Machine Shoulder Press",
+    "sourceId": "selectorized-overhead-press-machine",
+    "sourceName": "Selectorized Overhead Press Machine",
+    "match": "reviewed-name-variant",
+    "equipment": "Machine",
+    "muscles": [
+      {
+        "name": "Front Delts",
+        "share": 1
+      },
+      {
+        "name": "Side Delts",
+        "share": 0.7
+      },
+      {
+        "name": "Triceps",
+        "share": 0.7
+      },
+      {
+        "name": "Traps",
+        "share": 0.3
+      }
+    ],
+    "primary": [
+      2
+    ],
+    "secondary": [
+      4,
+      8
+    ]
+  },
+  {
+    "exerciseId": "landmine-press",
+    "name": "Landmine Press",
+    "sourceId": "landmine-press",
+    "sourceName": "Landmine Press",
+    "match": "exact-id",
+    "equipment": "Landmine",
+    "muscles": [
+      {
+        "name": "Front Delts",
+        "share": 1
+      },
+      {
+        "name": "Chest",
+        "share": 0.7
+      },
+      {
+        "name": "Triceps",
+        "share": 0.7
+      },
+      {
+        "name": "Core",
+        "share": 0.4
+      }
+    ],
+    "primary": [
+      2
+    ],
+    "secondary": [
+      4,
+      8
+    ]
+  },
+  {
+    "exerciseId": "dumbbell-lateral-raise",
+    "name": "Dumbbell Lateral Raise",
+    "sourceId": "dumbbell-lateral-raise",
+    "sourceName": "Dumbbell Lateral Raise",
+    "match": "exact-id",
+    "equipment": "Dumbbell",
+    "muscles": [
+      {
+        "name": "Side Delts",
+        "share": 1
+      },
+      {
+        "name": "Front Delts",
+        "share": 0.4
+      },
+      {
+        "name": "Traps",
+        "share": 0.4
+      }
+    ],
+    "primary": [
+      2
+    ],
+    "secondary": [
+      8
+    ]
+  },
+  {
+    "exerciseId": "cable-lateral-raise",
+    "name": "Cable Lateral Raise",
+    "sourceId": null,
+    "sourceName": null,
+    "match": "unmatched",
+    "equipment": "Cable",
+    "muscles": [],
+    "primary": [
+      2
+    ],
+    "secondary": [
+      8
+    ]
+  },
+  {
+    "exerciseId": "dumbbell-front-raise",
+    "name": "Dumbbell Front Raise",
+    "sourceId": "dumbbell-front-raise",
+    "sourceName": "Dumbbell Front Raise",
+    "match": "exact-id",
+    "equipment": "Dumbbell",
+    "muscles": [
+      {
+        "name": "Front Delts",
+        "share": 1
+      },
+      {
+        "name": "Side Delts",
+        "share": 0.4
+      },
+      {
+        "name": "Chest",
+        "share": 0.3
+      }
+    ],
+    "primary": [
+      2
+    ],
+    "secondary": [
+      8
+    ]
+  },
+  {
+    "exerciseId": "reverse-pec-deck",
+    "name": "Reverse Pec Deck",
+    "sourceId": "reverse-pec-deck",
+    "sourceName": "Reverse Pec Deck",
+    "match": "exact-id",
+    "equipment": "Machine",
+    "muscles": [
+      {
+        "name": "Rear Delts",
+        "share": 1
+      },
+      {
+        "name": "Upper Back",
+        "share": 0.7
+      },
+      {
+        "name": "Traps",
+        "share": 0.4
+      }
+    ],
+    "primary": [
+      2
+    ],
+    "secondary": [
+      8
+    ]
+  },
+  {
+    "exerciseId": "rear-delt-dumbbell-fly",
+    "name": "Rear Delt Dumbbell Fly",
+    "sourceId": "dumbbell-rear-delt-fly",
+    "sourceName": "Dumbbell Rear Delt Fly",
+    "match": "reviewed-name-variant",
+    "equipment": "Dumbbell",
+    "muscles": [
+      {
+        "name": "Rear Delts",
+        "share": 1
+      },
+      {
+        "name": "Upper Back",
+        "share": 0.7
+      },
+      {
+        "name": "Traps",
+        "share": 0.4
+      },
+      {
+        "name": "Side Delts",
+        "share": 0.4
+      }
+    ],
+    "primary": [
+      2
+    ],
+    "secondary": [
+      8
+    ]
+  },
+  {
+    "exerciseId": "face-pull",
+    "name": "Face Pull",
+    "sourceId": "cable-rope-face-pulls",
+    "sourceName": "Cable Rope Face Pulls",
+    "match": "reviewed-name-variant",
+    "equipment": "Cable",
+    "muscles": [
+      {
+        "name": "Rear Delts",
+        "share": 1
+      },
+      {
+        "name": "Upper Back",
+        "share": 0.8
+      },
+      {
+        "name": "Traps",
+        "share": 0.7
+      },
+      {
+        "name": "Biceps",
+        "share": 0.3
+      }
+    ],
+    "primary": [
+      18,
+      2
+    ],
+    "secondary": [
+      8
+    ]
+  },
+  {
+    "exerciseId": "dumbbell-shrug",
+    "name": "Dumbbell Shrug",
+    "sourceId": "dumbbell-shrug",
+    "sourceName": "Dumbbell Shrug",
+    "match": "exact-id",
+    "equipment": "Dumbbell",
+    "muscles": [
+      {
+        "name": "Traps",
+        "share": 1
+      },
+      {
+        "name": "Upper Back",
+        "share": 0.4
+      },
+      {
+        "name": "Forearms",
+        "share": 0.3
+      }
+    ],
+    "primary": [
+      8
+    ],
+    "secondary": [
+      5
+    ]
+  },
+  {
+    "exerciseId": "barbell-shrug",
+    "name": "Barbell Shrug",
+    "sourceId": "barbell-shrug",
+    "sourceName": "Barbell Shrug",
+    "match": "exact-id",
+    "equipment": "Barbell",
+    "muscles": [
+      {
+        "name": "Traps",
+        "share": 1
+      },
+      {
+        "name": "Upper Back",
+        "share": 0.4
+      },
+      {
+        "name": "Forearms",
+        "share": 0.3
+      }
+    ],
+    "primary": [
+      8
+    ],
+    "secondary": [
+      5
+    ]
+  },
+  {
+    "exerciseId": "barbell-curl",
+    "name": "Barbell Curl",
+    "sourceId": "barbell-curl",
+    "sourceName": "Barbell Curl",
+    "match": "exact-id",
+    "equipment": "Barbell",
+    "muscles": [
+      {
+        "name": "Biceps",
+        "share": 1
+      },
+      {
+        "name": "Forearms",
+        "share": 0.5
+      }
+    ],
+    "primary": [
+      3
+    ],
+    "secondary": [
+      5
+    ]
+  },
+  {
+    "exerciseId": "ez-bar-curl",
+    "name": "EZ-bar Curl",
+    "sourceId": null,
+    "sourceName": null,
+    "match": "unmatched",
+    "equipment": "EZ bar",
+    "muscles": [],
+    "primary": [
+      3
+    ],
+    "secondary": [
+      5
+    ]
+  },
+  {
+    "exerciseId": "dumbbell-curl",
+    "name": "Dumbbell Curl",
+    "sourceId": "dumbbell-curl",
+    "sourceName": "Dumbbell Curl",
+    "match": "exact-id",
+    "equipment": "Dumbbell",
+    "muscles": [
+      {
+        "name": "Biceps",
+        "share": 1
+      },
+      {
+        "name": "Forearms",
+        "share": 0.5
+      }
+    ],
+    "primary": [
+      3
+    ],
+    "secondary": [
+      5
+    ]
+  },
+  {
+    "exerciseId": "hammer-curl",
+    "name": "Hammer Curl",
+    "sourceId": "dumbbell-hammer-curl",
+    "sourceName": "Dumbbell Hammer Curl",
+    "match": "reviewed-name-variant",
+    "equipment": "Dumbbell",
+    "muscles": [
+      {
+        "name": "Biceps",
+        "share": 0.9
+      },
+      {
+        "name": "Forearms",
+        "share": 0.8
+      }
+    ],
+    "primary": [
+      3
+    ],
+    "secondary": [
+      5
+    ]
+  },
+  {
+    "exerciseId": "incline-dumbbell-curl",
+    "name": "Incline Dumbbell Curl",
+    "sourceId": "dumbbell-incline-curl",
+    "sourceName": "Dumbbell Incline Curl",
+    "match": "reviewed-name-variant",
+    "equipment": "Dumbbell",
+    "muscles": [
+      {
+        "name": "Biceps",
+        "share": 1
+      },
+      {
+        "name": "Forearms",
+        "share": 0.5
+      }
+    ],
+    "primary": [
+      3
+    ],
+    "secondary": [
+      5
+    ]
+  },
+  {
+    "exerciseId": "preacher-curl",
+    "name": "Preacher Curl",
+    "sourceId": "ez-bar-preacher-curl",
+    "sourceName": "EZ Bar Preacher Curl",
+    "match": "reviewed-name-variant",
+    "equipment": "Machine",
+    "muscles": [
+      {
+        "name": "Biceps",
+        "share": 1
+      },
+      {
+        "name": "Forearms",
+        "share": 0.5
+      }
+    ],
+    "primary": [
+      3
+    ],
+    "secondary": [
+      5
+    ]
+  },
+  {
+    "exerciseId": "cable-curl",
+    "name": "Cable Curl",
+    "sourceId": "cable-bar-curl",
+    "sourceName": "Cable Bar Curl",
+    "match": "reviewed-name-variant",
+    "equipment": "Cable",
+    "muscles": [
+      {
+        "name": "Biceps",
+        "share": 1
+      },
+      {
+        "name": "Forearms",
+        "share": 0.5
+      }
+    ],
+    "primary": [
+      3
+    ],
+    "secondary": [
+      5
+    ]
+  },
+  {
+    "exerciseId": "concentration-curl",
+    "name": "Concentration Curl",
+    "sourceId": "dumbbell-concentration-curl",
+    "sourceName": "Dumbbell Concentration Curl",
+    "match": "reviewed-name-variant",
+    "equipment": "Dumbbell",
+    "muscles": [
+      {
+        "name": "Biceps",
+        "share": 1
+      },
+      {
+        "name": "Forearms",
+        "share": 0.5
+      }
+    ],
+    "primary": [
+      3
+    ],
+    "secondary": [
+      5
+    ]
+  },
+  {
+    "exerciseId": "reverse-curl",
+    "name": "Reverse Curl",
+    "sourceId": "reverse-grip-barbell-curl",
+    "sourceName": "Reverse Grip Barbell Curl",
+    "match": "reviewed-name-variant",
+    "equipment": "EZ bar",
+    "muscles": [
+      {
+        "name": "Forearms",
+        "share": 1
+      },
+      {
+        "name": "Biceps",
+        "share": 0.7
+      }
+    ],
+    "primary": [
+      3
+    ],
+    "secondary": [
+      5
+    ]
+  },
+  {
+    "exerciseId": "cable-triceps-pushdown",
+    "name": "Cable Triceps Pushdown",
+    "sourceId": "cable-bar-pushdown",
+    "sourceName": "Cable Bar Pushdown",
+    "match": "reviewed-name-variant",
+    "equipment": "Cable",
+    "muscles": [
+      {
+        "name": "Triceps",
+        "share": 1
+      },
+      {
+        "name": "Forearms",
+        "share": 0.25
+      }
+    ],
+    "primary": [
+      4
+    ],
+    "secondary": [
+      2
+    ]
+  },
+  {
+    "exerciseId": "overhead-cable-extension",
+    "name": "Overhead Cable Extension",
+    "sourceId": "cable-rope-overhead-tricep-extension",
+    "sourceName": "Cable Rope Overhead Tricep Extension",
+    "match": "reviewed-name-variant",
+    "equipment": "Cable",
+    "muscles": [
+      {
+        "name": "Triceps",
+        "share": 1
+      }
+    ],
+    "primary": [
+      4
+    ],
+    "secondary": [
+      2
+    ]
+  },
+  {
+    "exerciseId": "dumbbell-overhead-triceps-extension",
+    "name": "Dumbbell Overhead Triceps Extension",
+    "sourceId": "dumbbell-seated-overhead-tricep-extension",
+    "sourceName": "Dumbbell Seated Overhead Tricep Extension",
+    "match": "reviewed-name-variant",
+    "equipment": "Dumbbell",
+    "muscles": [
+      {
+        "name": "Triceps",
+        "share": 1
+      }
+    ],
+    "primary": [
+      4
+    ],
+    "secondary": [
+      2
+    ]
+  },
+  {
+    "exerciseId": "ez-bar-skull-crusher",
+    "name": "EZ-bar Skull Crusher",
+    "sourceId": "ez-bar-skullcrusher",
+    "sourceName": "EZ Bar Skullcrusher",
+    "match": "reviewed-name-variant",
+    "equipment": "EZ bar",
+    "muscles": [
+      {
+        "name": "Triceps",
+        "share": 1
+      }
+    ],
+    "primary": [
+      4
+    ],
+    "secondary": [
+      2
+    ]
+  },
+  {
+    "exerciseId": "dumbbell-kickback",
+    "name": "Dumbbell Kickback",
+    "sourceId": "dumbbell-tricep-kickback",
+    "sourceName": "Dumbbell Tricep Kickback",
+    "match": "reviewed-name-variant",
+    "equipment": "Dumbbell",
+    "muscles": [
+      {
+        "name": "Triceps",
+        "share": 1
+      },
+      {
+        "name": "Rear Delts",
+        "share": 0.3
+      }
+    ],
+    "primary": [
+      4
+    ],
+    "secondary": [
+      2
+    ]
+  },
+  {
+    "exerciseId": "close-grip-bench-press",
+    "name": "Close-grip Bench Press",
+    "sourceId": "barbell-close-grip-bench-press",
+    "sourceName": "Barbell Close Grip Bench Press",
+    "match": "reviewed-name-variant",
+    "equipment": "Barbell",
+    "muscles": [
+      {
+        "name": "Triceps",
+        "share": 1
+      },
+      {
+        "name": "Chest",
+        "share": 0.7
+      },
+      {
+        "name": "Front Delts",
+        "share": 0.5
+      }
+    ],
+    "primary": [
+      4
+    ],
+    "secondary": [
+      1,
+      2
+    ]
+  },
+  {
+    "exerciseId": "parallel-bar-dip",
+    "name": "Parallel-bar Dip",
+    "sourceId": null,
+    "sourceName": null,
+    "match": "unmatched",
+    "equipment": "Bodyweight",
+    "muscles": [],
+    "primary": [
+      4
+    ],
+    "secondary": [
+      1,
+      2
+    ]
+  },
+  {
+    "exerciseId": "bench-dip",
+    "name": "Bench Dip",
+    "sourceId": "bench-dips",
+    "sourceName": "Bench Dips",
+    "match": "reviewed-name-variant",
+    "equipment": "Bodyweight",
+    "muscles": [
+      {
+        "name": "Triceps",
+        "share": 1
+      },
+      {
+        "name": "Front Delts",
+        "share": 0.6
+      },
+      {
+        "name": "Chest",
+        "share": 0.4
+      }
+    ],
+    "primary": [
+      4
+    ],
+    "secondary": [
+      1,
+      2
+    ]
+  },
+  {
+    "exerciseId": "assisted-dip",
+    "name": "Assisted Dip",
+    "sourceId": null,
+    "sourceName": null,
+    "match": "unmatched",
+    "equipment": "Assisted machine",
+    "muscles": [],
+    "primary": [
+      4
+    ],
+    "secondary": [
+      1,
+      2
+    ]
+  },
+  {
+    "exerciseId": "wrist-curl",
+    "name": "Wrist Curl",
+    "sourceId": "barbell-wrist-curl",
+    "sourceName": "Barbell Wrist Curl",
+    "match": "reviewed-name-variant",
+    "equipment": "Dumbbell",
+    "muscles": [
+      {
+        "name": "Forearms",
+        "share": 1
+      }
+    ],
+    "primary": [
+      5
+    ],
+    "secondary": []
+  },
+  {
+    "exerciseId": "reverse-wrist-curl",
+    "name": "Reverse Wrist Curl",
+    "sourceId": null,
+    "sourceName": null,
+    "match": "unmatched",
+    "equipment": "Dumbbell",
+    "muscles": [],
+    "primary": [
+      5
+    ],
+    "secondary": []
+  },
+  {
+    "exerciseId": "barbell-wrist-curl",
+    "name": "Barbell Wrist Curl",
+    "sourceId": "barbell-wrist-curl",
+    "sourceName": "Barbell Wrist Curl",
+    "match": "exact-id",
+    "equipment": "Barbell",
+    "muscles": [
+      {
+        "name": "Forearms",
+        "share": 1
+      }
+    ],
+    "primary": [
+      5
+    ],
+    "secondary": []
+  },
+  {
+    "exerciseId": "farmer-carry-hold",
+    "name": "Farmer Carry Hold",
+    "sourceId": null,
+    "sourceName": null,
+    "match": "unmatched",
+    "equipment": "Dumbbell",
+    "muscles": [],
+    "primary": [
+      5
+    ],
+    "secondary": [
+      8,
+      6
+    ]
+  },
+  {
+    "exerciseId": "dead-hang",
+    "name": "Dead Hang",
+    "sourceId": "dead-hang",
+    "sourceName": "Dead Hang",
+    "match": "exact-id",
+    "equipment": "Bodyweight",
+    "muscles": [
+      {
+        "name": "Forearms",
+        "share": 1
+      },
+      {
+        "name": "Lats",
+        "share": 0.4
+      },
+      {
+        "name": "Upper Back",
+        "share": 0.3
+      }
+    ],
+    "primary": [
+      5
+    ],
+    "secondary": [
+      9
+    ]
+  },
+  {
+    "exerciseId": "barbell-back-squat",
+    "name": "Barbell Back Squat",
+    "sourceId": "barbell-squat",
+    "sourceName": "Barbell Squat",
+    "match": "reviewed-name-variant",
+    "equipment": "Barbell",
+    "muscles": [
+      {
+        "name": "Quads",
+        "share": 1
+      },
+      {
+        "name": "Glutes",
+        "share": 0.9
+      },
+      {
+        "name": "Adductors",
+        "share": 0.5
+      },
+      {
+        "name": "Lower Back",
+        "share": 0.4
+      },
+      {
+        "name": "Hamstrings",
+        "share": 0.35
+      }
+    ],
+    "primary": [
+      12
+    ],
+    "secondary": [
+      11,
+      13,
+      6
+    ]
+  },
+  {
+    "exerciseId": "barbell-front-squat",
+    "name": "Barbell Front Squat",
+    "sourceId": "front-squat",
+    "sourceName": "Front Squat",
+    "match": "reviewed-name-variant",
+    "equipment": "Barbell",
+    "muscles": [
+      {
+        "name": "Quads",
+        "share": 1
+      },
+      {
+        "name": "Glutes",
+        "share": 0.8
+      },
+      {
+        "name": "Adductors",
+        "share": 0.4
+      },
+      {
+        "name": "Core",
+        "share": 0.4
+      },
+      {
+        "name": "Upper Back",
+        "share": 0.35
+      }
+    ],
+    "primary": [
+      12
+    ],
+    "secondary": [
+      11,
+      13,
+      6
+    ]
+  },
+  {
+    "exerciseId": "goblet-squat",
+    "name": "Goblet Squat",
+    "sourceId": "dumbbell-goblet-squat",
+    "sourceName": "Dumbbell Goblet Squat",
+    "match": "reviewed-name-variant",
+    "equipment": "Dumbbell",
+    "muscles": [
+      {
+        "name": "Quads",
+        "share": 1
+      },
+      {
+        "name": "Glutes",
+        "share": 0.85
+      },
+      {
+        "name": "Adductors",
+        "share": 0.5
+      },
+      {
+        "name": "Core",
+        "share": 0.35
+      }
+    ],
+    "primary": [
+      12
+    ],
+    "secondary": [
+      11,
+      13,
+      6
+    ]
+  },
+  {
+    "exerciseId": "hack-squat",
+    "name": "Hack Squat",
+    "sourceId": "machine-hack-squat",
+    "sourceName": "Machine Hack Squat",
+    "match": "reviewed-name-variant",
+    "equipment": "Machine",
+    "muscles": [
+      {
+        "name": "Quads",
+        "share": 1
+      },
+      {
+        "name": "Glutes",
+        "share": 0.75
+      },
+      {
+        "name": "Adductors",
+        "share": 0.35
+      }
+    ],
+    "primary": [
+      12
+    ],
+    "secondary": [
+      11,
+      13,
+      6
+    ]
+  },
+  {
+    "exerciseId": "leg-press",
+    "name": "Leg Press",
+    "sourceId": "machine-leg-press",
+    "sourceName": "Machine Leg Press",
+    "match": "reviewed-name-variant",
+    "equipment": "Machine",
+    "muscles": [
+      {
+        "name": "Quads",
+        "share": 1
+      },
+      {
+        "name": "Glutes",
+        "share": 0.8
+      },
+      {
+        "name": "Adductors",
+        "share": 0.4
+      },
+      {
+        "name": "Hamstrings",
+        "share": 0.35
+      }
+    ],
+    "primary": [
+      12
+    ],
+    "secondary": [
+      11,
+      13,
+      6
+    ]
+  },
+  {
+    "exerciseId": "smith-machine-squat",
+    "name": "Smith Machine Squat",
+    "sourceId": "smith-machine-squat",
+    "sourceName": "Smith Machine Squat",
+    "match": "exact-id",
+    "equipment": "Smith machine",
+    "muscles": [
+      {
+        "name": "Quads",
+        "share": 1
+      },
+      {
+        "name": "Glutes",
+        "share": 0.85
+      },
+      {
+        "name": "Adductors",
+        "share": 0.4
+      },
+      {
+        "name": "Hamstrings",
+        "share": 0.3
+      }
+    ],
+    "primary": [
+      12
+    ],
+    "secondary": [
+      11,
+      13,
+      6
+    ]
+  },
+  {
+    "exerciseId": "leg-extension",
+    "name": "Leg Extension",
+    "sourceId": "machine-leg-extension",
+    "sourceName": "Machine Leg Extension",
+    "match": "reviewed-name-variant",
+    "equipment": "Machine",
+    "muscles": [
+      {
+        "name": "Quads",
+        "share": 1
+      }
+    ],
+    "primary": [
+      12
+    ],
+    "secondary": []
+  },
+  {
+    "exerciseId": "bulgarian-split-squat",
+    "name": "Bulgarian Split Squat",
+    "sourceId": "bulgarian-split-squat",
+    "sourceName": "Bulgarian Split Squat",
+    "match": "exact-id",
+    "equipment": "Dumbbell",
+    "muscles": [
+      {
+        "name": "Quads",
+        "share": 1
+      },
+      {
+        "name": "Glutes",
+        "share": 0.9
+      },
+      {
+        "name": "Hamstrings",
+        "share": 0.45
+      },
+      {
+        "name": "Adductors",
+        "share": 0.4
+      },
+      {
+        "name": "Calves",
+        "share": 0.3
+      }
+    ],
+    "primary": [
+      12
+    ],
+    "secondary": [
+      11,
+      14
+    ]
+  },
+  {
+    "exerciseId": "dumbbell-reverse-lunge",
+    "name": "Dumbbell Reverse Lunge",
+    "sourceId": "dumbbell-reverse-lunge",
+    "sourceName": "Dumbbell Reverse Lunge",
+    "match": "exact-id",
+    "equipment": "Dumbbell",
+    "muscles": [
+      {
+        "name": "Quads",
+        "share": 1
+      },
+      {
+        "name": "Glutes",
+        "share": 0.9
+      },
+      {
+        "name": "Hamstrings",
+        "share": 0.45
+      },
+      {
+        "name": "Adductors",
+        "share": 0.4
+      },
+      {
+        "name": "Calves",
+        "share": 0.3
+      },
+      {
+        "name": "Forearms",
+        "share": 0.3
+      }
+    ],
+    "primary": [
+      12
+    ],
+    "secondary": [
+      11,
+      14
+    ]
+  },
+  {
+    "exerciseId": "dumbbell-walking-lunge",
+    "name": "Dumbbell Walking Lunge",
+    "sourceId": "dumbbell-walking-lunges",
+    "sourceName": "Dumbbell Walking Lunges",
+    "match": "reviewed-name-variant",
+    "equipment": "Dumbbell",
+    "muscles": [
+      {
+        "name": "Quads",
+        "share": 1
+      },
+      {
+        "name": "Glutes",
+        "share": 0.9
+      },
+      {
+        "name": "Hamstrings",
+        "share": 0.45
+      },
+      {
+        "name": "Adductors",
+        "share": 0.4
+      },
+      {
+        "name": "Calves",
+        "share": 0.3
+      },
+      {
+        "name": "Forearms",
+        "share": 0.3
+      }
+    ],
+    "primary": [
+      12
+    ],
+    "secondary": [
+      11,
+      14
+    ]
+  },
+  {
+    "exerciseId": "dumbbell-step-up",
+    "name": "Dumbbell Step-up",
+    "sourceId": null,
+    "sourceName": null,
+    "match": "unmatched",
+    "equipment": "Dumbbell",
+    "muscles": [],
+    "primary": [
+      12
+    ],
+    "secondary": [
+      11,
+      14
+    ]
+  },
+  {
+    "exerciseId": "bodyweight-squat",
+    "name": "Bodyweight Squat",
+    "sourceId": "bodyweight-squat",
+    "sourceName": "Bodyweight Squat",
+    "match": "exact-id",
+    "equipment": "Bodyweight",
+    "muscles": [
+      {
+        "name": "Quads",
+        "share": 1
+      },
+      {
+        "name": "Glutes",
+        "share": 0.85
+      },
+      {
+        "name": "Adductors",
+        "share": 0.5
+      },
+      {
+        "name": "Hamstrings",
+        "share": 0.35
+      }
+    ],
+    "primary": [
+      12
+    ],
+    "secondary": [
+      11,
+      6
+    ]
+  },
+  {
+    "exerciseId": "romanian-deadlift",
+    "name": "Romanian Deadlift",
+    "sourceId": "barbell-romanian-deadlift",
+    "sourceName": "Barbell Romanian Deadlift",
+    "match": "reviewed-name-variant",
+    "equipment": "Barbell",
+    "muscles": [
+      {
+        "name": "Hamstrings",
+        "share": 1
+      },
+      {
+        "name": "Glutes",
+        "share": 0.9
+      },
+      {
+        "name": "Lower Back",
+        "share": 0.65
+      },
+      {
+        "name": "Adductors",
+        "share": 0.4
+      },
+      {
+        "name": "Forearms",
+        "share": 0.35
+      },
+      {
+        "name": "Upper Back",
+        "share": 0.3
+      }
+    ],
+    "primary": [
+      14
+    ],
+    "secondary": [
+      11,
+      18,
+      5
+    ]
+  },
+  {
+    "exerciseId": "dumbbell-romanian-deadlift",
+    "name": "Dumbbell Romanian Deadlift",
+    "sourceId": null,
+    "sourceName": null,
+    "match": "unmatched",
+    "equipment": "Dumbbell",
+    "muscles": [],
+    "primary": [
+      14
+    ],
+    "secondary": [
+      11,
+      18,
+      5
+    ]
+  },
+  {
+    "exerciseId": "conventional-deadlift",
+    "name": "Conventional Deadlift",
+    "sourceId": "barbell-deadlift",
+    "sourceName": "Barbell Deadlift",
+    "match": "reviewed-name-variant",
+    "equipment": "Barbell",
+    "muscles": [
+      {
+        "name": "Glutes",
+        "share": 1
+      },
+      {
+        "name": "Hamstrings",
+        "share": 0.9
+      },
+      {
+        "name": "Lower Back",
+        "share": 0.75
+      },
+      {
+        "name": "Quads",
+        "share": 0.6
+      },
+      {
+        "name": "Upper Back",
+        "share": 0.45
+      },
+      {
+        "name": "Traps",
+        "share": 0.4
+      },
+      {
+        "name": "Forearms",
+        "share": 0.4
+      }
+    ],
+    "primary": [
+      14
+    ],
+    "secondary": [
+      11,
+      18,
+      5
+    ]
+  },
+  {
+    "exerciseId": "trap-bar-deadlift",
+    "name": "Trap-bar Deadlift",
+    "sourceId": "trap-bar-deadlift",
+    "sourceName": "Trap Bar Deadlift",
+    "match": "exact-id",
+    "equipment": "Trap bar",
+    "muscles": [
+      {
+        "name": "Quads",
+        "share": 1
+      },
+      {
+        "name": "Glutes",
+        "share": 0.95
+      },
+      {
+        "name": "Hamstrings",
+        "share": 0.6
+      },
+      {
+        "name": "Traps",
+        "share": 0.5
+      },
+      {
+        "name": "Lower Back",
+        "share": 0.5
+      },
+      {
+        "name": "Forearms",
+        "share": 0.4
+      }
+    ],
+    "primary": [
+      14
+    ],
+    "secondary": [
+      11,
+      18,
+      5
+    ]
+  },
+  {
+    "exerciseId": "good-morning",
+    "name": "Good Morning",
+    "sourceId": "good-mornings",
+    "sourceName": "Good Mornings",
+    "match": "reviewed-name-variant",
+    "equipment": "Barbell",
+    "muscles": [
+      {
+        "name": "Hamstrings",
+        "share": 1
+      },
+      {
+        "name": "Glutes",
+        "share": 0.8
+      },
+      {
+        "name": "Lower Back",
+        "share": 0.8
+      },
+      {
+        "name": "Upper Back",
+        "share": 0.3
+      }
+    ],
+    "primary": [
+      14
+    ],
+    "secondary": [
+      11,
+      18,
+      5
+    ]
+  },
+  {
+    "exerciseId": "single-leg-romanian-deadlift",
+    "name": "Single-leg Romanian Deadlift",
+    "sourceId": "single-legged-romanian-deadlifts",
+    "sourceName": "Single Legged Romanian Deadlifts",
+    "match": "reviewed-name-variant",
+    "equipment": "Dumbbell",
+    "muscles": [
+      {
+        "name": "Hamstrings",
+        "share": 1
+      },
+      {
+        "name": "Glutes",
+        "share": 0.9
+      },
+      {
+        "name": "Lower Back",
+        "share": 0.65
+      },
+      {
+        "name": "Adductors",
+        "share": 0.4
+      },
+      {
+        "name": "Forearms",
+        "share": 0.35
+      },
+      {
+        "name": "Upper Back",
+        "share": 0.3
+      },
+      {
+        "name": "Abductors",
+        "share": 0.4
+      }
+    ],
+    "primary": [
+      14
+    ],
+    "secondary": [
+      11,
+      18,
+      5
+    ]
+  },
+  {
+    "exerciseId": "seated-leg-curl",
+    "name": "Seated Leg Curl",
+    "sourceId": "seated-leg-curl",
+    "sourceName": "Seated Leg Curl",
+    "match": "exact-id",
+    "equipment": "Machine",
+    "muscles": [
+      {
+        "name": "Hamstrings",
+        "share": 1
+      },
+      {
+        "name": "Calves",
+        "share": 0.3
+      }
+    ],
+    "primary": [
+      14
+    ],
+    "secondary": []
+  },
+  {
+    "exerciseId": "lying-leg-curl",
+    "name": "Lying Leg Curl",
+    "sourceId": "lying-leg-curl",
+    "sourceName": "Lying Leg Curl",
+    "match": "exact-id",
+    "equipment": "Machine",
+    "muscles": [
+      {
+        "name": "Hamstrings",
+        "share": 1
+      },
+      {
+        "name": "Calves",
+        "share": 0.35
+      },
+      {
+        "name": "Glutes",
+        "share": 0.3
+      }
+    ],
+    "primary": [
+      14
+    ],
+    "secondary": []
+  },
+  {
+    "exerciseId": "standing-leg-curl",
+    "name": "Standing Leg Curl",
+    "sourceId": null,
+    "sourceName": null,
+    "match": "unmatched",
+    "equipment": "Machine",
+    "muscles": [],
+    "primary": [
+      14
+    ],
+    "secondary": []
+  },
+  {
+    "exerciseId": "nordic-curl",
+    "name": "Nordic Curl",
+    "sourceId": "nordic-hamstring-curl",
+    "sourceName": "Nordic Hamstring Curl",
+    "match": "reviewed-name-variant",
+    "equipment": "Bodyweight",
+    "muscles": [
+      {
+        "name": "Hamstrings",
+        "share": 1
+      },
+      {
+        "name": "Glutes",
+        "share": 0.4
+      },
+      {
+        "name": "Calves",
+        "share": 0.3
+      },
+      {
+        "name": "Lower Back",
+        "share": 0.3
+      }
+    ],
+    "primary": [
+      14
+    ],
+    "secondary": [
+      11
+    ]
+  },
+  {
+    "exerciseId": "barbell-hip-thrust",
+    "name": "Barbell Hip Thrust",
+    "sourceId": "barbell-hip-thrust",
+    "sourceName": "Barbell Hip Thrust",
+    "match": "exact-id",
+    "equipment": "Barbell",
+    "muscles": [
+      {
+        "name": "Glutes",
+        "share": 1
+      },
+      {
+        "name": "Hamstrings",
+        "share": 0.7
+      },
+      {
+        "name": "Quads",
+        "share": 0.3
+      },
+      {
+        "name": "Core",
+        "share": 0.3
+      }
+    ],
+    "primary": [
+      11
+    ],
+    "secondary": [
+      14,
+      6
+    ]
+  },
+  {
+    "exerciseId": "dumbbell-glute-bridge",
+    "name": "Dumbbell Glute Bridge",
+    "sourceId": null,
+    "sourceName": null,
+    "match": "unmatched",
+    "equipment": "Dumbbell",
+    "muscles": [],
+    "primary": [
+      11
+    ],
+    "secondary": [
+      14,
+      6
+    ]
+  },
+  {
+    "exerciseId": "cable-pull-through",
+    "name": "Cable Pull-through",
+    "sourceId": "cable-pull-through",
+    "sourceName": "Cable Pull Through",
+    "match": "exact-id",
+    "equipment": "Cable",
+    "muscles": [
+      {
+        "name": "Glutes",
+        "share": 1
+      },
+      {
+        "name": "Hamstrings",
+        "share": 0.9
+      },
+      {
+        "name": "Lower Back",
+        "share": 0.5
+      }
+    ],
+    "primary": [
+      11
+    ],
+    "secondary": [
+      14,
+      6
+    ]
+  },
+  {
+    "exerciseId": "cable-glute-kickback",
+    "name": "Cable Glute Kickback",
+    "sourceId": null,
+    "sourceName": null,
+    "match": "unmatched",
+    "equipment": "Cable",
+    "muscles": [],
+    "primary": [
+      11
+    ],
+    "secondary": [
+      14,
+      6
+    ]
+  },
+  {
+    "exerciseId": "sumo-deadlift",
+    "name": "Sumo Deadlift",
+    "sourceId": "sumo-deadlift",
+    "sourceName": "Sumo Deadlift",
+    "match": "exact-id",
+    "equipment": "Barbell",
+    "muscles": [
+      {
+        "name": "Glutes",
+        "share": 1
+      },
+      {
+        "name": "Adductors",
+        "share": 0.9
+      },
+      {
+        "name": "Quads",
+        "share": 0.8
+      },
+      {
+        "name": "Hamstrings",
+        "share": 0.6
+      },
+      {
+        "name": "Lower Back",
+        "share": 0.55
+      },
+      {
+        "name": "Forearms",
+        "share": 0.4
+      }
+    ],
+    "primary": [
+      11
+    ],
+    "secondary": [
+      14,
+      6
+    ]
+  },
+  {
+    "exerciseId": "hip-abduction",
+    "name": "Hip Abduction",
+    "sourceId": "machine-hip-abduction",
+    "sourceName": "Machine Hip Abduction",
+    "match": "reviewed-name-variant",
+    "equipment": "Machine",
+    "muscles": [
+      {
+        "name": "Abductors",
+        "share": 1
+      },
+      {
+        "name": "Glutes",
+        "share": 0.8
+      }
+    ],
+    "primary": [
+      11
+    ],
+    "secondary": [
+      13
+    ]
+  },
+  {
+    "exerciseId": "bodyweight-glute-bridge",
+    "name": "Bodyweight Glute Bridge",
+    "sourceId": "glute-bridge",
+    "sourceName": "Glute Bridge",
+    "match": "reviewed-name-variant",
+    "equipment": "Bodyweight",
+    "muscles": [
+      {
+        "name": "Glutes",
+        "share": 1
+      },
+      {
+        "name": "Hamstrings",
+        "share": 0.7
+      },
+      {
+        "name": "Quads",
+        "share": 0.3
+      },
+      {
+        "name": "Core",
+        "share": 0.3
+      }
+    ],
+    "primary": [
+      11
+    ],
+    "secondary": [
+      14
+    ]
+  },
+  {
+    "exerciseId": "hip-adduction",
+    "name": "Hip Adduction",
+    "sourceId": "machine-hip-adduction",
+    "sourceName": "Machine Hip Adduction",
+    "match": "reviewed-name-variant",
+    "equipment": "Machine",
+    "muscles": [
+      {
+        "name": "Adductors",
+        "share": 1
+      }
+    ],
+    "primary": [
+      13
+    ],
+    "secondary": []
+  },
+  {
+    "exerciseId": "standing-calf-raise",
+    "name": "Standing Calf Raise",
+    "sourceId": "standing-calf-raise-machine",
+    "sourceName": "Standing Calf Raise (Machine)",
+    "match": "reviewed-name-variant",
+    "equipment": "Machine",
+    "muscles": [
+      {
+        "name": "Calves",
+        "share": 1
+      }
+    ],
+    "primary": [
+      15
+    ],
+    "secondary": []
+  },
+  {
+    "exerciseId": "seated-calf-raise",
+    "name": "Seated Calf Raise",
+    "sourceId": "seated-calf-raise",
+    "sourceName": "Seated Calf Raise",
+    "match": "exact-id",
+    "equipment": "Machine",
+    "muscles": [
+      {
+        "name": "Calves",
+        "share": 1
+      }
+    ],
+    "primary": [
+      15
+    ],
+    "secondary": []
+  },
+  {
+    "exerciseId": "leg-press-calf-raise",
+    "name": "Leg Press Calf Raise",
+    "sourceId": "calf-press",
+    "sourceName": "Calf Press",
+    "match": "reviewed-name-variant",
+    "equipment": "Machine",
+    "muscles": [
+      {
+        "name": "Calves",
+        "share": 1
+      }
+    ],
+    "primary": [
+      15
+    ],
+    "secondary": []
+  },
+  {
+    "exerciseId": "dumbbell-calf-raise",
+    "name": "Dumbbell Calf Raise",
+    "sourceId": null,
+    "sourceName": null,
+    "match": "unmatched",
+    "equipment": "Dumbbell",
+    "muscles": [],
+    "primary": [
+      15
+    ],
+    "secondary": []
+  },
+  {
+    "exerciseId": "single-leg-bodyweight-calf-raise",
+    "name": "Single-leg Bodyweight Calf Raise",
+    "sourceId": "single-leg-standing-calf-raise",
+    "sourceName": "Single-Leg Standing Calf Raise",
+    "match": "reviewed-name-variant",
+    "equipment": "Bodyweight",
+    "muscles": [
+      {
+        "name": "Calves",
+        "share": 1
+      }
+    ],
+    "primary": [
+      15
+    ],
+    "secondary": []
+  },
+  {
+    "exerciseId": "tibialis-raise",
+    "name": "Tibialis Raise",
+    "sourceId": "tibialis-raise",
+    "sourceName": "Tibialis Raise",
+    "match": "exact-id",
+    "equipment": "Bodyweight",
+    "muscles": [
+      {
+        "name": "Tibialis",
+        "share": 1
+      }
+    ],
+    "primary": [
+      16
+    ],
+    "secondary": []
+  },
+  {
+    "exerciseId": "crunch",
+    "name": "Crunch",
+    "sourceId": "crunches",
+    "sourceName": "Crunches",
+    "match": "reviewed-name-variant",
+    "equipment": "Bodyweight",
+    "muscles": [
+      {
+        "name": "Core",
+        "share": 1
+      },
+      {
+        "name": "Obliques",
+        "share": 0.3
+      }
+    ],
+    "primary": [
+      6
+    ],
+    "secondary": [
+      7,
+      19
+    ]
+  },
+  {
+    "exerciseId": "reverse-crunch",
+    "name": "Reverse Crunch",
+    "sourceId": "reverse-crunch",
+    "sourceName": "Reverse Crunch",
+    "match": "exact-id",
+    "equipment": "Bodyweight",
+    "muscles": [
+      {
+        "name": "Core",
+        "share": 1
+      },
+      {
+        "name": "Hip Flexors",
+        "share": 0.4
+      }
+    ],
+    "primary": [
+      6
+    ],
+    "secondary": [
+      7,
+      19
+    ]
+  },
+  {
+    "exerciseId": "hanging-knee-raise",
+    "name": "Hanging Knee Raise",
+    "sourceId": "hanging-knee-raises",
+    "sourceName": "Hanging Knee Raises",
+    "match": "reviewed-name-variant",
+    "equipment": "Bodyweight",
+    "muscles": [
+      {
+        "name": "Core",
+        "share": 1
+      },
+      {
+        "name": "Hip Flexors",
+        "share": 0.8
+      },
+      {
+        "name": "Forearms",
+        "share": 0.3
+      }
+    ],
+    "primary": [
+      6
+    ],
+    "secondary": [
+      7,
+      19
+    ]
+  },
+  {
+    "exerciseId": "hanging-leg-raise",
+    "name": "Hanging Leg Raise",
+    "sourceId": "hanging-leg-raise",
+    "sourceName": "Hanging Leg Raise",
+    "match": "exact-id",
+    "equipment": "Bodyweight",
+    "muscles": [
+      {
+        "name": "Core",
+        "share": 1
+      },
+      {
+        "name": "Hip Flexors",
+        "share": 0.9
+      },
+      {
+        "name": "Forearms",
+        "share": 0.3
+      }
+    ],
+    "primary": [
+      6
+    ],
+    "secondary": [
+      7,
+      19
+    ]
+  },
+  {
+    "exerciseId": "dead-bug",
+    "name": "Dead Bug",
+    "sourceId": "dead-bug",
+    "sourceName": "Dead Bug",
+    "match": "exact-id",
+    "equipment": "Bodyweight",
+    "muscles": [
+      {
+        "name": "Core",
+        "share": 1
+      },
+      {
+        "name": "Hip Flexors",
+        "share": 0.5
+      },
+      {
+        "name": "Front Delts",
+        "share": 0.2
+      }
+    ],
+    "primary": [
+      6
+    ],
+    "secondary": [
+      7,
+      19
+    ]
+  },
+  {
+    "exerciseId": "ab-wheel-rollout",
+    "name": "Ab Wheel Rollout",
+    "sourceId": null,
+    "sourceName": null,
+    "match": "unmatched",
+    "equipment": "Ab wheel",
+    "muscles": [],
+    "primary": [
+      6
+    ],
+    "secondary": [
+      7,
+      19
+    ]
+  },
+  {
+    "exerciseId": "cable-crunch",
+    "name": "Cable Crunch",
+    "sourceId": "kneeling-cable-crunch",
+    "sourceName": "Kneeling Cable Crunch",
+    "match": "reviewed-name-variant",
+    "equipment": "Cable",
+    "muscles": [
+      {
+        "name": "Core",
+        "share": 1
+      },
+      {
+        "name": "Obliques",
+        "share": 0.3
+      }
+    ],
+    "primary": [
+      6
+    ],
+    "secondary": [
+      7
+    ]
+  },
+  {
+    "exerciseId": "machine-ab-crunch",
+    "name": "Machine Ab Crunch",
+    "sourceId": "machine-crunch",
+    "sourceName": "Machine Crunch",
+    "match": "reviewed-name-variant",
+    "equipment": "Machine",
+    "muscles": [
+      {
+        "name": "Core",
+        "share": 1
+      },
+      {
+        "name": "Obliques",
+        "share": 0.3
+      }
+    ],
+    "primary": [
+      6
+    ],
+    "secondary": [
+      7
+    ]
+  },
+  {
+    "exerciseId": "cable-woodchop",
+    "name": "Cable Woodchop",
+    "sourceId": null,
+    "sourceName": null,
+    "match": "unmatched",
+    "equipment": "Cable",
+    "muscles": [],
+    "primary": [
+      7
+    ],
+    "secondary": [
+      6
+    ]
+  },
+  {
+    "exerciseId": "pallof-press",
+    "name": "Pallof Press",
+    "sourceId": "pallof-press",
+    "sourceName": "Pallof Press",
+    "match": "exact-id",
+    "equipment": "Cable",
+    "muscles": [
+      {
+        "name": "Obliques",
+        "share": 1
+      },
+      {
+        "name": "Core",
+        "share": 0.9
+      },
+      {
+        "name": "Front Delts",
+        "share": 0.3
+      }
+    ],
+    "primary": [
+      7
+    ],
+    "secondary": [
+      6
+    ]
+  },
+  {
+    "exerciseId": "plank",
+    "name": "Plank",
+    "sourceId": "front-plank-on-elbows",
+    "sourceName": "Front Plank on Elbows",
+    "match": "reviewed-name-variant",
+    "equipment": "Bodyweight",
+    "muscles": [
+      {
+        "name": "Core",
+        "share": 1
+      },
+      {
+        "name": "Front Delts",
+        "share": 0.4
+      },
+      {
+        "name": "Glutes",
+        "share": 0.3
+      },
+      {
+        "name": "Quads",
+        "share": 0.3
+      }
+    ],
+    "primary": [
+      6
+    ],
+    "secondary": [
+      7,
+      10
+    ]
+  },
+  {
+    "exerciseId": "hollow-body-hold",
+    "name": "Hollow Body Hold",
+    "sourceId": "hollow-body-hold",
+    "sourceName": "Hollow Body Hold",
+    "match": "exact-id",
+    "equipment": "Bodyweight",
+    "muscles": [
+      {
+        "name": "Core",
+        "share": 1
+      },
+      {
+        "name": "Hip Flexors",
+        "share": 0.4
+      },
+      {
+        "name": "Obliques",
+        "share": 0.4
+      },
+      {
+        "name": "Hip Flexors",
+        "share": 0.6
+      }
+    ],
+    "primary": [
+      6
+    ],
+    "secondary": [
+      7,
+      10
+    ]
+  },
+  {
+    "exerciseId": "side-plank",
+    "name": "Side Plank",
+    "sourceId": "elbow-side-plank",
+    "sourceName": "Elbow Side Plank",
+    "match": "reviewed-name-variant",
+    "equipment": "Bodyweight",
+    "muscles": [
+      {
+        "name": "Obliques",
+        "share": 1
+      },
+      {
+        "name": "Core",
+        "share": 0.9
+      },
+      {
+        "name": "Glutes",
+        "share": 0.4
+      },
+      {
+        "name": "Abductors",
+        "share": 0.5
+      }
+    ],
+    "primary": [
+      7
+    ],
+    "secondary": [
+      6
+    ]
+  },
+  {
+    "exerciseId": "treadmill-run",
+    "name": "Treadmill Run",
+    "sourceId": "treadmill-run",
+    "sourceName": "Treadmill Run",
+    "match": "exact-id",
+    "equipment": "Treadmill",
+    "muscles": [
+      {
+        "name": "Quads",
+        "share": 1
+      },
+      {
+        "name": "Hamstrings",
+        "share": 0.9
+      },
+      {
+        "name": "Glutes",
+        "share": 0.8
+      },
+      {
+        "name": "Calves",
+        "share": 0.9
+      },
+      {
+        "name": "Hip Flexors",
+        "share": 0.5
+      }
+    ],
+    "primary": [],
+    "secondary": []
+  },
+  {
+    "exerciseId": "outdoor-run",
+    "name": "Outdoor Run",
+    "sourceId": null,
+    "sourceName": null,
+    "match": "unmatched",
+    "equipment": "None",
+    "muscles": [],
+    "primary": [],
+    "secondary": []
+  },
+  {
+    "exerciseId": "treadmill-walk",
+    "name": "Treadmill Walk",
+    "sourceId": null,
+    "sourceName": null,
+    "match": "unmatched",
+    "equipment": "Treadmill",
+    "muscles": [],
+    "primary": [],
+    "secondary": []
+  },
+  {
+    "exerciseId": "outdoor-walk",
+    "name": "Outdoor Walk",
+    "sourceId": null,
+    "sourceName": null,
+    "match": "unmatched",
+    "equipment": "None",
+    "muscles": [],
+    "primary": [],
+    "secondary": []
+  },
+  {
+    "exerciseId": "stationary-bike",
+    "name": "Stationary Bike",
+    "sourceId": "indoor-cycling-spin-bike",
+    "sourceName": "Indoor Cycling (Spin Bike)",
+    "match": "reviewed-name-variant",
+    "equipment": "Bike",
+    "muscles": [
+      {
+        "name": "Quads",
+        "share": 1
+      },
+      {
+        "name": "Glutes",
+        "share": 0.8
+      },
+      {
+        "name": "Hamstrings",
+        "share": 0.7
+      },
+      {
+        "name": "Calves",
+        "share": 0.7
+      },
+      {
+        "name": "Hip Flexors",
+        "share": 0.5
+      }
+    ],
+    "primary": [],
+    "secondary": []
+  },
+  {
+    "exerciseId": "outdoor-cycling",
+    "name": "Outdoor Cycling",
+    "sourceId": null,
+    "sourceName": null,
+    "match": "unmatched",
+    "equipment": "Bike",
+    "muscles": [],
+    "primary": [],
+    "secondary": []
+  },
+  {
+    "exerciseId": "rowing-ergometer",
+    "name": "Rowing Ergometer",
+    "sourceId": "steady-state-rowing-machine",
+    "sourceName": "Steady-State Rowing Machine",
+    "match": "reviewed-name-variant",
+    "equipment": "Rower",
+    "muscles": [
+      {
+        "name": "Quads",
+        "share": 1
+      },
+      {
+        "name": "Upper Back",
+        "share": 0.9
+      },
+      {
+        "name": "Lats",
+        "share": 0.8
+      },
+      {
+        "name": "Hamstrings",
+        "share": 0.7
+      },
+      {
+        "name": "Glutes",
+        "share": 0.7
+      },
+      {
+        "name": "Biceps",
+        "share": 0.5
+      },
+      {
+        "name": "Lower Back",
+        "share": 0.5
+      },
+      {
+        "name": "Core",
+        "share": 0.4
+      }
+    ],
+    "primary": [],
+    "secondary": []
+  },
+  {
+    "exerciseId": "elliptical",
+    "name": "Elliptical",
+    "sourceId": "elliptical",
+    "sourceName": "Elliptical",
+    "match": "exact-id",
+    "equipment": "Elliptical",
+    "muscles": [
+      {
+        "name": "Quads",
+        "share": 1
+      },
+      {
+        "name": "Glutes",
+        "share": 0.8
+      },
+      {
+        "name": "Hamstrings",
+        "share": 0.7
+      },
+      {
+        "name": "Calves",
+        "share": 0.6
+      },
+      {
+        "name": "Upper Back",
+        "share": 0.5
+      },
+      {
+        "name": "Chest",
+        "share": 0.4
+      }
+    ],
+    "primary": [],
+    "secondary": []
+  },
+  {
+    "exerciseId": "stair-climber",
+    "name": "Stair Climber",
+    "sourceId": "stair-climber",
+    "sourceName": "Stair Climber",
+    "match": "exact-id",
+    "equipment": "Stair climber",
+    "muscles": [
+      {
+        "name": "Glutes",
+        "share": 1
+      },
+      {
+        "name": "Quads",
+        "share": 0.9
+      },
+      {
+        "name": "Hamstrings",
+        "share": 0.7
+      },
+      {
+        "name": "Calves",
+        "share": 0.8
+      }
+    ],
+    "primary": [],
+    "secondary": []
+  },
+  {
+    "exerciseId": "jump-rope",
+    "name": "Jump Rope",
+    "sourceId": "jump-rope",
+    "sourceName": "Jump Rope",
+    "match": "exact-id",
+    "equipment": "Jump rope",
+    "muscles": [
+      {
+        "name": "Calves",
+        "share": 1
+      },
+      {
+        "name": "Quads",
+        "share": 0.5
+      },
+      {
+        "name": "Forearms",
+        "share": 0.5
+      },
+      {
+        "name": "Core",
+        "share": 0.3
+      }
+    ],
+    "primary": [],
+    "secondary": []
+  },
+  {
+    "exerciseId": "air-bike",
+    "name": "Air Bike",
+    "sourceId": "assault-bike",
+    "sourceName": "Assault Bike",
+    "match": "reviewed-name-variant",
+    "equipment": "Bike",
+    "muscles": [
+      {
+        "name": "Quads",
+        "share": 1
+      },
+      {
+        "name": "Glutes",
+        "share": 0.7
+      },
+      {
+        "name": "Hamstrings",
+        "share": 0.6
+      },
+      {
+        "name": "Chest",
+        "share": 0.6
+      },
+      {
+        "name": "Upper Back",
+        "share": 0.6
+      },
+      {
+        "name": "Triceps",
+        "share": 0.5
+      },
+      {
+        "name": "Biceps",
+        "share": 0.4
+      },
+      {
+        "name": "Calves",
+        "share": 0.5
+      }
+    ],
+    "primary": [],
+    "secondary": []
+  }
+]

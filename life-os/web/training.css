@@ -571,3 +571,107 @@ dialog [name="secondary"] {
 .legend span:nth-child(3):before {
   background: #8974cd;
 }
+.tr-log-entry {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  background: #e5eee8;
+  border: 1px solid #cbded4;
+  padding: 22px;
+  border-radius: 12px;
+  margin: 0 0 18px;
+}
+.tr-log-entry h2 {
+  font:
+    30px Georgia,
+    serif;
+  margin: 8px 0;
+}
+.tr-log-entry p {
+  color: #596774;
+}
+.tr-completed {
+  max-width: 940px;
+  margin: auto;
+}
+.tr-completed-fields {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr 1fr;
+  gap: 14px;
+  margin: 16px 0;
+}
+.tr-completed textarea {
+  width: 100%;
+  min-height: 72px;
+  border: 1px solid #d6dae1;
+  border-radius: 8px;
+  padding: 10px;
+  font: inherit;
+  background: white;
+  color: inherit;
+}
+.tr-completed label {
+  display: grid;
+  gap: 6px;
+}
+.tr-completed-set {
+  border: 1px solid #e3dfea;
+  border-radius: 9px;
+  padding: 12px;
+  margin: 12px 0;
+}
+.tr-completed-values {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.tr-completed-set legend {
+  font-size: 13px;
+  color: #66617a;
+}
+#trCompletedError {
+  color: #a13b43;
+}
+#trDraftStatus {
+  font-size: 13px;
+  color: #50665d;
+}
+.tr-shell button[data-tr="start"] {
+  font-size: 12px;
+}
+.tr-banner {
+  min-height: 150px;
+}
+@media (max-width: 600px) {
+  .tr-log-entry {
+    display: block;
+    padding: 18px;
+  }
+  .tr-log-entry .primary {
+    width: 100%;
+    margin-top: 8px;
+  }
+  .tr-completed-fields {
+    grid-template-columns: 1fr 1fr;
+  }
+  .tr-completed-fields > label:last-child {
+    grid-column: 1/-1;
+  }
+  .tr-completed-values {
+    grid-template-columns: 1fr 1fr;
+  }
+  .tr-completed-set {
+    padding: 9px;
+  }
+  .tr-banner {
+    min-height: 145px;
+  }
+  .tr-banner h2 {
+    font-size: 22px;
+  }
+  .tr-log-entry h2 {
+    font-size: 27px;
+  }
+}

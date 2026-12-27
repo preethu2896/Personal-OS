@@ -1,5 +1,5 @@
 // Cache only versioned local shell assets, never API calls or personal entries.
-const cacheName = "life-today-shell-17";
+const cacheName = "life-today-shell-18";
 const assets = [
   "./",
   "./local.css",
@@ -14,6 +14,7 @@ const assets = [
   "./pages.js",
   "./health.js",
   "./training.js",
+  "./exercise-demo-map.js",
   "./training-core.js",
   "./training.css",
   "./projects.js",
@@ -56,13 +57,26 @@ self.onactivate = (e) =>
       for (const key of await caches.keys())
         if (key.startsWith("life-today-shell-") && key !== cacheName)
           await caches.delete(key);
+      for(const key of await caches.keys())if(key.startsWith('life-exercise-demos-')&&key!==demoCache)await caches.delete(key);
       await self.clients.claim();
     })(),
   );
+const demoCache='life-exercise-demos-af19398-1',demoBudget=32*1024*1024;
+let cacheWrites=Promise.resolve();
+function cacheDemo(request,response){const copy=response.clone();const task=cacheWrites.then(async()=>{
+ const cache=await caches.open(demoCache),indexUrl=new URL('/__life_demo_cache_index__',self.location.origin).href,old=await cache.match(indexUrl),index=old?await old.json():[];
+ const bytes=(await copy.clone().arrayBuffer()).byteLength;if(bytes>demoBudget)return;
+ const entries=index.filter(x=>x.url!==request.url);let used=entries.reduce((sum,x)=>sum+x.bytes,0);
+ while(used+bytes>demoBudget&&entries.length){const evicted=entries.shift();used-=evicted.bytes;await cache.delete(evicted.url)}
+ await cache.put(request,copy);entries.push({url:request.url,bytes});await cache.put(indexUrl,Response.json(entries));
+ });cacheWrites=task.catch(()=>{});return task}
 self.onfetch = (e) => {
   const url = new URL(e.request.url);
   url.hash = "";
   if (e.request.method !== "GET") return;
+  if(url.origin===self.location.origin&&(url.pathname.startsWith('/demos/talktofit-af19398/')||url.pathname==='/exercise-viewer.js'||url.pathname==='/demos/catalog.json')){
+    e.respondWith((async()=>{const cache=await caches.open(demoCache),hit=await cache.match(e.request);if(hit)return hit;const response=await fetch(e.request);if(response.ok)e.waitUntil(cacheDemo(e.request,response));return response})());return;
+  }
   if (
     url.origin === self.location.origin &&
     [

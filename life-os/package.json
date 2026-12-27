@@ -13,18 +13,22 @@
     "build:cloudflare": "npm run build:training && git diff --exit-code -- web/training-core.js && npm run check && npm run test:deployment && node scripts/production-config.mjs validate",
     "deploy:cloudflare": "node scripts/production-config.mjs deploy",
     "deployment:fingerprint": "node scripts/production-config.mjs fingerprint",
-    "deployment:dry-run": "node scripts/production-config.mjs dry-run"
+    "deployment:dry-run": "node scripts/production-config.mjs dry-run",
+    "build:exercise": "esbuild exercise-player/viewer.ts --bundle --format=esm --target=es2022 --minify --legal-comments=linked --outfile=web/exercise-viewer.js",
+    "test:exercise-types": "tsc --noEmit --strict --skipLibCheck --module ESNext --moduleResolution Bundler --target ES2022 --lib ES2022,DOM exercise-player/*.ts"
   },
   "dependencies": {
     "@simplewebauthn/browser": "^13.3.0",
     "@simplewebauthn/server": "^13.3.3",
     "hono": "^4.13.27",
     "standardwebhooks": "^1.4.2",
+    "three": "0.188.0",
     "zod": "^4.6.7"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^4.20260702.1",
     "@types/node": "^24.19.5",
+    "@types/three": "0.188.0",
     "esbuild": "^0.28.2",
     "miniflare": "^4.20260730.0",
     "prettier": "^3.10.3",

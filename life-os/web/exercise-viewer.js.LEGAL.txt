@@ -1,0 +1,12 @@
+// @license MIT Copyright (c) 2026 Mustafa Cihat Aykaş. Adaptations: Life OS.
+// @license MIT Copyright (c) 2026 Life OS contributors. Upstream player notices retained.
+
+Bundled license information:
+
+three/build/three.core.js:
+three/build/three.module.js:
+  /**
+   * @license
+   * Copyright 2010-2026 Three.js Authors
+   * SPDX-License-Identifier: MIT
+   */

@@ -326,8 +326,33 @@ export async function openJournal(name = "life-os-today-v1") {
       },
     );
   }
+  async function trainingDraft(value, expected) {
+    return transaction(
+      ["meta"],
+      value === undefined ? "readonly" : "readwrite",
+      async (get) => {
+        const store = get("meta"),
+          old = await request(store.get("draft:completed-workout"));
+        if (value === undefined) return old?.value ?? null;
+        if ((old?.value?.revision ?? 0) !== (expected ?? 0))
+          throw Error(
+            "This workout draft changed in another tab. Reopen it before editing.",
+          );
+        if (value === null) {
+          await request(store.delete("draft:completed-workout"));
+          return null;
+        }
+        const next = { ...value, revision: (expected ?? 0) + 1 };
+        await request(
+          store.put({ id: "draft:completed-workout", value: next }),
+        );
+        return next;
+      },
+    );
+  }
   return {
     snapshot,
+    trainingDraft,
     save,
     flush,
     receive,

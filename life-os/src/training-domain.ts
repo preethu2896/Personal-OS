@@ -117,7 +117,10 @@ const entry = z.discriminatedUnion("type", [
     .strictObject({
       type: z.literal("session"),
       name,
-      started: ms,
+      mode: z.literal("retrospective").optional(),
+      workoutDate: z.iso.date().optional(),
+      durationMinutes: z.number().positive().max(1440).nullable().optional(),
+      started: ms.nullable(),
       ended: ms.nullable(),
       status: z.enum(["active", "paused", "finished", "discarded"]),
       pausedAt: ms.nullable(),
@@ -128,9 +131,20 @@ const entry = z.discriminatedUnion("type", [
     .refine(
       (x) =>
         new Set(x.exercises.map((e) => e.slotId)).size === x.exercises.length &&
-        (!x.ended || x.ended >= x.started) &&
-        (x.status === "finished" || x.status === "discarded") === !!x.ended &&
-        (x.status === "paused" ? x.pausedAt !== null : x.pausedAt === null),
+        (x.mode === "retrospective"
+          ? x.status === "finished" &&
+            !!x.workoutDate &&
+            x.started === null &&
+            x.ended === null &&
+            x.pausedAt === null &&
+            x.pausedMs === 0
+          : x.started !== null &&
+            (!x.ended || x.ended >= x.started) &&
+            (x.status === "finished" || x.status === "discarded") ===
+              !!x.ended &&
+            (x.status === "paused"
+              ? x.pausedAt !== null
+              : x.pausedAt === null)),
     ),
   z
     .strictObject({
@@ -178,7 +192,44 @@ export type TrainingRecord = z.infer<typeof trainingRecord>;
 export type Entry = TrainingRecord["entry"];
 const confirm = { confirm: z.literal(true).optional() },
   sid = { id: uuid };
+const completedExercise = z.strictObject({
+  exerciseId: z.string().min(1).max(150),
+  notes: text,
+  sets: z
+    .array(
+      z.strictObject({
+        ...prescription.shape,
+        state: z.enum(["complete", "skipped"]),
+      }),
+    )
+    .min(1)
+    .max(30),
+});
+export const completedWorkout = z
+  .strictObject({
+    name,
+    date: z.iso.date(),
+    durationMinutes: z.number().positive().max(1440).nullable(),
+    notes: text,
+    exercises: z.array(completedExercise).min(1).max(30),
+  })
+  .refine((x) => x.exercises.reduce((n, e) => n + e.sets.length, 0) <= 200);
 export const trainingOperation = z.discriminatedUnion("action", [
+  z.strictObject({
+    action: z.literal("workout.record"),
+    id: uuid.optional(),
+    workout: completedWorkout,
+    ...confirm,
+  }),
+  z.strictObject({
+    action: z.literal("workout.correct"),
+    ...sid,
+    date: z.iso.date(),
+    durationMinutes: z.number().positive().max(1440).nullable(),
+    name,
+    notes: text,
+    ...confirm,
+  }),
   z.strictObject({
     action: z.literal("control.set"),
     paused: z.boolean(),
@@ -370,10 +421,12 @@ export function sessionDuration(
   s: Extract<Entry, { type: "session" }>,
   now = Date.now(),
 ) {
+  if (s.mode === "retrospective")
+    return s.durationMinutes == null ? null : s.durationMinutes * 60000;
   return Math.max(
     0,
     (s.ended ?? now) -
-      s.started -
+      (s.started ?? now) -
       s.pausedMs -
       (s.pausedAt ? now - s.pausedAt : 0),
   );
@@ -424,8 +477,18 @@ export function validateTrainingBatch(
     if ((e.type === "routine" || e.type === "exercise") && e.archived)
       requireConfirm(x);
     if (e.type === "session") {
-      if (e.started > now + 60000 || (e.ended && e.ended > now + 60000))
+      if (
+        (e.started !== null && e.started > now + 60000) ||
+        (e.ended && e.ended > now + 60000)
+      )
         throw Error("Workout times cannot be in the future.");
+      if (
+        e.mode === "retrospective" &&
+        (e.workoutDate !== x.day || e.workoutDate > localDay(now))
+      )
+        throw Error("Choose the actual workout date, not a future date.");
+      if (old?.entry.type === "session" && old.entry.mode !== e.mode)
+        throw Error("Workout mode cannot change.");
       if (e.status === "active" && next.paused)
         throw Error("Training is paused. Restart training first.");
       if (
@@ -557,7 +620,10 @@ export function planTrainingOperation(
     const r: TrainingRecord = {
       kind: "training",
       id,
-      day: old?.day ?? localDay(now),
+      day:
+        entry.type === "session" && entry.mode === "retrospective"
+          ? entry.workoutDate!
+          : (old?.day ?? localDay(now)),
       created: old?.created ?? now,
       revision: old?.revision ?? 0,
       entry: structuredClone(entry),
@@ -629,6 +695,58 @@ export function planTrainingOperation(
     return r;
   }
   switch (op.action) {
+    case "workout.record": {
+      const id = op.id ?? newId();
+      if (state.byId.has(id))
+        throw Error("Workout already exists. Edit the saved workout instead.");
+      const exercises = op.workout.exercises.map((e) => ({
+        ...snapshotExercise(e.exerciseId),
+        notes: e.notes,
+      }));
+      put(
+        {
+          type: "session",
+          name: op.workout.name,
+          mode: "retrospective",
+          workoutDate: op.workout.date,
+          durationMinutes: op.workout.durationMinutes,
+          started: null,
+          ended: null,
+          status: "finished",
+          pausedAt: null,
+          pausedMs: 0,
+          notes: op.workout.notes,
+          exercises,
+        },
+        id,
+      );
+      op.workout.exercises.forEach((e, i) =>
+        e.sets.forEach((s, n) =>
+          put({
+            type: "set",
+            sessionId: id,
+            slotId: exercises[i]!.slotId,
+            ordinal: n,
+            ...s,
+            completedAt: s.state === "complete" ? now : null,
+            deleted: false,
+          }),
+        ),
+      );
+      break;
+    }
+    case "workout.correct": {
+      const r = get(op.id, "session");
+      if (r.entry.mode !== "retrospective")
+        throw Error("Use the live session correction for timed workouts.");
+      r.entry.workoutDate = op.date;
+      r.entry.durationMinutes = op.durationMinutes;
+      r.entry.name = op.name;
+      r.entry.notes = op.notes;
+      put(r.entry, r.id, r, confirmation);
+      break;
+    }
+
     case "control.set": {
       const c = control();
       c.paused = op.paused;
@@ -855,6 +973,8 @@ export function planTrainingOperation(
     }
     case "session.correct": {
       const r = get(op.id, "session");
+      if (r.entry.mode === "retrospective")
+        throw Error("Use workout.correct for a retrospective workout.");
       if (r.entry.status !== "finished")
         throw Error("Choose a completed workout.");
       r.entry.name = op.name;
@@ -1017,6 +1137,13 @@ export function plannedWorkout(records: readonly unknown[], date = localDay()) {
     date,
   };
 }
+export function sessionDay(
+  r: TrainingRecord & { entry: Extract<Entry, { type: "session" }> },
+) {
+  return r.entry.mode === "retrospective"
+    ? r.entry.workoutDate!
+    : localDay(r.entry.started!);
+}
 export function trainingAnalytics(
   records: readonly unknown[],
   now = Date.now(),
@@ -1025,7 +1152,11 @@ export function trainingAnalytics(
     sessions = state
       .of("session")
       .filter((r) => r.entry.status === "finished")
-      .sort((a, b) => a.entry.started - b.entry.started),
+      .sort(
+        (a, b) =>
+          sessionDay(a).localeCompare(sessionDay(b)) ||
+          (a.entry.started ?? a.created) - (b.entry.started ?? b.created),
+      ),
     prs: Record<
       string,
       {
@@ -1076,8 +1207,8 @@ export function trainingAnalytics(
           ),
       );
       const values = {
-        date: localDay(r.entry.started),
-        at: r.entry.started,
+        date: sessionDay(r),
+        at: r.entry.started ?? r.created,
         weight: Math.max(0, ...weighted.map((s) => s.entry.weight ?? 0)),
         reps: Math.max(0, ...working.map((s) => s.entry.reps ?? 0)),
         seconds: Math.max(0, ...working.map((s) => s.entry.seconds ?? 0)),
@@ -1100,7 +1231,7 @@ export function trainingAnalytics(
     }
     return {
       record: r,
-      date: localDay(r.entry.started),
+      date: sessionDay(r),
       volume,
       sets: count,
       duration: sessionDuration(r.entry, now),
@@ -1138,7 +1269,7 @@ export function muscleDistribution(
   for (const r of state
     .of("session")
     .filter((r) => r.entry.status !== "discarded")) {
-    const date = localDay(r.entry.started);
+    const date = sessionDay(r);
     if (
       (range === "today" && date !== today) ||
       (range === "week" && (date < from || date > today))
@@ -1163,7 +1294,11 @@ export function muscleDistribution(
   return groups;
 }
 export function operationResource(action: string) {
-  if (action.startsWith("set.") || action.startsWith("session."))
+  if (
+    action.startsWith("workout.") ||
+    action.startsWith("set.") ||
+    action.startsWith("session.")
+  )
     return "session";
   if (action.startsWith("rest.")) return "rest";
   if (action.startsWith("plan.") || action.startsWith("schedule."))

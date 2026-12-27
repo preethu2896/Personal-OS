@@ -4,6 +4,7 @@ import {
   muscleDistribution,
   plannedWorkout,
   sessionSets,
+  sessionDay,
 } from "./training-core.js";
 const hair = [
   "Coconut oil",
@@ -472,9 +473,7 @@ export function createHealth(api, root, icons) {
                     .of("session")
                     .filter(
                       (s) =>
-                        new Date(s.entry.started + 19800000)
-                          .toISOString()
-                          .slice(0, 10) === today &&
+                        sessionDay(s) === today &&
                         s.entry.status !== "discarded",
                     )
                     .reduce(

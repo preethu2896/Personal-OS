@@ -1156,6 +1156,7 @@ try {
     retry: () => (state.onclick ? state.onclick() : recover()),
     modal,
     dismiss: () => sheets.dismiss(),
+    trainingDraft: (value, revision) => store.trainingDraft(value, revision),
     taskEditor,
     pick,
     commit,
@@ -1182,7 +1183,7 @@ try {
         channel?.postMessage("lock");
         if ("caches" in window)
           for (const key of await caches.keys())
-            if (key.startsWith("life-today-shell-")) await caches.delete(key);
+            if ((key.startsWith("life-today-shell-")||key.startsWith("life-exercise-demos-"))) await caches.delete(key);
         location.replace("/");
       } catch {
         throw Error(
