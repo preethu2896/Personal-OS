@@ -216,3 +216,13 @@ Evidence/status: docs/MUSE-CONNECTIVITY-REVOCATION.md. Exact next step: await ac
 - [ ] Original non-secret expiry time, if available, resolves early-revocation-before-expiry timing. Without it, actual revocation/config removal and 401 are verified but early timing remains uncertified.
 
 Evidence and exact instructions: docs/MUSE-CONNECTIVITY-REVOCATION.md. No further production mutation, main push, code release, broader integration or generator retirement performed. Next: owner completes/acknowledges named manual cleanup; retain this documentation checkpoint without triggering production.
+
+
+## Build-secret cleanup confirmation
+
+- [x] Owner confirms only mistaken build MUSE_CONNECTIVITY_CONFIG removed, name absent, all other settings preserved, no rebuild/redeploy. Evidence is owner dashboard confirmation, not an operator API read.
+- [x] Final read-only production check: verifier absent; same active 103bb0da-cf91-414c-b738-6202872fe02b, approved 3080ed8 code and existing D1 binding.
+- [x] Owner confirms original expiry unavailable; early-revocation-before-expiry stays explicitly UNCONFIRMED, with no new credential requested. Actual removal/old-token rejection remain verified.
+- [ ] Owner/Muse confirms Life OS Vault credential removal, generator clipboard cleanup and normal physical Today access.
+
+Exact remaining step: receive those owner-only cleanup/access outcomes. No generator retirement or integration work is authorized. See docs/MUSE-CONNECTIVITY-REVOCATION.md for the authoritative evidence distinctions.

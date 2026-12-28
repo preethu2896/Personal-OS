@@ -42,3 +42,14 @@ Muse instruction: “Remove the stored Secure Vault credential for provider pers
 Cloudflare action: same Worker → Settings → Builds → Build variables and secrets → remove only MUSE_CONNECTIVITY_CONFIG → save without Retry build/Redeploy. If any rebuild is required, stop. No API authorization upgrade, new credential or alternate deployment is requested. Owner confirmation of secret-name absence is needed because the current operator cannot inspect this settings area.
 
 Afterward tap Clear in the existing generator, close its tab, and open ordinary Today in the already-trusted browser/PWA. Report only whether it opens normally. Do not clear browser storage or reset devices. Retain the generator code: no retirement release is approved.
+
+
+## Owner-confirmed build cleanup and explicit timing limitation
+
+The owner confirms that only MUSE_CONNECTIVITY_CONFIG was removed from Build variables and secrets, its name is no longer listed, all other values/secrets were preserved, and no rebuild or redeployment was triggered. This is accepted as owner-observed dashboard evidence; the operator's Builds API permission limitation remains, so no independent build-secret listing is claimed. This confirmation supersedes the pending build-secret action above.
+
+The owner confirms the original credential expiry time is unavailable and explicitly requests early-revocation timing remain unconfirmed. Close that question as a documented evidence limitation, not as a failed revocation and not as a reason to generate another credential. Actual runtime removal and the two actual old-token 401 unauthorized results remain verified at their stated evidence levels.
+
+Final read-only runtime check still shows 103bb0da-cf91-414c-b738-6202872fe02b at 100%, deployment 84319956-423c-4633-8942-4b840d0360ea, absent verifier and the same existing D1 binding. Active Worker code still exactly matches approved 3080ed8. No production operation was performed in this follow-up. Existing owner-access checks from the preceding execution remain valid evidence; no redundant personal-record inspection or new browser session was introduced.
+
+Remaining owner-only actions: remove the personal-life-os Secure Vault credential/disable only that test connector, clear generator memory/clipboard and close its tab, then confirm ordinary Today access in the trusted iPhone browser/PWA. No Vault API/access exists in this workspace; completion requires owner/Muse confirmation. The owner was sent these already-approved steps without another permission request. Generator retirement remains separately approval-gated. No broader integration is started.
