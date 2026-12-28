@@ -335,4 +335,5 @@ Current receipt: docs/VERIFIED-MUSE-PERMANENT-AUTHORIZATION-RELEASE.md. Phase 5.
 - [x] Move Muse first, replace shared approval gate with named confirmations, distinguish saved and unsaved grants and collapse unavailable scopes.
 - [x] Group training requests, external provider states, shared water target, session sync evidence and browser access. Restore mobile Settings label.
 - [x] Chromium 1440/390/320 with disposable D1, interrupted enrollment retry, clipboard denial, rotation, revocation, offline status, navigation and before/after screenshots. Typecheck, 53 application tests and five deployment guards passed.
-- [ ] Hosted acceptance and owner physical iPhone verification tracked in release checkpoint. No Apple Health work until Settings and permanent Muse acceptance.
+- [x] Automatic build and active Worker verified for afbc5d8 (DEPLOYMENT.md). Hosted Settings navigation, saved grants, refresh, cancel, mobile layout, unauthorized rejection and cache checks passed. Isolated verification browsers revoked.
+- [ ] Physical iPhone Safari/PWA review, secure Vault handoff if necessary, authenticated Muse status/capabilities and one intended write with device sync. No Apple Health work until Settings and permanent Muse acceptance.
