@@ -189,3 +189,17 @@ Exact next step: owner tests the live helper using disposable, unprovisioned cre
 - [ ] Same-UUID replay, separately approved live denied-data check where required, post-cleanup owner access, approved temporary generator retirement.
 
 Exact next step: owner approval for coordinated revocation and named temporary setup cleanup. No broader permissions or provider integrations; full milestone remains open until cleanup evidence is recorded.
+
+
+## Approved revocation — execution checkpoint
+
+- [x] Owner approval for coordinated revocation and temporary setup cleanup; generator retirement excluded.
+- [x] Server audit confirms fresh HTTP 200 preflight 6ce990c4-dd4d-4816-a6fe-4a26b7a9389f at 05:18:38.481Z.
+- [x] Remove only runtime MUSE_CONNECTIVITY_CONFIG at 05:20:37.353369Z; active version 103bb0da-cf91-414c-b738-6202872fe02b at 100%, verifier absent.
+- [x] Exact approved application code and other runtime bindings/settings preserved; all eleven migration names unchanged; no personal-record access. Automated owner authorization/navigation/refresh/Back and negative boundaries pass.
+- [ ] Receive real retained-credential Muse 401 JSON unauthorized for previous and fresh UUIDs; local/simulated rejection does not count.
+- [ ] Certify early-revocation timing only if original expiry evidence supports it; exact expiry currently unknown, preflight was 117 seconds before removal.
+- [ ] After actual rejection, authorize/confirm Muse Vault cleanup and owner-only mistaken build-secret removal (operator build access returns 403).
+- [ ] Owner confirms clipboard cleanup and physical normal access; generator retirement remains separately approval-gated.
+
+Evidence/status: docs/MUSE-CONNECTIVITY-REVOCATION.md. Exact next step: await actual Muse old-token responses before advancing cleanup. No automatic main merge or deployment for this receipt.
