@@ -1,4 +1,4 @@
-# Approved connectivity revocation — execution checkpoint
+# Approved connectivity revocation — retained-token rejection verified; cleanup pending
 
 Owner approved the coordinated revocation and named setup cleanup, not generator retirement. This document records actual evidence and pending stages; no completion is inferred from a simulated Muse response.
 
@@ -13,18 +13,32 @@ Owner approved the coordinated revocation and named setup cleanup, not generator
 - Automated Chromium owner verification passed all six navigation shells at 1440/390/320, protected helper access/refresh/Back and exact auth/page/sync/SW asset hashes. All personal API requests were blocked; only temporary auth registry/session metadata was created then revoked. Existing devices untouched, no new personal-record read or physical owner-device verification claimed.
 - Exact eleven migration names remain unchanged; metadata query wrote zero rows. Generator remains available, unchanged and owner-only; Generate was never clicked by the operator.
 
-## Pending real Muse evidence
+## Real Muse post-removal evidence — owner supplied
 
-Owner was instructed to retain the existing Vault credential and have Muse send REAL authenticated POSTs with approved descriptive User-Agent and strict connectivity.check/life-os-connectivity/1 body: first the preflight UUID, then a fresh UUID. Expected result is actual HTTP 401 with JSON error unauthorized, safe response time and CF-Ray. No deliberate credential omission, local/offline rejection or helper-simulated intentional revocation result counts. No request headers/credential/verifier may be shared. These post-removal responses have not yet been received at this checkpoint.
+The owner supplied exactly two real Muse requests using the retained old Vault credential and approved User-Agent, with no simulation, deliberate credential omission, reconnect, deletion or automatic retry:
+
+- Previous requestId 6ce990c4-dd4d-4816-a6fe-4a26b7a9389f: HTTP 401, JSON error unauthorized, 653 ms, CF-Ray a70e2790ca219458-SJC.
+- Fresh requestId 89f8910e-116e-42ea-99b6-321d4ec34732: HTTP 401, JSON error unauthorized, 376 ms, CF-Ray a70e2794c9342c62-DFW.
+
+These are owner/Muse-observed actual HTTP results, corroborated by independently verified runtime-verifier absence and unchanged deployed authorization code. The handler rejects authentication before body parsing/audit, so it does not create request-ID audit rows for these 401s. Do not claim they were independently retrieved from Worker logs or that CF-Ray reveals original credential expiry. Actual retained-token rejection is accepted; exact early-revocation timing remains a separate limitation below. No credential or authorization header was transferred to this workspace.
 
 The credential's exact original expiry is not available from Cloudflare's write-only secret metadata. It was valid 117 seconds before removal. Removal/absence is verified, but that does not independently prove the credential was still unexpired at the deletion instant. Do NOT label early revocation definitively verified without sufficient expiry/timing evidence. If the owner still has the generator's expiry display, only its non-secret expiry time may be supplied; never ask for JSON/verifier/key contents. Do not extend expiry, restore a verifier or create a replacement to improve this evidence without approval.
 
 ## Vault, build secret and owner acceptance — pending in sequence
 
-1. Receive both actual retained-token rejection results. Only then authorize removal of the Life OS test credential from Muse Vault; no other Muse connections changed.
+1. Both retained-token rejection results are now received. The owner is authorized to remove only the Life OS test credential/Vault entry and disable only provider personal-life-os. Do not reconnect, retest or modify other Muse connections. Actual Vault removal remains owner confirmation pending; this workspace has no Vault administration access.
 2. Existing operator session received HTTP 403 on read-only Workers Builds configuration access. It cannot remove the mistaken build secret using the available authorization. No scope escalation/new credentials are requested. Runtime deletion succeeded under existing Worker authority; build configuration is a separate access boundary.
 3. At the approved stage the owner must open Cloudflare → Workers & Pages → life-os-today → Settings → Builds → Build variables and secrets. Delete **only MUSE_CONNECTIVITY_CONFIG** and save. Do not delete runtime/deployment credentials, LIFE_OS_D1_DATABASE_ID, LIFE_OS_APPROVED_MIGRATIONS_SHA256, NODE_VERSION or SKIP_DEPENDENCY_INSTALL; do not change commands or Git settings. Do not click Retry build/Redeploy. If saving requires a rebuild, stop and report it. Verify only the secret-name absence, not its value. This owner action has not been reported complete.
 4. Clear helper memory/clipboard, then close its tab. Confirm ordinary owner Today/Settings access using the already trusted iPhone/browser, sharing only outcome. Do not reset storage, reapprove devices or expose personal screenshots. Automated auth checks above do not replace physical acceptance.
 5. Keep the generator code, connectivity endpoint, existing infrastructure and all records unchanged. Generator retirement requires a separate reviewed release and approval.
 
-Exact next step: receive real Muse post-removal 401 results, then coordinate the already-approved Vault/build-secret cleanup. No main push, rebuild, new integration, permanent key, account connection or paid service is part of this checkpoint. Documentation-only branch preserves production code at 3080ed8.
+Exact next step: owner completes the already-approved Vault/build-secret cleanup and reports safe completion. Build-secret API access was rechecked and still returns HTTP 403; no deletion or rebuild was attempted. Automated post-revocation owner checks were rerun successfully at 1440/390/320 with personal APIs blocked, and the temporary verification browser was revoked. Active version remains 103bb0da-cf91-414c-b738-6202872fe02b; approved code, D1 binding and eleven migration names were reverified. Physical owner confirmation, actual build-secret name absence and Vault deletion remain pending. No main push, rebuild, new integration, permanent key, account connection or paid service is part of this checkpoint. Documentation-only branch preserves production code at 3080ed8.
+
+
+## Exact owner cleanup instructions
+
+Muse instruction: “Remove the stored Secure Vault credential for provider personal-life-os and disable only this Life OS connectivity-test connector. Do not reconnect, send more test requests, reveal the credential or change my Gmail/Apple Health connections. Confirm only completion.” Use Muse's secure connector/Vault UI if confirmation requires owner interaction. Do not interpret this as authorizing deletion of unrelated Vault entries or other helpers.
+
+Cloudflare action: same Worker → Settings → Builds → Build variables and secrets → remove only MUSE_CONNECTIVITY_CONFIG → save without Retry build/Redeploy. If any rebuild is required, stop. No API authorization upgrade, new credential or alternate deployment is requested. Owner confirmation of secret-name absence is needed because the current operator cannot inspect this settings area.
+
+Afterward tap Clear in the existing generator, close its tab, and open ordinary Today in the already-trusted browser/PWA. Report only whether it opens normally. Do not clear browser storage or reset devices. Retain the generator code: no retirement release is approved.

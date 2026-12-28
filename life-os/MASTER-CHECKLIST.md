@@ -203,3 +203,16 @@ Exact next step: owner approval for coordinated revocation and named temporary s
 - [ ] Owner confirms clipboard cleanup and physical normal access; generator retirement remains separately approval-gated.
 
 Evidence/status: docs/MUSE-CONNECTIVITY-REVOCATION.md. Exact next step: await actual Muse old-token responses before advancing cleanup. No automatic main merge or deployment for this receipt.
+
+
+## Retained-token post-revocation verification and cleanup
+
+- [x] Owner supplies two real retained-old-token HTTP 401 JSON unauthorized responses: previous 6ce990c4-dd4d-4816-a6fe-4a26b7a9389f and fresh 89f8910e-116e-42ea-99b6-321d4ec34732, with safe CF-Ray metadata. No simulation/omission/retry reported.
+- [x] Independently reverify runtime secret absent; active version 103bb0da-cf91-414c-b738-6202872fe02b; exact 3080ed8 code, bindings and eleven migration names preserved.
+- [x] Repeat automated normal owner authorization/navigation/refresh/Back at 1440/390/320 with personal API reads blocked; temporary verification browser revoked. Generator remains installed.
+- [x] Authorize only personal-life-os Vault credential removal/connector disablement after real rejection; instructions provided.
+- [ ] Owner confirms actual Vault/clipboard cleanup and physical normal access.
+- [ ] Owner removes only mistaken build MUSE_CONNECTIVITY_CONFIG without rebuild; operator API access remains HTTP 403, so deletion/name absence cannot be independently claimed.
+- [ ] Original non-secret expiry time, if available, resolves early-revocation-before-expiry timing. Without it, actual revocation/config removal and 401 are verified but early timing remains uncertified.
+
+Evidence and exact instructions: docs/MUSE-CONNECTIVITY-REVOCATION.md. No further production mutation, main push, code release, broader integration or generator retirement performed. Next: owner completes/acknowledges named manual cleanup; retain this documentation checkpoint without triggering production.
