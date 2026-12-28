@@ -100,7 +100,7 @@ Owner approved feasibility and implementation of a connectivity-only proof. This
 - [x] Push reviewed implementation checkpoints 66c2822 and 3b28272.
 - [x] Owner approved exact commit 0cf4714; fast-forward main push verified.
 - [x] Automatic Workers Builds success 2fb217df-cf8d-48dc-a4fa-3572c939ed47; active ed08eea7-6895-4fac-b649-464884fb5372 at 100%; exact code bundle verified.
-- [ ] Obtain separate production credential approval; finalize secure generator/hash-only operator workflow and vault setup.
+- [x] Production credential procedure approved; reviewed Windows generator/hash-only handoff remains unexecuted pending device readiness.
 - [ ] Verify a real Muse request, response/audit correlation, expired/revoked denial; never infer this from fixtures.
 
 Exact next step: finish local checks and push the feature branch for review. Scope, setup and remaining gates: docs/PHASE-5.6.1A-MUSE-CONNECTIVITY.md.
@@ -116,8 +116,19 @@ Connectivity implementation checkpoint 66c2822 is pushed. Final local security s
 - [x] Automated production owner-browser opening/Back/refresh and all six pages at 1440/390/320; no personal writes. Temporary owner verification browser revoked; existing devices untouched.
 - [x] Same D1/ASSETS/runtime settings, absent verifier, exact eleven migration names, matching personal record/revision/change-cursor and assistant permission aggregates.
 - [x] Publish release receipt and exact proposed secure provisioning instructions on checkpoint/muse-connectivity-release without another main deployment.
-- [ ] Separate explicit owner approval for production credential generation/provisioning.
+- [x] Owner explicitly approved the documented 60-minute connectivity-only credential procedure.
 - [ ] Owner-run secure local generation, hash-only verifier setup and Muse Secure Vault entry; no values in chat/logs/Git/files.
 - [ ] Real Muse response/audit nonce correlation and production revocation proof.
 
 Release: main 0cf471453b64512e4a6d50ae24aa1c0ab007de48. Evidence: docs/VERIFIED-MUSE-CONNECTIVITY-RELEASE.md. Exact next step: owner reviews docs/MUSE-CONNECTIVITY-PROVISIONING.md and approves or revises that credential-only procedure. No credential has been created/provisioned; do not begin other integrations.
+
+
+## Approved provisioning — iPhone readiness hold
+
+- [x] Owner approval recorded for the one-hour connectivity-only procedure; no repeated permission request for the unchanged flow.
+- [x] Recheck public Muse guidance; an iPhone-native CSPRNG/verifier-only/vault handoff is not verified. Do not improvise.
+- [x] Live metadata: approved main/version/settings unchanged, verifier absent; unauthenticated probe returns 401. No personal records queried or modified.
+- [ ] Trusted Windows laptop or a verified/reviewed secure alternative available.
+- [ ] Generate one temporary credential only when secure handoff is ready; configure verifier/vault, correlate real Muse request, deny data access, revoke and prove denial.
+
+Exact next step: owner says “My trusted Windows laptop is available.” Approval is already recorded; no key has been generated and no 60-minute timer has started. Evidence/manual steps: docs/MUSE-CONNECTIVITY-DEVICE-READINESS.md. Positive owner login and real Muse/revocation tests are not newly claimed by this checkpoint.

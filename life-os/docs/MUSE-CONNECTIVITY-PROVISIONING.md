@@ -1,6 +1,6 @@
 # Muse connectivity credential — proposed provisioning procedure
 
-**Awaiting separate owner approval. Do not execute now.** Deployment approval does not authorize credential creation. No production Muse credential has been created or provisioned.
+**Owner approval received for this 60-minute procedure. Physical device readiness is pending.** The owner is currently on iPhone; do not generate anything until the documented secure laptop handoff is ready. No production Muse credential has been created or provisioned. See MUSE-CONNECTIVITY-DEVICE-READINESS.md.
 
 This procedure creates one short-lived credential for `connectivity.check` only. It does not authorize Health, email, tasks, notes, projects, Training, Nutrition or Money, and gives Muse no code/Git/deployment/administration access.
 
@@ -123,4 +123,4 @@ Then retry the same UUID once (same serverTime), then use a fresh UUID once. Sha
 
 The operator/owner removes only `MUSE_CONNECTIVITY_CONFIG` from the existing Worker and disables/removes this Muse connector. Confirm the configuration update is active, then the old credential receives 401, even for a previous successful requestId. Record that result without the credential. The 60-minute expiry is a fallback, not a substitute for the intended revocation test. Existing browser devices, other Muse connections and Training keys must remain unchanged.
 
-No other integration, API scope, new subscription or paid service is approved by this procedure. Explicit approval is still pending; no step above has been performed in this release-verification milestone.
+No other integration, API scope, new subscription or paid service is approved by this procedure. Explicit approval has been received, but device readiness is pending; no generation/provisioning/test step above has been performed. The one-hour expiry clock has not begun.
