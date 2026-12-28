@@ -1,3 +1,4 @@
+import { generatorPath, generatorResponse } from "./muse-generator.ts";
 import {
   connectivityPath,
   connectivityRequest,
@@ -549,6 +550,15 @@ export async function handle(req: Request, env: Env, ctx: ExecutionContext) {
     return connectivityRequest(req, env.DB, env.MUSE_CONNECTIVITY_CONFIG);
   if (hasConnectivityCredential(req)) return connectivityForbidden();
   try {
+    if (url.pathname === generatorPath) {
+      if (url.protocol !== "https:")
+        return json({ error: "https_required" }, 426);
+      if (req.method !== "GET" || url.search)
+        return json({ error: "invalid_request" }, 400);
+      if (!(await signedIn(req, env.DB)))
+        return json({ error: "owner_required" }, 401);
+      return generatorResponse();
+    }
     if (url.pathname === "/api/muse/nutrition")
       return nutritionRequest(req, env.DB);
     if (url.pathname === "/api/muse/training")

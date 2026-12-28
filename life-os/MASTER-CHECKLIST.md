@@ -147,3 +147,17 @@ This supersedes the laptop-only next step above. Muse-side iPhone connector/Vaul
 - [ ] Coordinate owner readiness, generate locally, provision verifier only, Vault handoff, actual Muse proof, personal-route rejection and revocation; none performed.
 
 No code, credentials, runtime settings, database records or migrations changed in this documentation checkpoint. No expiry timer started. Exact next step: review the isolated helper proposal; authorize its preparation/testing before any approved deployment or real generation.
+
+
+## Secure mobile generator — local implementation checkpoint
+
+- [x] Owner approves implementation/local testing only; feature/muse-mobile-credential-generator created from ac7c3d6; latest fetched main remains 0cf4714.
+- [x] Owner-only isolated helper with native Web Crypto, exact verifier format, 60-minute expiry, separate copy actions, no reveal/store/network and explicit cleanup.
+- [x] Hash CSP/no-store/isolation, SW exclusion, app-switch retention with navigation/BFCache/expiry cleanup and documented limits.
+- [x] 50 application/security tests, five deployment safeguards, viewer types and local bundle dry run pass.
+- [x] Chromium 1440/390/320, no transmission/storage/cache, touch/overflow, refresh/Back; existing owner-auth/sync/startup fixture regressions pass.
+- [x] Document owner provisioning/removal steps, measured bundle/page impact and safe empty screenshots in docs/MUSE-MOBILE-GENERATOR-REVIEW.md.
+- [ ] Owner review and approval before merge or deployment.
+- [ ] Physical iPhone Safari, Cloudflare form and real Muse request/revocation proof; no production credential provisioned.
+
+Exact next step: owner reviews the pushed feature checkpoint and approves (or requests revisions to) merge/automatic deployment. No production/migration/integration action occurs under the implementation-only authorization.

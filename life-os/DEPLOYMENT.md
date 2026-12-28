@@ -89,3 +89,8 @@ Use feature/muse-connectivity-proof, preserving feasibility 005d505. Owner appro
 ## Restricted connectivity release receipt
 
 Exact main 0cf4714 was owner-approved and automatically deployed; see docs/VERIFIED-MUSE-CONNECTIVITY-RELEASE.md. No MUSE_CONNECTIVITY_CONFIG verifier exists in production. Do not create it under deployment approval. Proposed credential-only procedure is docs/MUSE-CONNECTIVITY-PROVISIONING.md and requires separate explicit approval before generation or setup. The raw token goes only to Muse Secure Vault; Cloudflare receives its verifier, not the raw credential. This documentation receipt stays on checkpoint/muse-connectivity-release so the approved production commit is not changed for bookkeeping.
+
+
+## Secure mobile generator — feature review only
+
+feature/muse-mobile-credential-generator is approved for local implementation/testing only, not main merge or deployment. See docs/MUSE-MOBILE-GENERATOR-REVIEW.md. No secret or migration is part of this branch; main-only CI, exact binding generation and migration fingerprint remain unchanged. The temporary owner-only route must be separately approved and automatically deployed before owner provisioning. Do not execute the generator against production, configure MUSE_CONNECTIVITY_CONFIG, or use a manual Wrangler deployment. Secret setup and generator removal require controlled verification of code/bindings, not whole-app rollback.

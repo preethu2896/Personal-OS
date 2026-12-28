@@ -1,5 +1,9 @@
 # iPhone-only connectivity credential procedure — reviewed proposal, not executed
 
+## Local implementation update
+
+The helper is now implemented and locally tested on the dedicated feature branch; it is not merged or deployed. See [MUSE-MOBILE-GENERATOR-REVIEW.md](MUSE-MOBILE-GENERATOR-REVIEW.md) for tests, exact owner steps and remaining physical acceptance. Statements below saying no reviewed page exists describe the investigation baseline; no page exists in production yet. No production credential has been generated or provisioned.
+
 ## Decision and evidence
 
 The owner confirms Muse's iPhone app can create the custom connector and provide its Secure Vault entry link, with surrogate substitution for HTTPS requests. These are owner-reported capabilities, not an independently observed successful Life OS request. No laptop is required on the Muse side.

@@ -77,6 +77,8 @@ function cacheDemo(request,response){const copy=response.clone();const task=cach
 self.onfetch = (e) => {
   const url = new URL(e.request.url);
   url.hash = "";
+  // Provisioning is network-only; never substitute the app shell or cache it.
+  if (url.origin === self.location.origin && url.pathname === '/settings/muse-credential-generator') return;
   if (e.request.method !== "GET") return;
   if(url.origin===self.location.origin&&(url.pathname.startsWith('/demos/talktofit-af19398/')||url.pathname==='/exercise-viewer.js'||url.pathname==='/demos/catalog.json')){
     e.respondWith((async()=>{const cache=await caches.open(demoCache),hit=await cache.match(e.request);if(hit)return hit;const response=await fetch(e.request);if(response.ok)e.waitUntil(cacheDemo(e.request,response));return response})());return;

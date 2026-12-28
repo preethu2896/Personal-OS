@@ -1,0 +1,25 @@
+{
+  "method": "Identical local esbuild flags, unminified, no deployment; rendering static code does not generate a credential",
+  "baseline": "0cf4714",
+  "before": {
+    "rawBytes": 923850,
+    "gzipBytes": 152624
+  },
+  "after": {
+    "rawBytes": 928412,
+    "gzipBytes": 154635
+  },
+  "delta": {
+    "rawBytes": 4562,
+    "gzipBytes": 2011
+  },
+  "html": {
+    "rawBytes": 7326,
+    "gzipBytes": 3121
+  },
+  "additionalClientRequestsAfterLoad": 0,
+  "externalDependencies": 0,
+  "newTables": 0,
+  "newServices": 0,
+  "edgeCPU": "not measured; no production deployment"
+}
