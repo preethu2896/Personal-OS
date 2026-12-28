@@ -641,51 +641,78 @@ export function mount(api) {
     "</span><strong>" +
     esc(value) +
     "</strong></div>";
-  const museSettings = createMuseSettings();
+  const museSettings = createMuseSettings(api.modal);
   function settings() {
+    const providers = [
+      ["heart-pulse", "Apple Health"],
+      ["utensils", "Nutrition sync"],
+      ["calendar-days", "Google Calendar"],
+      ["mail", "Personal Gmail"],
+      ["briefcase", "Korvio Gmail"],
+      ["credit-card", "Dodo Payments · Zipora"],
+    ];
     return (
-      "<div class=tiles>" +
+      '<div class="settingsGrid"><div>' +
       panel(
-        "database",
-        "Private database",
-        "<p>Cloudflare D1 · Today and Planner</p><p id=dbStatus></p>" +
-          btn("Check sync", "retry()", "soft", "refresh-cw"),
+        "bot",
+        "Muse assistant",
+        "<div id=museMount></div>" +
+          btn(
+            "Review training requests",
+            "trainingConfirmations()",
+            "soft",
+            "list-checks",
+          ),
       ) +
-      panel(
-        "shield-check",
-        "Browser access",
-        "<p>Trusted browsers renew access automatically. Removing access stops sync on this browser. Local records and queued edits stay here.</p>" +
-          btn("Remove browser access", "revoke()", "soft", "shield-off"),
-      ) +
-      panel("bot", "Muse assistant", "<div id=museMount></div>") +
+      "</div><div class=settingsStack>" +
       panel(
         "plug",
-        "Connections",
-        btn(
-          "Review assistant training requests",
-          "trainingConfirmations()",
-          "soft",
-        ) +
-          [
-            "Apple Health",
-            "Google Calendar",
-            "Gmail · Korvio",
-            "Gmail · Personal",
-            "Dodo Payments · Zipora",
-          ]
-            .map((n) => row(n, "Disconnected"))
+        "External connections",
+        "<p>Connections in Muse don’t automatically sync to Life OS.</p>" +
+          providers
+            .map(
+              ([icon, name]) =>
+                "<div class=provider>" +
+                ic(icon) +
+                "<span>" +
+                name +
+                "</span><small>Not implemented</small></div>",
+            )
             .join(""),
       ) +
       panel(
         "sliders-horizontal",
-        "Preferences",
-        "<p>Asia/Kolkata · Daily water target " +
-          source.target / 1000 +
-          " L</p><p>Other integrations, device preferences and Windows widget controls are coming next.</p>",
+        "Personal preferences",
+        row("Time zone", "Asia/Kolkata") +
+          '<div class="between"><span>Daily water target · <strong id=waterGoal></strong></span>' +
+          btn(
+            "Edit",
+            "editTarget()",
+            "soft",
+            "pencil",
+            "Edit daily water target",
+          ) +
+          "</div>",
+      ) +
+      "</div>" +
+      panel(
+        "database",
+        "Data and synchronization",
+        "<p>Tasks, notes, plans, health, projects and finances share one private database.</p><div id=dbStatus role=status></div><p id=lastSync></p>" +
+          '<button class=soft id=checkSync onclick="plan.retry(this)">' +
+          ic("refresh-cw") +
+          "Check sync</button>",
+      ) +
+      panel(
+        "shield-check",
+        "Security and browser access",
+        "<p>Trusted browser access renews automatically.</p>" +
+          btn("Remove browser access", "revoke()", "danger", "shield-off"),
       ) +
       "</div>"
     );
   }
+  window.plan.editTarget = () => health.logIt(14);
   window.plan.trainingConfirmations = async () => {
     try {
       const r = await fetch("/api/training/confirmations", {
@@ -699,7 +726,34 @@ export function mount(api) {
           ? items
               .map(
                 (x) =>
-                  `<div><p>${esc(x.action)} · Expires ${new Date(x.expires_ms).toLocaleTimeString()}</p><p>${Object.entries(JSON.parse(x.proposal)).filter(([k])=>!["action","confirm","id","setId","slotId"].includes(k)).map(([k,v])=>esc(k)+": "+esc(typeof v==="object"?Object.entries(v??{}).map(([key,value])=>key+" "+value).join(", "):v)).join(" · ")}</p><button type=button data-approval="${x.id}" data-yes=1>Approve</button><button type=button data-approval="${x.id}" data-yes=0>Deny</button></div>`,
+                  `<div><p>${esc(x.action)} · Expires ${new Date(x.expires_ms).toLocaleTimeString()}</p><p>${Object.entries(
+                    JSON.parse(x.proposal),
+                  )
+                    .filter(
+                      ([k]) =>
+                        ![
+                          "action",
+                          "confirm",
+                          "id",
+                          "setId",
+                          "slotId",
+                        ].includes(k),
+                    )
+                    .map(
+                      ([k, v]) =>
+                        esc(k) +
+                        ": " +
+                        esc(
+                          typeof v === "object"
+                            ? Object.entries(v ?? {})
+                                .map(([key, value]) => key + " " + value)
+                                .join(", ")
+                            : v,
+                        ),
+                    )
+                    .join(
+                      " · ",
+                    )}</p><button type=button data-approval="${x.id}" data-yes=1>Approve</button><button type=button data-approval="${x.id}" data-yes=0>Deny</button></div>`,
               )
               .join("")
           : "<p>No pending training requests. Training access is not enabled by the permanent connection.</p>",
@@ -707,25 +761,47 @@ export function mount(api) {
       document.querySelector("dialog form").onclick = async (e) => {
         const b = e.target.closest("[data-approval]");
         if (!b) return;
-        const res = await fetch("/api/training/confirmations", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            id: b.dataset.approval,
-            approve: b.dataset.yes === "1",
-          }),
-        });
-        if (res.ok) window.plan.trainingConfirmations();
+        b.disabled = true;
+        try {
+          const res = await fetch("/api/training/confirmations", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              id: b.dataset.approval,
+              approve: b.dataset.yes === "1",
+            }),
+          });
+          if (!res.ok) throw Error();
+          await window.plan.trainingConfirmations();
+        } catch {
+          document.querySelector("dialog #err").textContent =
+            "Could not confirm. Reopen requests to check status.";
+        } finally {
+          b.disabled = false;
+        }
       };
     } catch (e) {
       api.modal("Review unavailable", "<p>" + esc(e.message) + "</p>");
     }
   };
-  window.plan.retry = api.retry;
+  window.plan.retry = async (button) => {
+    button.disabled = true;
+    const label = button.innerHTML;
+    button.textContent = "Checking…";
+    try {
+      await api.retry();
+    } finally {
+      button.innerHTML = label;
+      button.lastChild.textContent = /conflict/i.test(source.status)
+        ? "Review conflict"
+        : "Check sync";
+      button.disabled = false;
+    }
+  };
   window.plan.revoke = () =>
     api.modal(
       "Remove browser access?",
-      "<p>This browser will need fresh owner approval. Unsynced edits stay here.</p>",
+      "<p>Sync stops on this browser until you approve it again. Local records and queued edits stay on this device. Other browsers keep access.</p>",
       "Remove access",
       api.revoke,
     );
@@ -826,7 +902,10 @@ export function mount(api) {
       "</h1></header>" +
       { settings, money, projects: portfolio }[route]();
     icons();
-    if (route === "settings") { $("#museMount").replaceWith(museSettings.node); museSettings.load(); }
+    if (route === "settings") {
+      $("#museMount").replaceWith(museSettings.node);
+      museSettings.load();
+    }
   }
   const names = ["Today", "Health", "Planner", "Projects", "Money", "Settings"];
   const destinations = names.map((n) => n.toLowerCase());
@@ -847,6 +926,7 @@ export function mount(api) {
   const settingsLink = nav.querySelector("a[aria-label=Settings]");
   settingsLink.href = "#settings";
   settingsLink.title = "Settings";
+  settingsLink.insertAdjacentHTML("beforeend", "<small>Settings</small>");
   document.querySelector(".mobilehead a").href = "#settings";
   const bell = nav.querySelector("span:nth-last-of-type(2)");
   bell.role = "button";
@@ -878,7 +958,7 @@ export function mount(api) {
     for (const link of root.querySelectorAll("link")) {
       const file = link.getAttribute("href");
       link.media =
-        (file === "/training.css"||file === "/nutrition.css")
+        file === "/training.css" || file === "/nutrition.css"
           ? "all"
           : file === "/money.css"
             ? route === "money"
@@ -932,13 +1012,28 @@ export function mount(api) {
       lastContent = content;
       projectRecords();
       if (route === "planner") render(true);
-      else other();
+      else if (route !== "settings" || !$("#museSettings")) other();
     }
     $("#sync").textContent = source.status;
     $("#sync").onclick = api.retry;
     $("#sync").disabled = !/conflict|failed|unavailable/i.test(source.status);
     $("#sync").classList.toggle("attention", !$("#sync").disabled);
-    if ($("#dbStatus")) $("#dbStatus").textContent = source.status;
+    $("#sync").hidden = route === "settings";
+    if (route === "settings" && $("#dbStatus")) {
+      $("#dbStatus").textContent = source.status.startsWith("Synced · ")
+        ? "Synced"
+        : source.status;
+      $("#lastSync").textContent = source.lastSync
+        ? "Last sync · " + new Date(source.lastSync).toLocaleString()
+        : source.hosted
+          ? "No confirmed sync this session"
+          : "Local mode";
+      if (!$("#checkSync").disabled)
+        $("#checkSync").lastChild.textContent = /conflict/i.test(source.status)
+          ? "Review conflict"
+          : "Check sync";
+      $("#waterGoal").textContent = source.target / 1000 + " L";
+    }
   }
   window.addEventListener("life-privacy", () => {
     lastContent = "";

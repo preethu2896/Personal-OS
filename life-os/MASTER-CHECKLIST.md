@@ -328,3 +328,11 @@ Current work: docs/PHASE-5.6.1B-PERMANENT-AUTHORIZATION-REVIEW.md. No live provi
 - [ ] Owner approves APPLE-HEALTH-IMPLEMENTATION-PLAN.md before source-sync implementation.
 
 Current receipt: docs/VERIFIED-MUSE-PERMANENT-AUTHORIZATION-RELEASE.md. Phase 5.6.1A early-revocation timing remains UNCONFIRMED. All provider synchronization and unimplemented operations remain disabled.
+
+## Settings correction after permanent authorization
+
+- [x] Audit saved permissions and current-key connection evidence without inspecting credentials or personal records.
+- [x] Move Muse first, replace shared approval gate with named confirmations, distinguish saved and unsaved grants and collapse unavailable scopes.
+- [x] Group training requests, external provider states, shared water target, session sync evidence and browser access. Restore mobile Settings label.
+- [x] Chromium 1440/390/320 with disposable D1, interrupted enrollment retry, clipboard denial, rotation, revocation, offline status, navigation and before/after screenshots. Typecheck, 53 application tests and five deployment guards passed.
+- [ ] Hosted acceptance and owner physical iPhone verification tracked in release checkpoint. No Apple Health work until Settings and permanent Muse acceptance.

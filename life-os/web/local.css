@@ -262,3 +262,11 @@ dialog .stat button {
 /* Shared Training status uses the same underlying records as Health/Planner. */
 #trainingSummary{display:block;padding:14px 20px;margin:10px 0;border:1px solid #ded8e9;border-radius:10px;background:#f0eaf6;color:#4d4562;text-decoration:none;min-height:44px}
 .exercise-demo{border:1px solid #ded7e7;border-radius:12px;padding:14px;background:#f5f2f8;margin:14px 0}.exercise-demo canvas{display:block;width:100%;height:min(34vh,320px);min-height:220px;border-radius:9px;touch-action:pan-y}.exercise-demo canvas:focus-visible{outline:3px solid #7a6d9b;outline-offset:2px}.exercise-demo p{font-size:13px;line-height:1.55;color:#5b6172}@media(max-width:360px){.exercise-demo{padding:10px}}
+nav > a[aria-label="Settings"] { text-decoration:none; }
+nav > a[aria-label="Settings"] small { display:none; }
+@media(max-width:760px) {
+ body nav > a[aria-label="Settings"] {
+   height:56px!important; align-content:center; gap:4px;
+ }
+ nav > a[aria-label="Settings"] small { display:block; font-size:clamp(9.5px,2.7vw,11px);font-weight:600 }
+}

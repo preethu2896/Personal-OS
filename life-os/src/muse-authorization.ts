@@ -202,6 +202,7 @@ async function state(db: D1Database) {
           : "Configured · Awaiting verification",
     enabled: !!(c?.enabled && !c.revoked_ms && valid),
     hasCredential: !!valid,
+    revoked: !!c?.revoked_ms,
     expiresAt: keys?.expires_ms ?? null,
     lastSuccessfulConnection: last ?? null,
     grants,

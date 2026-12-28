@@ -98,3 +98,11 @@ The consolidated next scope is docs/PHASE-5.6.1B-PERMANENT-AUTHORIZATION-PLAN.md
 ## Persistent Muse authorization release
 
 Phase 5.6.1B is deployed at 0fc1526; hosted authorization/permission/rotation/revocation and preserved application behavior are verified. Settings owns the real credential/grants/status/activity UI. Only water/tasks/notes are implemented; other capabilities and all provider synchronization remain disabled. No schema/dependency changes. See docs/VERIFIED-MUSE-PERMANENT-AUTHORIZATION-RELEASE.md and the grouped owner setup docs/MUSE-PERMANENT-OWNER-SETUP.md. The owner still needs one secure Vault enrollment and actual Muse/device proof. Next scope proposal: docs/APPLE-HEALTH-IMPLEMENTATION-PLAN.md; not implemented.
+
+## Settings correction after 5.6.1B
+
+Use [the owner handoff](docs/MUSE-PERMANENT-OWNER-SETUP.md) for an existing credential. Check status before rotating. The owner endpoint returns a revocation flag derived from the existing client row. Only a successful authenticated assistant call since enrollment or rotation establishes Connected. This cannot identify the specific caller holding the key. A refresh error is a failure to read Settings, not proof of revocation.
+
+Settings uses the Health water editor and existing queue. Time zone remains fixed to Asia/Kolkata. Last sync reflects the most recent successful hosted sync in this session. Recheck via the existing retry/conflict path. Other provider sync is unavailable. Do not start Apple Health before owner acceptance of Settings and permanent Muse connectivity.
+
+Chromium checks use isolated databases. Run python tests/muse-permanent-browser.py, python tests/keys.py and python tests/sync.py sequentially. Full-page comparison images in docs/review/settings use an isolated connection with only water grants. The after images move the fixed mobile rail to the end for full-page capture. Viewport images preserve its real position.

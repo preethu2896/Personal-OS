@@ -1150,6 +1150,8 @@ try {
       blocks,
       dayList,
       status: state.textContent,
+      lastSync: hosted ? lastRead : null,
+      hosted,
       water,
       target,
     }),

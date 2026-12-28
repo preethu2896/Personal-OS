@@ -1,0 +1,38 @@
+[
+  {
+    "width": 1440,
+    "height": 900,
+    "credentialLifecycle": true,
+    "grantsPersist": true,
+    "unsupportedScopesDisabled": true,
+    "ownerRouteSeparation": true,
+    "noTokenInDOMOrWebStorage": true,
+    "noOverflow": true,
+    "sixPageNavigation": true,
+    "clipboard": "memory stub, Chromium"
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "credentialLifecycle": true,
+    "grantsPersist": true,
+    "unsupportedScopesDisabled": true,
+    "ownerRouteSeparation": true,
+    "noTokenInDOMOrWebStorage": true,
+    "noOverflow": true,
+    "sixPageNavigation": true,
+    "clipboard": "memory stub, Chromium"
+  },
+  {
+    "width": 320,
+    "height": 720,
+    "credentialLifecycle": true,
+    "grantsPersist": true,
+    "unsupportedScopesDisabled": true,
+    "ownerRouteSeparation": true,
+    "noTokenInDOMOrWebStorage": true,
+    "noOverflow": true,
+    "sixPageNavigation": true,
+    "clipboard": "memory stub, Chromium"
+  }
+]
