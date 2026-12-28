@@ -1,6 +1,6 @@
 # iPhone-only connectivity credential procedure — reviewed proposal, not executed
 
-**Retirement update:** The completed temporary proof is revoked/cleaned up. Retirement is implemented on feature/retire-muse-credential-generator but is NOT merged/deployed; see MUSE-GENERATOR-RETIREMENT-REVIEW.md for passed checks and blocked browser/D1 verification. Prior generation/setup instructions are historical and must not be executed without new approval.
+**Retirement update:** The completed temporary proof is revoked/cleaned up. Retirement is implemented on feature/retire-muse-credential-generator but is NOT merged/deployed; see MUSE-GENERATOR-RETIREMENT-REVIEW.md for completed local verification and pending merge/deployment approval. Prior generation/setup instructions are historical and must not be executed without new approval.
 
 
 ## Local implementation update

@@ -252,3 +252,19 @@ Exact next step: owner reviews generator retirement plan. Credential cleanup is 
 - [ ] Complete blocked tests, owner exact-commit merge/deployment approval and automatic production verification. No merge or deploy now.
 
 Authoritative review: docs/MUSE-GENERATOR-RETIREMENT-REVIEW.md. Exact next step: resolve socket-enabled local test execution and run pending suite/browser checks before requesting release approval. Checkpoint is reviewable implementation, not a fully verified release.
+
+
+## Generator retirement — complete local verification
+
+This supersedes the previous pending execution-blocker items; implementation remains based on accepted 36e7704.
+
+- [x] Explicit execution approval requested/granted for complete isolated D1 and real localhost Chromium verification; no bypass or substituted partial suite.
+- [x] npm run check: strict types and all 49 application/integration tests PASS, zero failures/skips, including D1 auth/sync/finance/nutrition/training/connectivity and retirement cases.
+- [x] Actual 1440×900 / 390×844 / 320×720 browser cases PASS: owner 410, anonymous 401, no-store, active SW/stale cache/offline exclusion, no setup UI, refresh/Back, all six pages and no overflow. Safe screenshots/JSON evidence saved.
+- [x] Existing desktop/phone auth/renewal/offline/cross-profile-sync/revocation and cached startup regressions PASS.
+- [x] Five deployment safeguards, viewer strict types and local Worker dry run PASS. No production-code correction required in this continuation.
+- [x] No migration/dependency/config/auth/connectivity/SW or infrastructure changes. Fixtures only; no production personal-record operations. Fresh metadata confirms absent verifier and unchanged active version/D1 binding.
+- [x] Preserve owner-confirmed build/Vault cleanup and UNCONFIRMED early-revocation timing. No Phase 5.6.1B.
+- [ ] Owner approval of exact final checkpoint before main merge/deployment; subsequent live/physical retirement acceptance.
+
+Exact next step: owner reviews the fully locally verified feature checkpoint and grants or declines merge/deployment approval. No main push or production deployment performed.

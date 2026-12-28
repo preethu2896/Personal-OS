@@ -1,6 +1,6 @@
 # Temporary Muse generator retirement — proposal awaiting owner approval
 
-**Retirement update:** The completed temporary proof is revoked/cleaned up. Retirement is implemented on feature/retire-muse-credential-generator but is NOT merged/deployed; see MUSE-GENERATOR-RETIREMENT-REVIEW.md for passed checks and blocked browser/D1 verification. Prior generation/setup instructions are historical and must not be executed without new approval.
+**Retirement update:** The completed temporary proof is revoked/cleaned up. Retirement is implemented on feature/retire-muse-credential-generator but is NOT merged/deployed; see MUSE-GENERATOR-RETIREMENT-REVIEW.md for the now-complete 49-case D1 suite, actual responsive browser verification and remaining release gate. Prior generation/setup instructions are historical and must not be executed without new approval.
 
 
 ## Current final acceptance evidence

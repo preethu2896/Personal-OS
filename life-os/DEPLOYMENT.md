@@ -104,3 +104,8 @@ Owner approved exact 3080ed8 for main and automatic deployment; build 18853ef2-6
 ## Generator retirement — local-only implementation
 
 Owner approves implementation/local tests only on feature/retire-muse-credential-generator. The generator module is removed locally and its URL is an owner-only non-cacheable 410 JSON tombstone. Service-worker exclusion and restricted connectivity endpoint remain. See docs/MUSE-GENERATOR-RETIREMENT-REVIEW.md: in-process/types/bundle/guards pass, but full D1 and responsive browser checks are blocked by execution-approval timeouts and must not be claimed passed. No main merge, deployment, secret change, migration or Phase 5.6.1B is authorized. Runtime verifier is confirmed absent; build-secret cleanup is owner-confirmed.
+
+
+## Retirement verification continuation — execution unblocked
+
+The prior local execution blocker is resolved. On feature/retire-muse-credential-generator, full strict application check passed 49/49 cases with disposable D1; actual 1440/390/320 browser tests, existing trusted-browser/sync/startup regressions, five in-process deployment guards, viewer types and local-only Worker dry run passed. No production source change beyond provisionally accepted 36e7704 was necessary. See docs/MUSE-GENERATOR-RETIREMENT-REVIEW.md and docs/review/muse-retirement/browser-evidence.json. This is readiness evidence only: exact-commit owner approval remains required before main merge/automatic deployment. No migrations or manual deploy; Phase 5.6.1B remains excluded.

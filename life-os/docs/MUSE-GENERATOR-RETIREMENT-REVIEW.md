@@ -1,4 +1,18 @@
-# Generator retirement — implemented locally, verification incomplete
+# Generator retirement — local verification complete; not deployed
+
+## Current verification — former execution blocker resolved
+
+The owner provisionally accepted implementation 36e7704 and authorized explicit execution approval requests for the remaining verification. Approval succeeded in this continuation. **Complete strict application check and 49/49 application/integration cases passed against disposable local D1**, with zero failed/cancelled/skipped tests. **Five deployment guards**, strict exercise-viewer types and the existing local-only Worker dry run passed. No production-code correction was required; the source implementation is unchanged from 36e7704.
+
+Actual Chromium tests passed at **1440×900, 390×844 and 320×720**. Evidence is under docs/review/muse-retirement/: browser-evidence.json plus exact-viewport retired-1440.png, retired-390.png and retired-320.png. They show the actual JSON 410 response (the browser's Pretty-print checkbox is native viewer chrome, not generator UI). Mobile contexts simulate touch/mobile behavior; this is not physical Safari verification.
+
+Each width verified owner 410/anonymous 401, unsupported method 405, JSON/no-store/CDN no-store, no old generator controls, active service worker deliberately ignoring a stale cached setup fixture, no offline fallback, reload/Back and selected navigation/no horizontal overflow across Today, Health, Planner, Projects, Money and Settings. Application CSS viewport width is explicitly asserted against the requested width. The restricted connectivity endpoint returns 401 JSON unauthorized without credentials at all three widths. Test receipts/screenshots contain no credentials or personal records.
+
+Existing tests/keys.py passed desktop/phone trusted-browser direct opening, refresh, Back, silent renewal, offline reopen, unauthorized rejection, cross-profile synchronization and isolated revocation. tests/startup.py passed cached bootstrap/retry recovery. All records and device sessions used in these tests were isolated local fixtures, never production. Repeated browser runs added evidence/viewport/endpoint assertions; they did not substitute a simpler test for the blocked ones.
+
+Current read-only production metadata confirms verifier absent, correct existing D1 binding and unchanged active version 103bb0da-cf91-414c-b738-6202872fe02b, deployment 84319956-423c-4633-8942-4b840d0360ea. No new hosted operation beyond metadata reads. Diff against 3080ed8 confirms no changes to migrations, package/lockfile, public Worker configuration, deployment guard script, owner auth, service worker or connectivity implementation. Existing migrations were applied only to disposable test databases. No external connections, infrastructure, secrets or personal records changed.
+
+**Blockers: none for requesting owner merge/deployment review.** This branch is locally verified, not production-deployed. Physical retirement acceptance and live 410 checks remain post-deployment requirements, not present claims. Early-revocation timing remains UNCONFIRMED; build-secret/Vault cleanup evidence remains at its previously documented owner-confirmed level.
 
 ## Scope and Git continuity
 
@@ -13,7 +27,7 @@ Owner approved implementation/local testing only. Branch feature/retire-muse-cre
 - Preserve the connectivity endpoint and verifier format, existing auth implementation, dashboard/UI/assets, SQL migrations, D1 binding and deployment safeguards. No Gmail, Apple Health or other connection was read/changed. No Phase 5.6.1B work.
 - Replace obsolete generator tests with retirement route/auth/cache cases; retain renamed disposable owner-route fixture and local host. Add an in-process HTTP boundary test that needs no sockets.
 
-## Verification actually completed
+## Initial partial verification (historical checkpoint 36e7704)
 
 - Strict application TypeScript: PASS after correcting an optional-cookie test-fixture type inference error. Strict exercise-viewer types: PASS.
 - **32/32** in-process tests: retired owner route/real session hash lookup boundary, no owner/no data access, header/no-cookie/no-redirect safeguards, probe denial before owner lookup, invalid query/method/HTTP rejection; existing API/models/exercise-assets/nutrition bundle/nutrition/training-domain tests.
@@ -24,13 +38,12 @@ Owner approved implementation/local testing only. Branch feature/retire-muse-cre
 
 Commands completed: node --test --test-isolation=none tests/retired-route-isolated.test.ts tests/api.test.ts tests/models.test.ts tests/exercise-assets.test.ts tests/nutrition-bundle.test.ts tests/nutrition.test.ts tests/training.test.ts; node --test --test-isolation=none --test-name-pattern='service worker' tests/muse-retirement.test.ts; node --test --test-isolation=none tests/production-config.test.mjs; local tsc checks; native esbuild. Explicit no-isolation ensures cases run in-process under this environment; do not count earlier file-only runner summaries as full case execution.
 
-## Blocked / not passed
+## Former execution blocker (historical; now resolved)
 
 Automatic execution-approval review repeatedly timed out before socket-enabled test commands could start, including the permitted retries. The reviewer did not state the actions were unsafe. Localhost/Miniflare/Chromium require those execution permissions here; no security or policy workaround was attempted.
 
-Consequently **the full D1-backed application suite, the two retirement Miniflare cases, and actual Chromium 1440×900 / 390×844 / 320×720 retirement/navigation/cache tests have NOT passed in this phase**. Runnable tests/muse-retirement-browser.py covers active SW, deliberately stale cached fixture ignored, no old setup controls, offline no fallback, refresh/Back, all-page selected navigation and no overflow, but remains unexecuted. Physical iPhone retirement acceptance also remains pending. No screenshots of an unexecuted browser test are fabricated. Previous generator/auth/browser checks are historical, not retirement acceptance.
+At 36e7704 the full D1/browser checks were pending, not passed. This continuation ran those exact required classes after execution approval: full 49-case suite, retirement Miniflare cases, actual responsive browser suite, authentication/startup regressions and local Worker dry run all passed. No test was dropped or replaced to produce the completion claim. The earlier fixture typing failure was corrected before this continuation; no production-code regression/failure was observed. Historical partial test summaries above are superseded by Current verification.
 
-An initial strict-types failure was fixed. No regression is observed in the completed tests; browser/D1 regressions are not ruled out. Do not seek main merge/deployment acceptance until blocked tests run successfully or owner explicitly reviews the remaining risk.
 
 ## Cleanup/evidence status retained
 
@@ -41,4 +54,4 @@ An initial strict-types failure was fixed. No regression is observed in the comp
 
 ## Next step and release gate
 
-Push this implementation/documentation checkpoint, report blockers, then run npm run check and python tests/muse-retirement-browser.py plus existing owner-auth/navigation regressions once permitted local execution is available. Inspect no config/migration/dependency diff and verify a local Worker dry run as appropriate. Preserve this branch and update its exact test evidence/commit. Request owner approval before merging the fully reviewed commit into main; no automatic deployment, manual Wrangler upload or migration is authorized now. Do not begin Phase 5.6.1B.
+Push the evidence/documentation checkpoint to feature/retire-muse-credential-generator and present its exact commit for owner review. All required local checks are now passed. Request approval before merging into main or triggering automatic deployment; do not manually deploy or apply migrations. After an approved release, verify live owner-only 410, cache/unauthorized behavior, preserved auth/bindings, absent verifier and physical iPhone acceptance. No Phase 5.6.1B.

@@ -1,0 +1,80 @@
+[
+  {
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "ownerStatus": 410,
+    "anonymousStatus": 401,
+    "unsupportedMethodStatus": 405,
+    "connectivityUnauthorizedStatus": 401,
+    "cacheControl": "private, no-store, max-age=0",
+    "cdnCacheControl": "no-store",
+    "activeServiceWorker": true,
+    "staleCachedSetupIgnored": true,
+    "offlineSetupNotServed": true,
+    "refreshAndBack": true,
+    "navigation": [
+      "Today",
+      "Health",
+      "Planner",
+      "Projects",
+      "Money",
+      "Settings"
+    ],
+    "horizontalOverflow": false,
+    "browser": "Chromium, simulated mobile, not physical Safari"
+  },
+  {
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "ownerStatus": 410,
+    "anonymousStatus": 401,
+    "unsupportedMethodStatus": 405,
+    "connectivityUnauthorizedStatus": 401,
+    "cacheControl": "private, no-store, max-age=0",
+    "cdnCacheControl": "no-store",
+    "activeServiceWorker": true,
+    "staleCachedSetupIgnored": true,
+    "offlineSetupNotServed": true,
+    "refreshAndBack": true,
+    "navigation": [
+      "Today",
+      "Health",
+      "Planner",
+      "Projects",
+      "Money",
+      "Settings"
+    ],
+    "horizontalOverflow": false,
+    "browser": "Chromium, simulated mobile, not physical Safari"
+  },
+  {
+    "viewport": {
+      "width": 320,
+      "height": 720
+    },
+    "ownerStatus": 410,
+    "anonymousStatus": 401,
+    "unsupportedMethodStatus": 405,
+    "connectivityUnauthorizedStatus": 401,
+    "cacheControl": "private, no-store, max-age=0",
+    "cdnCacheControl": "no-store",
+    "activeServiceWorker": true,
+    "staleCachedSetupIgnored": true,
+    "offlineSetupNotServed": true,
+    "refreshAndBack": true,
+    "navigation": [
+      "Today",
+      "Health",
+      "Planner",
+      "Projects",
+      "Money",
+      "Settings"
+    ],
+    "horizontalOverflow": false,
+    "browser": "Chromium, simulated mobile, not physical Safari"
+  }
+]
