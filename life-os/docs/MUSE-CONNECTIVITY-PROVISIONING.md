@@ -1,5 +1,8 @@
 # Muse connectivity credential — proposed provisioning procedure
 
+**Retirement update:** The completed temporary proof is revoked/cleaned up. Retirement is implemented on feature/retire-muse-credential-generator but is NOT merged/deployed; see MUSE-GENERATOR-RETIREMENT-REVIEW.md for passed checks and blocked browser/D1 verification. Prior generation/setup instructions are historical and must not be executed without new approval.
+
+
 **iPhone update:** Muse-side setup is owner-confirmed. The reviewed mobile alternative and exact HTTP contract are in [MUSE-CONNECTIVITY-IPHONE-PROCEDURE.md](MUSE-CONNECTIVITY-IPHONE-PROCEDURE.md). The Windows procedure below remains an alternative; a laptop is not intrinsically required. No mobile helper exists yet, and no credential may be generated until it is reviewed, deployed and the owner is ready.
 
 **Owner approval received for this 60-minute procedure. Physical device readiness is pending.** The owner is currently on iPhone; do not generate anything until the documented secure laptop handoff is ready. No production Muse credential has been created or provisioned. See MUSE-CONNECTIVITY-DEVICE-READINESS.md.

@@ -1,5 +1,8 @@
 # Temporary Muse generator retirement — proposal awaiting owner approval
 
+**Retirement update:** The completed temporary proof is revoked/cleaned up. Retirement is implemented on feature/retire-muse-credential-generator but is NOT merged/deployed; see MUSE-GENERATOR-RETIREMENT-REVIEW.md for passed checks and blocked browser/D1 verification. Prior generation/setup instructions are historical and must not be executed without new approval.
+
+
 ## Current final acceptance evidence
 
 The owner confirms normal Today access on the physical iPhone, removal of the temporary personal-life-os Muse Vault credential, disabled connectivity-test connector, cleared generator memory/clipboard, and removal of only the mistaken build MUSE_CONNECTIVITY_CONFIG without rebuild or redeployment. These device/Vault/build UI outcomes are owner-confirmed, not independently accessed through hidden administration APIs.

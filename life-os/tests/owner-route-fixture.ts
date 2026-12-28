@@ -3,7 +3,7 @@ import { Miniflare } from "miniflare";
 import { readFileSync, readdirSync } from "node:fs";
 import { createHash } from "node:crypto";
 import type { Env } from "../src/hosted.ts";
-export async function generatorFixture() {
+export async function ownerRouteFixture() {
   const mf = new Miniflare({
     modules: true,
     script: "export default {fetch(){return new Response(null)}}",

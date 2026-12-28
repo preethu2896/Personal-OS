@@ -238,3 +238,17 @@ Exact remaining step: receive those owner-only cleanup/access outcomes. No gener
 - [ ] Owner approval of retirement plan; implementation/exact-commit release approval and deployment remain separate future steps.
 
 Exact next step: owner reviews generator retirement plan. Credential cleanup is complete at the stated independent/owner-confirmed evidence levels; generator remains installed deliberately. No code changes, main push, production deployment, migrations, new permissions or unrelated integrations.
+
+
+## Generator retirement — implementation/local review checkpoint
+
+- [x] Owner approves local implementation only; create feature/retire-muse-credential-generator with clean tree and preserved proof documentation; latest fetched main 3080ed8.
+- [x] Remove generator module/UI, replace with existing-owner-only no-store 410 setup_retired; retain SW exclusion and connectivity endpoint. No auth/database/design/dependency/integration changes.
+- [x] Strict app/viewer types, 32 in-process regression/boundary tests, one SW exclusion test, five deployment guards and local native bundle pass.
+- [x] Fresh read-only production verifier absence and correct existing DB binding confirmed; active version unchanged. Build-secret cleanup remains explicitly owner-confirmed.
+- [ ] Full D1-backed suite and two Miniflare route cases: execution-approval review timed out before start, including retries.
+- [ ] Chromium 1440/390/320 retirement/cache/navigation tests and physical device acceptance: not executed/passed; runnable harness prepared.
+- [x] Record early-revocation timing UNCONFIRMED; no broader integration/Phase 5.6.1B begun.
+- [ ] Complete blocked tests, owner exact-commit merge/deployment approval and automatic production verification. No merge or deploy now.
+
+Authoritative review: docs/MUSE-GENERATOR-RETIREMENT-REVIEW.md. Exact next step: resolve socket-enabled local test execution and run pending suite/browser checks before requesting release approval. Checkpoint is reviewable implementation, not a fully verified release.

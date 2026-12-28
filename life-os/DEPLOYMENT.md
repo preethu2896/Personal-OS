@@ -99,3 +99,8 @@ feature/muse-mobile-credential-generator is approved for local implementation/te
 ## Mobile generator approved release
 
 Owner approved exact 3080ed8 for main and automatic deployment; build 18853ef2-6bb5-4de0-91ed-d5db1b259e75 succeeded and active version 0b00a091-edde-4c50-891e-b881d9c85ecd is verified. See docs/VERIFIED-MUSE-MOBILE-GENERATOR-RELEASE.md. The earlier feature-only approval boundary is superseded for that exact release only. No verifier or actual production credential exists; owner physical acceptance/readiness is the next gate. Keep this documentation receipt on its checkpoint branch to avoid changing approved main solely for bookkeeping. No migration or manual redeploy.
+
+
+## Generator retirement — local-only implementation
+
+Owner approves implementation/local tests only on feature/retire-muse-credential-generator. The generator module is removed locally and its URL is an owner-only non-cacheable 410 JSON tombstone. Service-worker exclusion and restricted connectivity endpoint remain. See docs/MUSE-GENERATOR-RETIREMENT-REVIEW.md: in-process/types/bundle/guards pass, but full D1 and responsive browser checks are blocked by execution-approval timeouts and must not be claimed passed. No main merge, deployment, secret change, migration or Phase 5.6.1B is authorized. Runtime verifier is confirmed absent; build-secret cleanup is owner-confirmed.

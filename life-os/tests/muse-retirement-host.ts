@@ -2,8 +2,8 @@
 import { createServer } from "node:http";
 import { readFileSync } from "node:fs";
 import worker from "../src/hosted.ts";
-import { generatorFixture } from "./muse-generator-fixture.ts";
-const fixture = await generatorFixture();
+import { ownerRouteFixture } from "./owner-route-fixture.ts";
+const fixture = await ownerRouteFixture();
 fixture.env.ASSETS = {
   fetch: async (req: Request) => {
     const p = new URL(req.url).pathname;

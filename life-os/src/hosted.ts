@@ -1,4 +1,3 @@
-import { generatorPath, generatorResponse } from "./muse-generator.ts";
 import {
   connectivityPath,
   connectivityRequest,
@@ -550,14 +549,30 @@ export async function handle(req: Request, env: Env, ctx: ExecutionContext) {
     return connectivityRequest(req, env.DB, env.MUSE_CONNECTIVITY_CONFIG);
   if (hasConnectivityCredential(req)) return connectivityForbidden();
   try {
-    if (url.pathname === generatorPath) {
-      if (url.protocol !== "https:")
-        return json({ error: "https_required" }, 426);
-      if (req.method !== "GET" || url.search)
-        return json({ error: "invalid_request" }, 400);
-      if (!(await signedIn(req, env.DB)))
-        return json({ error: "owner_required" }, 401);
-      return generatorResponse();
+    // Guarded tombstone: never serve the shell or retired credential setup code.
+    if (url.pathname === "/settings/muse-credential-generator") {
+      const retired = (error: string, status: number) =>
+        Response.json(
+          { error },
+          {
+            status,
+            headers: {
+              "Cache-Control": "private, no-store, max-age=0",
+              "CDN-Cache-Control": "no-store",
+              "Referrer-Policy": "no-referrer",
+              "X-Content-Type-Options": "nosniff",
+              "X-Frame-Options": "DENY",
+              "Content-Security-Policy":
+                "default-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'; object-src 'none'",
+              ...(status === 405 ? { Allow: "GET" } : {}),
+            },
+          },
+        );
+      if (url.protocol !== "https:") return retired("https_required", 426);
+      if (!(await signedIn(req, env.DB))) return retired("owner_required", 401);
+      if (url.search) return retired("invalid_request", 400);
+      if (req.method !== "GET") return retired("method_not_allowed", 405);
+      return retired("setup_retired", 410);
     }
     if (url.pathname === "/api/muse/nutrition")
       return nutritionRequest(req, env.DB);
