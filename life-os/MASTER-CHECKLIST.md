@@ -345,3 +345,10 @@ Current receipt: docs/VERIFIED-MUSE-PERMANENT-AUTHORIZATION-RELEASE.md. Phase 5.
 - [ ] Owner Muse exercise of live discovery and three reads, then an intended write, replay and device confirmation. Apple Health remains gated.
 
 - [x] Production b9c9388 automatic build succeeded. Worker ebb56940-0907-43bd-84b2-45f9a6100a66 at 100%, module matched dry run, DB binding preserved, anonymous status/capabilities/operations all 401. No migration or owner key change.
+
+## Permanent Muse acceptance and Apple Health qualification
+
+- [x] Phase 5.6.1B accepted with limits. Confirmed discovery, three production reads, one intended water write and receipt, owner-reported replay with unchanged aggregate and physical iPhone Today and Health agreement. No private amounts or request identifiers published.
+- [ ] Physical laptop deferred. Actual Muse task/note writes unverified.
+- [x] Isolated cumulative step replacement, strict source/day checks, missing and stale projection, permission denial and responsive pending state.
+- [ ] Muse account source qualification, background delivery evidence, dedicated consent, migration review if required, hosted ingestion and physical reconciliation.

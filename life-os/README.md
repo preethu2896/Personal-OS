@@ -106,3 +106,5 @@ Use [the owner handoff](docs/MUSE-PERMANENT-OWNER-SETUP.md) for an existing cred
 Settings uses the Health water editor and existing queue. Time zone remains fixed to Asia/Kolkata. Last sync reflects the most recent successful hosted sync in this session. Recheck via the existing retry/conflict path. Other provider sync is unavailable. Do not start Apple Health before owner acceptance of Settings and permanent Muse connectivity.
 
 Chromium checks use isolated databases. Run python tests/muse-permanent-browser.py, python tests/keys.py and python tests/sync.py sequentially. Full-page comparison images in docs/review/settings use an isolated connection with only water grants. The after images move the fixed mobile rail to the end for full-page capture. Viewport images preserve its real position.
+
+Phase 5.6.1B accepted with limitations in MASTER-CHECKLIST.md. Phase 5.6.2 is in qualification only. See docs/APPLE-HEALTH-IMPLEMENTATION-PLAN.md. Today and Health continue to use manual records. No automatic step source is active.

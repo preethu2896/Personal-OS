@@ -52,6 +52,7 @@ export const page = z.strictObject({
     .transform(Number),
 });
 export const stepReading = z.strictObject({
+  source: z.literal("apple-health-merged-day"),
   day: date,
   zone: z.string().min(1).max(80),
   total: z.int().nonnegative(),

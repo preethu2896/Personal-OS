@@ -1,6 +1,6 @@
 # Next consolidated milestone — Muse-first Apple Health synchronization
 
-**Plan only; owner scope approval required before implementation.** After approval, use the standing end-to-end implement/test/fix/push/merge/automatic-release/hosted-verification workflow, with execution approvals and the reserved high-risk gates preserved.
+**Approved for qualification and safe groundwork.** Production ingestion remains gated on actual Muse capability, scoped consent and migration review.
 
 ## Objective and scope
 
@@ -47,3 +47,11 @@ First complete Phase 5.6.1B's single Settings→Muse Vault setup if not done. Af
 Reuse existing Workers/D1 Free and existing Muse subscription/connection. Incremental ₹0 remains a target within measured quotas, not a guarantee. Verify whether actual Muse automation is included in the owner's plan; do not purchase a subscription or native distribution service. If a different supported mechanism is needed, explain its cost/security/installation trade-offs for a consequential owner decision first.
 
 **Next decision:** approve or revise this consolidated steps scope and measured freshness target. No Apple Health synchronization has been implemented by preparing this plan.
+
+## Phase 5.6.2 qualification handover
+
+[Muse design](https://muse.ai/blog/how-we-designed-muse) describes schedules and events. It does not establish unattended Health access. [HealthKit privacy](https://developer.apple.com/documentation/healthkit/protecting-user-privacy) limits protected reads while locked. A scheduled agent might see a previously uploaded snapshot. Measure source freshness separately from job completion. Free cadence and quotas are unverified. [Shortcuts automation](https://support.apple.com/guide/shortcuts/enable-or-disable-a-personal-automation-apd602971e63/ios) is a fallback to test, not an established locked-device or source-dedup solution. Do not copy a persistent Muse secret into a shortcut.
+
+Internal test contract only: source apple-health-merged-day, day YYYY-MM-DD, zone Asia/Kolkata, nonnegative integer total, measuredAt offset ISO snapshot instant on that day. One trusted merged stream only. Newer measurements replace cumulative totals even when lower. Keep manual rows separate. Missing is null. Thirty minutes is a provisional freshness threshold. A source string cannot prove provenance. Before exposing any route verify real merged semantics, resolve historical corrections after midnight, bind an owner-selected source and implement distinct server-side consent and atomic receipt/change publication. Do not infer consent from existing grants. Sleep, weight, activity and dietary records need separate validation and permissions.
+
+Qualify today/yesterday against Health, locked and unlocked scheduled runs, indoor steps, offline catch-up, low power and midnight. Capture only timing/field availability and comparison outcomes. Keep provider data off GitHub.

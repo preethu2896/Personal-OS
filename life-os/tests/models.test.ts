@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { fresh } from "../local/store.ts";
-import { importMail, importSteps } from "../local/sync.ts";
+import { importMail, importSteps as ingest } from "../local/sync.ts";
 import { stepsForDay } from "../src/display.ts";
 test("fresh schema has no private financial values, unknowns stay empty", () => {
   const db = fresh();
@@ -47,7 +47,26 @@ test("missing vs zero, corrections, offline, midnight and out-of-order steps", (
     zone = "Asia/Kolkata",
     measuredAt = "2026-01-01T10:00:00Z";
   const received = Date.parse("2026-01-01T12:00:00Z");
-  const sample = { day, zone, total: 80, measuredAt };
+  const sample = {
+    source: "apple-health-merged-day",
+    day,
+    zone,
+    total: 80,
+    measuredAt,
+  };
+  const importSteps = (db: ReturnType<typeof fresh>, r: unknown, n: number) =>
+    ingest(db, r, n, "apple.steps.ingest");
+  assert.throws(() => ingest(db, sample, received, null));
+  for (const change of [
+    { source: "watch" },
+    { total: null },
+    { zone: "UTC" },
+    { measuredAt: "2026-01-01T18:30:00Z" },
+  ])
+    assert.throws(() =>
+      importSteps(db, { ...sample, ...change }, received + 86400000),
+    );
+  assert.throws(() => importSteps(db, sample, received - 86400000));
   assert.equal(stepsForDay(day).value, "Unavailable");
   db.prepare("INSERT INTO steps VALUES(?,?,'manual',10,1,NULL)").run(day, zone);
   assert.equal(importSteps(db, sample, received), 1);
@@ -69,6 +88,18 @@ test("missing vs zero, corrections, offline, midnight and out-of-order steps", (
     lastSync: received + 2,
     stale: true,
   });
+  assert.equal(
+    db.prepare("SELECT total FROM steps WHERE source='manual'").get()?.total,
+    10,
+  );
+  assert.equal(
+    importSteps(
+      db,
+      { ...sample, day: "2026-01-02", measuredAt: "2026-01-01T18:30:00Z" },
+      received + 86400000,
+    ),
+    1,
+  );
   assert.equal(stepsForDay("2026-01-02", latest).value, "Unavailable");
   assert.throws(() => importSteps(db, { ...sample, total: -1 }, received));
 });
@@ -160,4 +191,14 @@ test("ledger after verification isolates test mode, owner, currency and partial 
       .map((r) => ({ ...r })),
     [{ project: "zipora", currency: "INR", net_minor: 50 }],
   );
+});
+import { stepStatus } from "../src/display.ts";
+test("step freshness uses source time and failed attempts do not advance sync", () => {
+  const day = "2026-12-28",
+    row = { day, total: 0, measured_ms: 1, synced_ms: 200 };
+  assert.equal(stepStatus(day, undefined, 201, "pending").status, "pending");
+  assert.equal(stepStatus(day, row, 201, "available").status, "connected");
+  assert.equal(stepStatus(day, row, 1900000, "available").status, "stale");
+  assert.equal(stepStatus(day, row, 300, "error").lastSync, 200);
+  assert.equal(stepStatus("2026-12-29", row, 300, "available").total, null);
 });

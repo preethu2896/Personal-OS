@@ -1,5 +1,5 @@
 // Cache only versioned local shell assets, never API calls or personal entries.
-const cacheName = "life-today-shell-22";
+const cacheName = "life-today-shell-23";
 const assets = [
   "./",
   "./local.css",

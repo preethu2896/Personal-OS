@@ -5,11 +5,20 @@ export function importSteps(
   db: DatabaseSync,
   input: unknown,
   received: number,
+  consent: "apple.steps.ingest" | null,
 ) {
+  // Local qualification only. A future Worker must derive consent and
+  // aggregate provenance from trusted server state, never request fields.
+  if (consent !== "apple.steps.ingest") throw Error("not authorized");
   const r = stepReading.parse(input);
   const time = Date.parse(r.measuredAt);
   if (time > received) throw Error("future measurement");
-  new Intl.DateTimeFormat("en", { timeZone: r.zone });
+  if (
+    !Number.isSafeInteger(received) ||
+    r.zone !== "Asia/Kolkata" ||
+    new Date(time + 330 * 60000).toISOString().slice(0, 10) !== r.day
+  )
+    throw Error("invalid step interval");
   return db
     .prepare(
       `INSERT INTO steps VALUES(?,?,'apple',?,?,?)

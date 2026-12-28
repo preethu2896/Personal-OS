@@ -26,3 +26,29 @@ export const initialState = {
   calendar: "Not connected",
   dodo: "Not connected",
 } as const;
+
+// Internal qualification projection. No provider permission or route is enabled.
+export function stepStatus(
+  day: string,
+  reading:
+    | { day: string; total: number; measured_ms: number; synced_ms: number }
+    | undefined,
+  now: number,
+  state: "pending" | "error" | "available",
+) {
+  const current = reading?.day === day ? reading : undefined;
+  const status =
+    state !== "available"
+      ? state
+      : !current
+        ? "unavailable"
+        : now - current.measured_ms > 30 * 60000
+          ? "stale"
+          : "connected";
+  return {
+    status,
+    lastSync: reading?.synced_ms ?? null,
+    total: current?.total ?? null,
+    source: current ? "Apple Health" : null,
+  };
+}

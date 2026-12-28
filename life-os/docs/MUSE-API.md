@@ -44,3 +44,7 @@ Each line is one complete body. Never submit these examples to production.
 JSON errors have an error string. 400 invalid_request or invalid_record, 401 unauthorized, 403 permission_denied or authorization_changed, 404 not_found, 405 method_not_allowed, 409 idempotency_conflict or revision_conflict, 413 request_too_large, 415 json_required, 426 https_required, 429 rate_limited, 503 unavailable. Shared service rejections may return operation_rejected with their HTTP status. Respect 60 authenticated calls per minute and additional IP throttling. Back off on 429 or transient errors. Stop on denial. On revision conflict read the latest authorized version and reconcile with the owner. Never blindly rewrite. Edge errors can be non-JSON.
 
 For one intended write, wait for the owner to request an actual drink or note. Check the day first. Save the exact payload for the retry in volatile memory, submit once, retry unchanged and check the same ID once in a fresh read and on both devices. If the list is capped, verify in the UI. No cleanup writes, dummy records or forced credential changes.
+
+## Health boundary
+
+No Apple Health import contract is advertised. Neither steps nor apple-health is authorized. Water write cannot carry a health record. See APPLE-HEALTH-IMPLEMENTATION-PLAN.md for local qualification only.

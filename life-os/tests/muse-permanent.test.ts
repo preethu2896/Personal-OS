@@ -531,3 +531,27 @@ test("Muse discovers only granted schemas and reads daily water independently of
     await f.dispose();
   }
 });
+test("permanent Muse cannot import Apple steps through current grants", async () => {
+  const f = await fixture();
+  try {
+    const key = await f.enroll();
+    await f.change("permissions", {
+      grants: [{ resource: "water", action: "write" }],
+    });
+    for (const resource of ["steps", "apple-health", "water"]) {
+      assert.equal(
+        (
+          await f.api(key, "/api/muse/v1/operations", {
+            requestId: crypto.randomUUID(),
+            resource,
+            action: "write",
+            record: { kind: "health", entry: { type: "steps", total: 10 } },
+          })
+        ).status,
+        400,
+      );
+    }
+  } finally {
+    await f.dispose();
+  }
+});

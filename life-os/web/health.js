@@ -108,6 +108,7 @@ export function healthState(records) {
     nutrition,
     target: get("health-target")?.entry.ml ?? 2500,
     steps: daily("steps")[0]?.total,
+    stepStatus: daily("steps")[0]?.total == null ? "Apple Health pending" : "Manual · Sync pending",
     sleep: slept(daily("sleep")),
     workouts: daily("workout"),
     paused: trainingState(records).paused,
@@ -128,7 +129,7 @@ export function updateToday(records) {
   update(
     2,
     h.steps?.toLocaleString("en-IN") ?? "Unavailable",
-    h.steps == null ? "Sync pending" : "Manual · Sync pending",
+    h.stepStatus,
   );
   const n=h.nutrition,cal=n.totals.cal,protein=n.totals.protein;
   cells[3].querySelector('.value').innerHTML=(cal.value==null?'—':(cal.missing?'≥ ':'')+cal.value)+' <small>kcal</small> &nbsp; '+(protein.value==null?'—':(protein.missing?'≥ ':'')+protein.value)+' <small>g protein</small>';
@@ -434,7 +435,7 @@ export function createHealth(api, root, icons) {
         "footprints",
         "Steps",
         steps?.toLocaleString("en-IN") ?? "Unavailable",
-        empty(steps == null ? "Sync pending" : "Manual · Sync pending"),
+        empty(h.stepStatus),
         4,
       ) +
       "</div></div>" +
