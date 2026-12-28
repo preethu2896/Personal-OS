@@ -176,3 +176,16 @@ Exact next step: owner reviews the pushed feature checkpoint and approves (or re
 - [ ] Explicit readiness before real one-hour generation/verifier/Vault transfer, genuine Muse request and revocation proof.
 
 Exact next step: owner tests the live helper using disposable, unprovisioned credentials only and reports safe behavior. Do not provision the secret or signal Muse readiness yet. Documentation checkpoint only; no extra main merge/deployment.
+
+
+## Live Muse connectivity — server-correlated proof
+
+- [x] Owner reports actual Muse/iPhone HTTP 200 connected, connectivity.check only.
+- [x] Read-only server audit matches d4773f63-1346-4097-967d-4dec85a8486b exactly at 2026-12-28T05:10:28.908Z; one connectivity/check row, status 200; diagnostic SELECT writes zero.
+- [x] Active runtime-secret revision 1ba7fb01-2af4-42fc-ba79-be2745cf6b32 at 100%; approved 3080ed8 code exact; existing auth/config/bindings unchanged apart from verifier/deployment metadata. No personal table access.
+- [x] Prepare exact real-network revocation, mistaken build-secret removal and temporary generator cleanup plan in docs/MUSE-LIVE-CONNECTIVITY-VERIFICATION.md. None executed.
+- [ ] Owner approval before runtime deletion/config deployment, Vault/build cleanup or other changes.
+- [ ] Live early revocation and retained-token actual 401 (not simulated/expired/edge 403), then Vault/build-secret/clipboard cleanup.
+- [ ] Same-UUID replay, separately approved live denied-data check where required, post-cleanup owner access, approved temporary generator retirement.
+
+Exact next step: owner approval for coordinated revocation and named temporary setup cleanup. No broader permissions or provider integrations; full milestone remains open until cleanup evidence is recorded.
