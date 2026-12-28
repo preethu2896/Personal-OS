@@ -161,3 +161,18 @@ No code, credentials, runtime settings, database records or migrations changed i
 - [ ] Physical iPhone Safari, Cloudflare form and real Muse request/revocation proof; no production credential provisioned.
 
 Exact next step: owner reviews the pushed feature checkpoint and approves (or requests revisions to) merge/automatic deployment. No production/migration/integration action occurs under the implementation-only authorization.
+
+
+## Mobile credential generator — approved production release
+
+- [x] Owner approves exact 3080ed8; latest main 0cf4714 compatible; clean fast-forward/push of exact approved commit.
+- [x] Re-run 50 application/security tests, five deployment guards, viewer types and 1440/390/320 browser fixtures.
+- [x] Automatic Cloudflare build 18853ef2-6bb5-4de0-91ed-d5db1b259e75 succeeds; active version 0b00a091-edde-4c50-891e-b881d9c85ecd at 100%; exact approved bundle/HTML match.
+- [x] Production owner-only route, anonymous 401, actual CSP/no-store, matching service-worker exclusion, owner navigation shell/refresh/Back at all widths. Temporary verification browser revoked; personal APIs blocked and existing devices untouched.
+- [x] Complete runtime settings/bindings unchanged, verifier absent, exact eleven migration names unchanged; no personal table access or schema changes.
+- [x] Missing/invalid connectivity requests rejected; no broader grants enabled.
+- [x] Document simple disposable physical test, future Cloudflare Secret configuration and removal/rollback in docs/VERIFIED-MUSE-MOBILE-GENERATOR-RELEASE.md.
+- [ ] Owner physical iPhone Safari disposable/unprovisioned test and result.
+- [ ] Explicit readiness before real one-hour generation/verifier/Vault transfer, genuine Muse request and revocation proof.
+
+Exact next step: owner tests the live helper using disposable, unprovisioned credentials only and reports safe behavior. Do not provision the secret or signal Muse readiness yet. Documentation checkpoint only; no extra main merge/deployment.

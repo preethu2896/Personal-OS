@@ -1,5 +1,9 @@
 # Secure mobile credential generator — local review
 
+## Deployment update
+
+Owner subsequently approved exact 3080ed8, now automatically deployed and verified. The implementation-only status below is historical. Current evidence, live URL and pending physical acceptance are in [VERIFIED-MUSE-MOBILE-GENERATOR-RELEASE.md](VERIFIED-MUSE-MOBILE-GENERATOR-RELEASE.md). No production credential was generated or provisioned.
+
 ## Status and boundaries
 
 Implemented and locally tested on feature/muse-mobile-credential-generator, based on provisioning checkpoint ac7c3d6. Latest fetched main is still 0cf4714. This branch includes previous feasibility/release/provisioning documentation; no history was overwritten. Owner has not approved main merge, deployment or production generation. No Cloudflare account/API or personal records were accessed, no secret configured, no migrations/dependencies/services added. Test credentials exist only in disposable local fixtures.

@@ -94,3 +94,8 @@ Exact main 0cf4714 was owner-approved and automatically deployed; see docs/VERIF
 ## Secure mobile generator — feature review only
 
 feature/muse-mobile-credential-generator is approved for local implementation/testing only, not main merge or deployment. See docs/MUSE-MOBILE-GENERATOR-REVIEW.md. No secret or migration is part of this branch; main-only CI, exact binding generation and migration fingerprint remain unchanged. The temporary owner-only route must be separately approved and automatically deployed before owner provisioning. Do not execute the generator against production, configure MUSE_CONNECTIVITY_CONFIG, or use a manual Wrangler deployment. Secret setup and generator removal require controlled verification of code/bindings, not whole-app rollback.
+
+
+## Mobile generator approved release
+
+Owner approved exact 3080ed8 for main and automatic deployment; build 18853ef2-6bb5-4de0-91ed-d5db1b259e75 succeeded and active version 0b00a091-edde-4c50-891e-b881d9c85ecd is verified. See docs/VERIFIED-MUSE-MOBILE-GENERATOR-RELEASE.md. The earlier feature-only approval boundary is superseded for that exact release only. No verifier or actual production credential exists; owner physical acceptance/readiness is the next gate. Keep this documentation receipt on its checkpoint branch to avoid changing approved main solely for bookkeeping. No migration or manual redeploy.
