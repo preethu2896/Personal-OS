@@ -226,3 +226,15 @@ Evidence and exact instructions: docs/MUSE-CONNECTIVITY-REVOCATION.md. No furthe
 - [ ] Owner/Muse confirms Life OS Vault credential removal, generator clipboard cleanup and normal physical Today access.
 
 Exact remaining step: receive those owner-only cleanup/access outcomes. No generator retirement or integration work is authorized. See docs/MUSE-CONNECTIVITY-REVOCATION.md for the authoritative evidence distinctions.
+
+
+## Restricted connectivity proof — final cleanup acceptance
+
+- [x] Owner confirms physical iPhone Today access, Muse Vault test credential removal, disabled test connector, and cleared generator memory/clipboard.
+- [x] Build-secret removal remains owner-confirmed; runtime-secret absence, exact 3080ed8 code, unchanged active 103bb0da-cf91-414c-b738-6202872fe02b, runtime bindings/settings and eleven migration names independently reverified read-only.
+- [x] Actual Muse success/server audit correlation and actual retained-token 401 evidence retained; no broader data integration claimed.
+- [x] Early-revocation-before-expiry remains explicitly UNCONFIRMED as an accepted evidence limitation, not an outstanding request for another credential.
+- [x] Prepare docs/MUSE-GENERATOR-RETIREMENT-PLAN.md with owner-only no-store 410 tombstone, code removal, retained SW exclusion, regression/security/deployment tests and approval-gated automatic release.
+- [ ] Owner approval of retirement plan; implementation/exact-commit release approval and deployment remain separate future steps.
+
+Exact next step: owner reviews generator retirement plan. Credential cleanup is complete at the stated independent/owner-confirmed evidence levels; generator remains installed deliberately. No code changes, main push, production deployment, migrations, new permissions or unrelated integrations.

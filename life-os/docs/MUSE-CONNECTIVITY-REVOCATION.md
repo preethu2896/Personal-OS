@@ -53,3 +53,12 @@ The owner confirms the original credential expiry time is unavailable and explic
 Final read-only runtime check still shows 103bb0da-cf91-414c-b738-6202872fe02b at 100%, deployment 84319956-423c-4633-8942-4b840d0360ea, absent verifier and the same existing D1 binding. Active Worker code still exactly matches approved 3080ed8. No production operation was performed in this follow-up. Existing owner-access checks from the preceding execution remain valid evidence; no redundant personal-record inspection or new browser session was introduced.
 
 Remaining owner-only actions: remove the personal-life-os Secure Vault credential/disable only that test connector, clear generator memory/clipboard and close its tab, then confirm ordinary Today access in the trusted iPhone browser/PWA. No Vault API/access exists in this workspace; completion requires owner/Muse confirmation. The owner was sent these already-approved steps without another permission request. Generator retirement remains separately approval-gated. No broader integration is started.
+
+
+## Final owner cleanup acceptance
+
+Owner confirms Life OS Today opens normally on the physical iPhone, the temporary Muse Vault credential is removed, its test connector is disabled, and generator memory/clipboard are cleared. Together with earlier owner-confirmed build-secret removal and independently verified runtime-secret absence, temporary credential/setup cleanup is accepted. These confirmations supersede earlier pending owner actions.
+
+Final read-only check: same active 103bb0da-cf91-414c-b738-6202872fe02b at 100%, exact approved 3080ed8 code, unchanged post-revocation runtime configuration/bindings and eleven migration names. No new production change or personal-record operation. Early-revocation timing remains explicitly unconfirmed because original expiry is unavailable; no replacement proof credential will be created merely to resolve it.
+
+The remaining generator code is deliberately NOT retired. A proposed removal/tombstone/test/release plan is in MUSE-GENERATOR-RETIREMENT-PLAN.md for separate owner approval. No live source integration or broader permission is enabled.
