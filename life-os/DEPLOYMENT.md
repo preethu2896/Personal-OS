@@ -122,3 +122,8 @@ Owner approval of a milestone now includes implementation, related regression fi
 ## Current retirement production receipt
 
 Standing authorization released 1ffbae9 automatically: build 0e9620ce-a13e-4943-af4b-b20b19d2fbc9 succeeded; active f5538601-37e4-462b-9332-d902641edd90 at 100%. Hosted retirement/auth/cache/navigation/connectivity and preserved bindings/eleven migrations verified; rollback point 103bb0da-cf91-414c-b738-6202872fe02b recorded. See docs/VERIFIED-MUSE-GENERATOR-RETIREMENT-RELEASE.md. No manual deploy/migration or runtime credential creation. Release receipt/next plan is checkpointed without an unnecessary documentation-only build; include that history in the next approved milestone.
+
+
+## Persistent Muse authorization release
+
+Standing-authorized 0fc1526 released automatically (build 54153af2-b488-4d95-a23b-024f25022309, active c0764115-fcc4-4abd-819e-e89f618b2d76). Exact deployed code/assets and preserved bindings/eleven migrations verified; no migration or new runtime secret. Rollback point f5538601-37e4-462b-9332-d902641edd90 recorded. Live test credentials were revoked; actual owner provisioning is Settings/Vault only, not Cloudflare build/runtime secrets. Receipt: docs/VERIFIED-MUSE-PERMANENT-AUTHORIZATION-RELEASE.md. Never recreate the temporary generator/verifier or enable unavailable provider permissions.

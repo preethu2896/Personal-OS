@@ -315,3 +315,16 @@ Current work: docs/PHASE-5.6.1B-PERMANENT-AUTHORIZATION-REVIEW.md. No live provi
 - [x] Group exact one-time owner Vault setup/connector/API contracts in docs/MUSE-PERMANENT-OWNER-SETUP.md.
 - [ ] Merge/deploy via existing automatic pipeline and verify actual production auth/settings/assets/bindings/schema and fail-closed service endpoints.
 - [ ] Owner creates one persistent credential/enters Vault and verifies actual Muse connection/real intended shared records; no provider sync claim.
+
+
+## Phase 5.6.1B — deployed and hosted-verified
+
+- [x] Permanent verifier-only scoped authorization and integrated Settings implemented; 53-case suite, focused authorization cases, guards/types/browser regressions pass.
+- [x] Main 0fc1526 / automatic build 54153af2-b488-4d95-a23b-024f25022309 success; active c0764115-fcc4-4abd-819e-e89f618b2d76 at 100%, exact module/asset hashes verified.
+- [x] Hosted positive safe status, ungranted/owner-route denials, explicit grants, rotation, disable/enable and revoke; browser-only verification keys revoked, no grants/client disabled, no personal-record operations.
+- [x] Existing auth/navigation/retired route/cache/SW, bindings and eleven migrations preserved; no dependency/migration/infrastructure/paid changes.
+- [x] One grouped secure owner handoff documented in docs/MUSE-PERMANENT-OWNER-SETUP.md; next consolidated Apple Health plan prepared only.
+- [ ] Owner creates the actual persistent credential/enters Muse Vault, enables desired grants and verifies actual Muse connection/real intended record/device sync.
+- [ ] Owner approves APPLE-HEALTH-IMPLEMENTATION-PLAN.md before source-sync implementation.
+
+Current receipt: docs/VERIFIED-MUSE-PERMANENT-AUTHORIZATION-RELEASE.md. Phase 5.6.1A early-revocation timing remains UNCONFIRMED. All provider synchronization and unimplemented operations remain disabled.

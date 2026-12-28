@@ -93,3 +93,8 @@ Known issues/evidence limits: early-revocation-before-expiry remains UNCONFIRMED
 Phase 5.6.1A retirement is production-verified at 1ffbae9; see docs/VERIFIED-MUSE-GENERATOR-RETIREMENT-RELEASE.md. The owner-only old setup URL returns no-store 410; probe verifier remains absent. The live Muse transport proof and credential cleanup are complete at their recorded independent/owner-confirmed evidence levels; early-revocation timing remains unconfirmed.
 
 The consolidated next scope is docs/PHASE-5.6.1B-PERMANENT-AUTHORIZATION-PLAN.md. It proposes one persistent/revocable Vault credential with granular Settings grants and shared backend services; it does not implement provider sync or enable permissions. Owner plan approval is required before Phase 5.6.1B, then standing end-to-end authorization applies.
+
+
+## Persistent Muse authorization release
+
+Phase 5.6.1B is deployed at 0fc1526; hosted authorization/permission/rotation/revocation and preserved application behavior are verified. Settings owns the real credential/grants/status/activity UI. Only water/tasks/notes are implemented; other capabilities and all provider synchronization remain disabled. No schema/dependency changes. See docs/VERIFIED-MUSE-PERMANENT-AUTHORIZATION-RELEASE.md and the grouped owner setup docs/MUSE-PERMANENT-OWNER-SETUP.md. The owner still needs one secure Vault enrollment and actual Muse/device proof. Next scope proposal: docs/APPLE-HEALTH-IMPLEMENTATION-PLAN.md; not implemented.

@@ -1,0 +1,36 @@
+{
+  "permanentAuthorization": {
+    "passed": true,
+    "stages": [
+      "authenticated_status_200",
+      "ungranted_read_403",
+      "owner_route_403",
+      "explicit_grants",
+      "rotation_old_401_new_200",
+      "disable_enable",
+      "persistent_key_revoked_401"
+    ],
+    "noPersonalRecords": true,
+    "rawReturned": false,
+    "revoked": true,
+    "realMuse": false
+  },
+  "ownerRetiredStatus": 410,
+  "anonymousStatus": 401,
+  "methodStatus": 405,
+  "connectivityUnauthorized": 401,
+  "cacheControl": "private, no-store, max-age=0",
+  "cdnCacheControl": "no-store",
+  "csp": "default-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'; object-src 'none'",
+  "activeServiceWorker": true,
+  "staleCacheIgnored": true,
+  "offlineStaleNotReturned": true,
+  "refreshBack": true,
+  "navigationWidths": [
+    1440,
+    390,
+    320
+  ],
+  "personalAPIsBlocked": true,
+  "physicalSafari": false
+}
