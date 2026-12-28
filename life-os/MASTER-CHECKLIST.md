@@ -280,3 +280,17 @@ Exact next step: owner reviews the fully locally verified feature checkpoint and
 - [x] Preserve free-first Worker/D1/URL, auth/records/designs/offline behavior, execution approvals, Windows scope and excluded iPhone widgets.
 - [ ] Finish Phase 5.6.1A automatic retirement release/hosted verification; reuse valid f04da1f local evidence.
 - [ ] Prepare consolidated Phase 5.6.1B authorization plan; no implementation until scope approval.
+
+
+## Phase 5.6.1A — completed hosted retirement and standing workflow
+
+- [x] Standing approved-scope end-to-end authorization in AGENTS.md/current equivalent docs; obsolete routine merge/deploy gates superseded.
+- [x] Reuse complete f04da1f local evidence; main compatible, documentation-only workflow addition, push/merge release 1ffbae9 under standing authority.
+- [x] Automatic build 0e9620ce-a13e-4943-af4b-b20b19d2fbc9 success; active f5538601-37e4-462b-9332-d902641edd90 at 100%; exact deployed artifact verified.
+- [x] Hosted owner-only 410, anonymous 401, method 405, no-store/CSP, actual SW stale-cache/offline exclusion, refresh/Back and six-page responsive navigation; unauthorized connectivity remains 401. Temporary verification browser revoked, personal APIs blocked.
+- [x] Verifier absent, existing runtime/D1/ASSETS bindings preserved, all eleven migration names unchanged; no personal-record operation, migration, new dependency, infrastructure or credential.
+- [x] Temporary Vault/build-secret/clipboard cleanup and normal physical Today access remain owner-confirmed. Early-revocation timing explicitly UNCONFIRMED; no fabricated physical retirement test.
+- [x] Consolidated Phase 5.6.1B permanent authorization proposal prepared, including lifecycle/scope/Settings/shared services/provider readiness/costs/acceptance.
+- [ ] Owner approves Phase 5.6.1B plan before new implementation.
+
+Current receipt: docs/VERIFIED-MUSE-GENERATOR-RETIREMENT-RELEASE.md. Next: approve/revise docs/PHASE-5.6.1B-PERMANENT-AUTHORIZATION-PLAN.md. No repeated routine approvals after that scope decision.

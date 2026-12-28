@@ -107,3 +107,8 @@ Exact next action: approve or request changes to the feature branch. After appro
 ## Subsequent approved release
 
 Owner approved merging exact 0cf4714, and automatic Cloudflare build 2fb217df-cf8d-48dc-a4fa-3572c939ed47 succeeded. Active version ed08eea7-6895-4fac-b649-464884fb5372 receives 100% traffic and exactly matches the approved local Worker artifact. Live denial/owner-access checks and unchanged data/bindings/permissions were verified. See VERIFIED-MUSE-CONNECTIVITY-RELEASE.md for the release receipt and MUSE-CONNECTIVITY-PROVISIONING.md for the precise proposed future setup. Production credential and real Muse success remain pending separate owner approval; the historical handoff above is superseded only for the now-verified deployment stage.
+
+
+## Final lifecycle status
+
+Phase 5.6.1A hosted retirement is complete: exact live success/audit, subsequent runtime removal and two real retained-token 401s, owner-confirmed Vault/build/clipboard cleanup, and automatic retirement release 1ffbae9. See VERIFIED-MUSE-GENERATOR-RETIREMENT-RELEASE.md. Early-revocation timing remains explicitly unconfirmed, not retroactively cleared. Historical pending stages above are superseded only by their actual later evidence. No broader data permission/provider integration follows. Standing authorization governs routine releases; Phase 5.6.1B needs only its scope/plan approval before end-to-end execution.

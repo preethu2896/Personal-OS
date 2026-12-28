@@ -117,3 +117,8 @@ The prior local execution blocker is resolved. On feature/retire-muse-credential
 ## Current standing release authority (supersedes historical routine gates)
 
 Owner approval of a milestone now includes implementation, related regression fixes, tests, commits/pushes, merging verified work into main, existing automatic Cloudflare deployment, hosted verification and documentation. Do not ask again for routine merge/deploy approval. Reuse valid test evidence; CI still runs its required guards. Keep failing/incomplete code off main and preserve a verified rollback version. New scope/high-risk operations follow ../AGENTS.md. Never bypass execution approvals, change infrastructure/visibility/security outside scope, apply destructive migrations, expand integration permissions or purchase services without explicit approval. Migrations stay controlled separately, never per Git push. Phase 5.6.1B requires plan approval before implementation; after approval the same end-to-end standing workflow applies.
+
+
+## Current retirement production receipt
+
+Standing authorization released 1ffbae9 automatically: build 0e9620ce-a13e-4943-af4b-b20b19d2fbc9 succeeded; active f5538601-37e4-462b-9332-d902641edd90 at 100%. Hosted retirement/auth/cache/navigation/connectivity and preserved bindings/eleven migrations verified; rollback point 103bb0da-cf91-414c-b738-6202872fe02b recorded. See docs/VERIFIED-MUSE-GENERATOR-RETIREMENT-RELEASE.md. No manual deploy/migration or runtime credential creation. Release receipt/next plan is checkpointed without an unnecessary documentation-only build; include that history in the next approved milestone.

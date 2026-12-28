@@ -1,4 +1,4 @@
-# Generator retirement — local verification complete; not deployed
+# Generator retirement — local and hosted verification complete
 
 > **Current workflow:** [Standing owner authorization](../../AGENTS.md) supersedes historical separate routine merge/deployment gates. New scope, permission expansion and the explicitly reserved high-risk actions still require approval. Historical receipts below retain their original timing/evidence.
 
@@ -58,3 +58,8 @@ At 36e7704 the full D1/browser checks were pending, not passed. This continuatio
 ## Next step and release gate
 
 Push the evidence/documentation checkpoint to feature/retire-muse-credential-generator and present its exact commit for owner review. All required local checks are now passed. Request approval before merging into main or triggering automatic deployment; do not manually deploy or apply migrations. After an approved release, verify live owner-only 410, cache/unauthorized behavior, preserved auth/bindings, absent verifier and physical iPhone acceptance. No Phase 5.6.1B.
+
+
+## Production status superseding local release gate
+
+Under the new standing owner authorization this verified implementation and documentation-only workflow update were merged/deployed at 1ffbae9. Hosted receipt: VERIFIED-MUSE-GENERATOR-RETIREMENT-RELEASE.md. All requested hosted checks passed; physical post-release Safari retirement is not newly claimed. No repeated merge approval is required for already-approved scope.

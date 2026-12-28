@@ -86,3 +86,10 @@ Product requirements live in ../Today/Requirements.md; progress in MASTER-CHECKL
 Current handover: locally verified generator retirement f04da1f is authorized for automatic release; reuse its 49-case D1 suite, five guards, types, browser/auth/sync evidence unless code or integration conflicts invalidate them. Hosted outcome belongs in the release receipt. The temporary proof's verifier is absent; Vault/build-secret cleanup and physical normal Today access were owner-confirmed.
 
 Known issues/evidence limits: early-revocation-before-expiry remains UNCONFIRMED (original expiry unavailable); no new test key is needed to resolve it. Physical retirement acceptance follows deployment. Permanent Muse authorization/provider sync are not enabled. Real-device 3D performance/anatomical validation and other launch requirements listed above remain open. No full-launch claim follows from connectivity proof.
+
+
+## Current release and integration next step
+
+Phase 5.6.1A retirement is production-verified at 1ffbae9; see docs/VERIFIED-MUSE-GENERATOR-RETIREMENT-RELEASE.md. The owner-only old setup URL returns no-store 410; probe verifier remains absent. The live Muse transport proof and credential cleanup are complete at their recorded independent/owner-confirmed evidence levels; early-revocation timing remains unconfirmed.
+
+The consolidated next scope is docs/PHASE-5.6.1B-PERMANENT-AUTHORIZATION-PLAN.md. It proposes one persistent/revocable Vault credential with granular Settings grants and shared backend services; it does not implement provider sync or enable permissions. Owner plan approval is required before Phase 5.6.1B, then standing end-to-end authorization applies.

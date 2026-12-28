@@ -174,3 +174,8 @@ Record pass/fail per provider and type. Approve a direct alternative only where 
 20. [Dodo signed webhooks](https://docs.dodopayments.com/developer-resources/webhooks); [Dodo pricing](https://dodopayments.com/pricing).
 
 Meta Help Center responses resolved to public titles but did not expose readable detailed connector bodies in this research path. No connector-field claim relies on those pages. No unofficial endpoints, authenticated session inspection, scraping of personal records, purchases or account actions were used.
+
+
+## Current integration handover
+
+The restricted real Muse connectivity proof, temporary credential cleanup and hosted generator retirement are now evidenced in VERIFIED-MUSE-GENERATOR-RETIREMENT-RELEASE.md. Earlier uncertainty about raw HTTP/Vault compatibility is resolved for the tested request; provider data fields/background automation are not resolved by that fact. Consolidated permanent-authorization next scope is PHASE-5.6.1B-PERMANENT-AUTHORIZATION-PLAN.md, awaiting owner plan approval. All provider-specific limitations/cost/scope gates in this feasibility record remain unless later actual evidence supersedes them.
