@@ -3,7 +3,12 @@ import type {
   D1Database,
   D1PreparedStatement,
 } from "@cloudflare/workers-types";
-import { sync, sharedRecordSchema, sharedMuseRead } from "./hosted.ts";
+import {
+  museRecords,
+  sync,
+  sharedRecordSchema,
+  sharedMuseRead,
+} from "./hosted.ts";
 import { ConnectivityAttemptLimit } from "./muse-connectivity.ts";
 const client = "muse-permanent",
   protocol = "life-os-assistant/1";
@@ -410,6 +415,36 @@ const operation = z.discriminatedUnion("action", [
     record: z.unknown(),
   }),
 ]);
+// Derive discovery from the same strict validation schemas as the write path.
+function contracts(grants: Record<string, unknown>[]) {
+  return resources.flatMap((r) =>
+    operation.options.flatMap((schema) => {
+      const a = schema.shape.action.value;
+      if (!grants.some((g) => g.resource === r && g.action === a)) return [];
+      const fields =
+        a === "read"
+          ? operation.options[0].extend({ resource: z.literal(r) })
+          : operation.options[1].extend({
+              resource: z.literal(r),
+              record:
+                r === "water"
+                  ? museRecords.water.omit({ deleted: true })
+                  : museRecords[r],
+            });
+      return [
+        {
+          resource: r,
+          action: a,
+          requestSchema: z.toJSONSchema(fields, { io: "input" }),
+          rules:
+            a === "read"
+              ? "Filter by record day, limit 1–50. Water includes totalMl and targetMl."
+              : "Full record. New UUID and revision 1 for creates. Preserve ID and created, increment revision for task/note edits. Water is append-only. Text must be nonblank. No deletes.",
+        },
+      ];
+    }),
+  );
+}
 // A transaction-local NOT NULL assertion uses the existing empty precondition facility.
 // Failure rolls back all shared record writes, receipts and audit in that transaction.
 function atomicGuard(
@@ -465,6 +500,7 @@ export async function permanentMuse(req: Request, db: D1Database) {
     .bind(client, Date.now() - 60000)
     .first<number>("n");
   if ((count ?? 0) >= 60) return reply({ error: "rate_limited" }, 429);
+  const discover = url.pathname === "/api/muse/v1/capabilities";
   const status = ["/api/muse/v1/status", "/api/muse/v1/capabilities"].includes(
     url.pathname,
   );
@@ -479,7 +515,14 @@ export async function permanentMuse(req: Request, db: D1Database) {
           .prepare(
             "INSERT INTO training_assistant_audit(client,resource,action,status,at_ms,request_id) VALUES(?,?,?,?,?,?)",
           )
-          .bind(client, "status", "read", 200, Date.now(), id),
+          .bind(
+            client,
+            discover ? "capabilities" : "status",
+            "read",
+            200,
+            Date.now(),
+            id,
+          ),
         db
           .prepare("DELETE FROM training_precondition WHERE request_id=?")
           .bind("museguard:" + id),
@@ -492,6 +535,19 @@ export async function permanentMuse(req: Request, db: D1Database) {
       status: "connected",
       protocol,
       grants: s.grants,
+      ...(discover
+        ? {
+            operations: {
+              path: "/api/muse/v1/operations",
+              method: "POST",
+              contentType: "application/json",
+              timeZone: "Asia/Kolkata",
+              createdUnit: "unix_ms",
+              retry: "Reuse requestId with identical payload only",
+              contracts: contracts(s.grants),
+            },
+          }
+        : {}),
       capabilities: museManifest.map((m) => ({
         ...m,
         enabled:
@@ -525,6 +581,15 @@ export async function permanentMuse(req: Request, db: D1Database) {
       .prepare("DELETE FROM training_precondition WHERE request_id=?")
       .bind("museguard:" + id);
   if (x.action === "read") {
+    const water =
+      x.resource === "water"
+        ? await db
+            .prepare(
+              "SELECT (SELECT water_target_ml FROM owner WHERE id=1) targetMl, sum(w.ml) totalMl FROM today_version v JOIN water w ON w.id=v.id WHERE v.kind='water' AND v.day=? AND v.deleted=0",
+            )
+            .bind(x.day)
+            .first()
+        : null;
     const result = await sharedMuseRead(db, x.resource, x.day, x.limit);
     try {
       await db.batch([
@@ -539,7 +604,7 @@ export async function permanentMuse(req: Request, db: D1Database) {
     } catch {
       return reply({ error: "authorization_changed" }, 403);
     }
-    return reply({ requestId: id, items: result });
+    return reply({ requestId: id, items: result, ...water });
   }
   let record: z.infer<typeof sharedRecordSchema>;
   try {

@@ -75,6 +75,30 @@ const text = (n: number) =>
     .string()
     .max(n)
     .refine((s) => !!s.trim());
+export const museRecords = {
+  tasks: z.strictObject({
+    ...common,
+    kind: z.literal("task"),
+    title: text(150),
+    urgent: z.boolean(),
+    completed: z.boolean(),
+    due: z.iso.date().optional(),
+    project,
+  }),
+  notes: z.strictObject({
+    ...common,
+    kind: z.literal("note"),
+    type: z.enum(["Thoughts & ideas", "Daily reflection"]),
+    body: text(4000),
+    project,
+  }),
+  water: z.strictObject({
+    ...common,
+    kind: z.literal("water"),
+    ml: z.int().min(1).max(5000),
+    deleted: z.literal(true).optional(),
+  }),
+};
 const record = z.discriminatedUnion("kind", [
   trainingRecord,
   health,
@@ -96,28 +120,9 @@ const record = z.discriminatedUnion("kind", [
         x.remaining <= x.duration * 60000 &&
         (x.phase === "running" ? x.end > 0 && x.remaining === 0 : x.end === 0),
     ),
-  z.strictObject({
-    ...common,
-    kind: z.literal("task"),
-    title: text(150),
-    urgent: z.boolean(),
-    completed: z.boolean(),
-    due: z.iso.date().optional(),
-    project,
-  }),
-  z.strictObject({
-    ...common,
-    kind: z.literal("note"),
-    type: z.enum(["Thoughts & ideas", "Daily reflection"]),
-    body: text(4000),
-    project,
-  }),
-  z.strictObject({
-    ...common,
-    kind: z.literal("water"),
-    ml: z.int().min(1).max(5000),
-    deleted: z.literal(true).optional(),
-  }),
+  museRecords.tasks,
+  museRecords.notes,
+  museRecords.water,
   z
     .strictObject({
       ...common,
@@ -329,7 +334,11 @@ export async function sharedMuseRead(
       .bind(kind, day, limit)
       .all<{ id: string }>()
   ).results.map((x) => x.id);
-  return ids.length ? (await read(db, 0, ids)).items : [];
+  return ids.length
+    ? (await read(db, 0, ids)).items.filter(
+        (x) => x.kind === kind && x.day === day && !x.deleted,
+      )
+    : [];
 }
 export async function sync(
   req: Request,

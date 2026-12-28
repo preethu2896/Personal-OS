@@ -337,3 +337,9 @@ Current receipt: docs/VERIFIED-MUSE-PERMANENT-AUTHORIZATION-RELEASE.md. Phase 5.
 - [x] Chromium 1440/390/320 with disposable D1, interrupted enrollment retry, clipboard denial, rotation, revocation, offline status, navigation and before/after screenshots. Typecheck, 53 application tests and five deployment guards passed.
 - [x] Automatic build and active Worker verified for afbc5d8 (DEPLOYMENT.md). Hosted Settings navigation, saved grants, refresh, cancel, mobile layout, unauthorized rejection and cache checks passed. Isolated verification browsers revoked.
 - [ ] Physical iPhone Safari/PWA review, secure Vault handoff if necessary, authenticated Muse status/capabilities and one intended write with device sync. No Apple Health work until Settings and permanent Muse acceptance.
+
+## Permanent Muse contract
+
+- [x] Owner confirmed live status and capabilities. Two authenticated successes corroborated. Legacy audit grouped both as status. Future calls have distinct resource labels.
+- [x] Grant-specific discovery, day water total and current goal, task and note contracts, retry rules and controlled verification in docs/MUSE-API.md. 54 local cases and five deployment guards passed.
+- [ ] Owner Muse exercise of live discovery and three reads, then an intended write, replay and device confirmation. Apple Health remains gated.

@@ -446,3 +446,88 @@ test("persistent Muse rate guard is atomic and owner/settings rejects unknown fi
     await f.dispose();
   }
 });
+test("Muse discovers only granted schemas and reads daily water independently of limit", async () => {
+  const f = await fixture();
+  try {
+    const key = await f.enroll(),
+      path = "/api/muse/v1/capabilities",
+      ops = "/api/muse/v1/operations",
+      day = "2026-12-28";
+    assert.equal((await f.api(undefined, path)).status, 401);
+    assert.deepEqual((await f.api(key, path)).body.operations.contracts, []);
+    const grants = ["water", "tasks", "notes"].flatMap((resource) =>
+      ["read", "write"].map((action) => ({ resource, action })),
+    );
+    await f.change("permissions", { grants });
+    const c = (await f.api(key, path)).body.operations.contracts;
+    assert.equal(c.length, 6);
+    assert.equal(
+      c[1].requestSchema.properties.record.properties.ml.maximum,
+      5000,
+    );
+    assert.equal(
+      c[1].requestSchema.properties.record.properties.deleted,
+      undefined,
+    );
+    assert.equal((await f.owner()).body.activity[0].resource, "capabilities");
+    const read = (resource: string) =>
+      f.api(key, ops, {
+        resource,
+        requestId: crypto.randomUUID(),
+        action: "read",
+        day,
+        limit: 1,
+      });
+    assert.equal((await read("water")).body.totalMl, null);
+    for (const [resource, data] of [
+      ["water", { kind: "water", ml: 250 }],
+      ["water", { kind: "water", ml: 150 }],
+      [
+        "tasks",
+        {
+          kind: "task",
+          project: "",
+          urgent: false,
+          completed: false,
+          title: "Fixture",
+        },
+      ],
+      [
+        "notes",
+        {
+          kind: "note",
+          project: "",
+          body: "Fixture",
+          type: "Daily reflection",
+        },
+      ],
+    ] as const) {
+      const record = {
+        ...data,
+        id: crypto.randomUUID(),
+        created: 1,
+        day,
+        revision: 1,
+      };
+      const write = () =>
+        f.api(key, ops, {
+          resource,
+          requestId: crypto.randomUUID(),
+          action: "write",
+          record,
+        });
+      assert.equal((await write()).status, 201);
+      if (resource !== "water") {
+        record.revision++;
+        assert.equal((await write()).status, 201);
+        assert.deepEqual((await read(resource)).body.items, [record]);
+      }
+    }
+    const w = (await read("water")).body;
+    assert.equal(w.totalMl, 400);
+    assert.equal(w.targetMl, 2500);
+    assert.equal(w.items.length, 1);
+  } finally {
+    await f.dispose();
+  }
+});

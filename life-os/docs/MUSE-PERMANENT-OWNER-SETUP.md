@@ -28,11 +28,11 @@ Allowlist only GET /api/muse/v1/status, GET /api/muse/v1/capabilities and POST /
 
 POST body has **no extra fields**. URI version and status protocol life-os-assistant/1 identify the contract; do not add a protocol field to these strict operation bodies. Request IDs and record IDs are UUIDs. Limits: 24,576 UTF-8 request bytes, 60 authenticated calls/minute, read limit 1–50. Respect HTTP 429/Retry-After. Reuse the same requestId and unchanged body for network retries; never reuse an ID with edited input.
 
-Read: {requestId,resource,action:"read",day,limit}. Resource is water, tasks or notes; day is YYYY-MM-DD, limit defaults to 20. Result is {requestId,items} with canonical shared records.
+Read: {requestId,resource,action:"read",day,limit}. Resource is water, tasks or notes; day is YYYY-MM-DD, limit defaults to 20. Result includes requestId and items. See [full contract](MUSE-API.md) for water totals, discovery and examples.
 
 Write: {requestId,resource,action:"write",record}. Use canonical frontend record fields, not estimated/calculated substitutes:
 
-- Water record: id UUID, kind water, created epoch ms, day, revision (1 new; existing revision+1 on edit), ml integer 1–5000.
+- Water record: id UUID, kind water, created epoch ms, day, revision 1 (append only), ml integer 1–5000.
 - Task: id, kind task, created, day, revision, title 1–150 characters, urgent/completed booleans, project (empty or Korvio/Zipora/SubmitFarm/CareerRadar/InkLayer/Jobs), optional ISO due date.
 - Note: id, kind note, created, day, revision, body 1–4000 characters, type Thoughts & ideas or Daily reflection, project as above.
 
