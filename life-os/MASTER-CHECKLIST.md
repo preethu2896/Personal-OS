@@ -132,3 +132,18 @@ Release: main 0cf471453b64512e4a6d50ae24aa1c0ab007de48. Evidence: docs/VERIFIED-
 - [ ] Generate one temporary credential only when secure handoff is ready; configure verifier/vault, correlate real Muse request, deny data access, revoke and prove denial.
 
 Exact next step: owner says “My trusted Windows laptop is available.” Approval is already recorded; no key has been generated and no 60-minute timer has started. Evidence/manual steps: docs/MUSE-CONNECTIVITY-DEVICE-READINESS.md. Positive owner login and real Muse/revocation tests are not newly claimed by this checkpoint.
+
+
+## iPhone-only provisioning investigation — updated readiness
+
+This supersedes the laptop-only next step above. Muse-side iPhone connector/Vault flow is owner-confirmed; real Life OS connectivity is not yet verified.
+
+- [x] Inspect latest fetched main and current credential/request implementation; preserve all application and deployment files.
+- [x] Verify documented Web Crypto randomness/hash and Safari secure-context/user-gesture clipboard requirements.
+- [x] Verify Cloudflare dashboard Secret add/delete controls; activation is a configuration deployment that requires code/binding comparison.
+- [x] Document exact request, headers, response, local-generation isolation, clipboard and 60-minute/revocation safeguards in docs/MUSE-CONNECTIVITY-IPHONE-PROCEDURE.md.
+- [ ] Review/authorize the first-party isolated helper implementation; it does not exist in production.
+- [ ] Test non-secret fixtures, no-network/no-storage behavior and owner iPhone clipboard/dashboard readiness before generation.
+- [ ] Coordinate owner readiness, generate locally, provision verifier only, Vault handoff, actual Muse proof, personal-route rejection and revocation; none performed.
+
+No code, credentials, runtime settings, database records or migrations changed in this documentation checkpoint. No expiry timer started. Exact next step: review the isolated helper proposal; authorize its preparation/testing before any approved deployment or real generation.

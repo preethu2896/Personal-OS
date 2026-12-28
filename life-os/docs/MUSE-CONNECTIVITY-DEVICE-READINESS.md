@@ -2,7 +2,11 @@
 
 28 December 2026. Owner approved the documented **60-minute, connectivity-only** generation/verifier/vault/test/revocation procedure. Approval is recorded; it is not being requested again for that unchanged procedure.
 
-## Current result
+## Updated iPhone investigation
+
+The owner has now confirmed Muse-side setup works entirely on iPhone. The Windows requirement below is historical, not an enduring platform restriction. See [MUSE-CONNECTIVITY-IPHONE-PROCEDURE.md](MUSE-CONNECTIVITY-IPHONE-PROCEDURE.md): Web Crypto/Safari primitives and Cloudflare dashboard secret controls are documented; a reviewed isolated helper is not implemented or deployed. No credential has been generated, and mobile physical verification remains pending. The previous blanket prohibition on browser generation is superseded only for the proposed reviewed first-party, memory-only helper, not public generators, console pastes or unreviewed code.
+
+## Current result (previous checkpoint)
 
 **Provisioning has not started.** The owner is on iPhone; the reviewed memory/clipboard-only generator uses Windows PowerShell/.NET on a trusted physical laptop. No production credential was generated, persisted, sent, provisioned or revoked. The 60-minute lifetime has not begun.
 
