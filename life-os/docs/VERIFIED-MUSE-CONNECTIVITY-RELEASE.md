@@ -1,5 +1,8 @@
 # Verified restricted connectivity release
 
+> **Current workflow:** [Standing owner authorization](../../AGENTS.md) supersedes historical separate routine merge/deployment gates. New scope, permission expansion and the explicitly reserved high-risk actions still require approval. Historical receipts below retain their original timing/evidence.
+
+
 ## Approved release
 
 - Owner approved the exact feature commit `0cf471453b64512e4a6d50ae24aa1c0ab007de48` for main/automatic Cloudflare deployment, explicitly excluding production Muse credential creation/provisioning.

@@ -1,5 +1,8 @@
 # Verified mobile generator release — physical acceptance pending
 
+> **Current workflow:** [Standing owner authorization](../../AGENTS.md) supersedes historical separate routine merge/deployment gates. New scope, permission expansion and the explicitly reserved high-risk actions still require approval. Historical receipts below retain their original timing/evidence.
+
+
 Verified 28 December 2026. The owner approved exact feature commit **3080ed8211b6b3d11997aed6d4bba867bedbe6df** for main and automatic deployment. Latest fetched main was 0cf4714, a direct ancestor; the working tree was clean. Main was fast-forwarded to the approved commit and the GitHub push verified. No conflict resolution, manual deployment, migration, secret provisioning or workflow alteration occurred.
 
 ## Production evidence

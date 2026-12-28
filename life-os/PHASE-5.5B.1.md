@@ -1,5 +1,8 @@
 # Phase 5.5B.1 continuity and release gate
 
+> **Current workflow:** [Standing owner authorization](../AGENTS.md) supersedes historical separate routine merge/deployment gates. New scope, permission expansion and the explicitly reserved high-risk actions still require approval. Historical receipts below retain their original timing/evidence.
+
+
 Development branch: `feature/training-retrospective-3d`, based on `e3ae0cd`.
 
 Dots' changes add DEPLOYMENT.md, guarded production-config generation, migration fingerprint approval, deterministic Training rebuild/checks and a manual setup helper. GitHub's check `Workers Builds: life-os-today` reports success for that baseline. Main is production; feature branches are for checkpoints only. The guarded deploy command rejects non-main checkouts. Actual dashboard settings are documented by Dots; this phase has not changed them.

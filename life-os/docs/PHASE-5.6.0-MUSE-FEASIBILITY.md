@@ -1,5 +1,8 @@
 # Phase 5.6.0 — Muse-first integration feasibility
 
+> **Current workflow:** [Standing owner authorization](../../AGENTS.md) supersedes historical separate routine merge/deployment gates. New scope, permission expansion and the explicitly reserved high-risk actions still require approval. Historical receipts below retain their original timing/evidence.
+
+
 Reviewed 27 December 2026. **Investigation only; no integration is activated.**
 
 ## Decision

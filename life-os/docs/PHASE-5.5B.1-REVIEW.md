@@ -1,5 +1,8 @@
 # Phase 5.5B.1 review receipt
 
+> **Current workflow:** [Standing owner authorization](../../AGENTS.md) supersedes historical separate routine merge/deployment gates. New scope, permission expansion and the explicitly reserved high-risk actions still require approval. Historical receipts below retain their original timing/evidence.
+
+
 Reviewed implementation commit: `43ea726f7fc5e76167b0fe2f462868fbd3adad50`.
 Development branch: `feature/training-retrospective-3d`.
 Production main remains `e3ae0cd`; this is not a production release.

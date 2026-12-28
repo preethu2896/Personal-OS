@@ -1,5 +1,8 @@
 # Generator retirement — local verification complete; not deployed
 
+> **Current workflow:** [Standing owner authorization](../../AGENTS.md) supersedes historical separate routine merge/deployment gates. New scope, permission expansion and the explicitly reserved high-risk actions still require approval. Historical receipts below retain their original timing/evidence.
+
+
 ## Current verification — former execution blocker resolved
 
 The owner provisionally accepted implementation 36e7704 and authorized explicit execution approval requests for the remaining verification. Approval succeeded in this continuation. **Complete strict application check and 49/49 application/integration cases passed against disposable local D1**, with zero failed/cancelled/skipped tests. **Five deployment guards**, strict exercise-viewer types and the existing local-only Worker dry run passed. No production-code correction was required; the source implementation is unchanged from 36e7704.

@@ -1,6 +1,6 @@
 # Personal Life OS · Permanent product requirements addendum
 
-This record extends the master brief. All prior requirements and approval gates remain in effect. Windows desktop widgets are in scope for the first desktop release. Future macOS support is a portability constraint.
+This record extends the master brief. Product requirements remain in effect. Routine development/merge/deployment gates are superseded by the standing owner authorization in ../AGENTS.md; new scope and reserved high-risk actions still require approval. Windows desktop widgets are in scope for the first desktop release. Future macOS support is a portability constraint.
 
 ## Approval record and roadmap
 
@@ -56,3 +56,8 @@ All widget preferences live in Settings → Desktop widgets. Include independent
 - Send only the daily total, day, time zone and freshness metadata through the approved authenticated sync path. Replace totals idempotently, account for corrections and reject out-of-order updates. Keep manual fallback separate. Never add it to Apple Health totals. Do not send location, raw samples or routes.
 - Show the last successfully synced timestamp, including date and zone, only after a successful transfer. Mark cached results stale when offline. Keep the prior timestamp after failures. Never carry yesterday’s count forward. Missing, unreadable or inaccessible totals show Unavailable. Display zero only for a recorded zero. Show Never synced before the first successful sync.
 - Release checks include real-device indoor walking, background delay, offline recovery, permission changes, overlapping sources, genuine zero, day rollover and time zone changes. Live sync remains pending iOS and architecture approval.
+
+
+## Permanent engineering workflow update
+
+Approved implementation milestones include related testing/fixes, GitHub checkpoints, verified main merge, existing automatic deployment, hosted verification and documentation. No repeated routine approvals. Keep failing work off main, preserve data/auth/infrastructure/designs and distinguish local/hosted/physical evidence. Free-first and the reserved actions in [AGENTS.md](../AGENTS.md) remain binding. A new integration milestone still needs its scope/plan approved before work starts.

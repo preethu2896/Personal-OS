@@ -1,5 +1,8 @@
 # Life OS production deployment and continuity
 
+> **Current workflow:** [Standing owner authorization](../AGENTS.md) supersedes historical separate routine merge/deployment gates. New scope, permission expansion and the explicitly reserved high-risk actions still require approval. Historical receipts below retain their original timing/evidence.
+
+
 This is an owner-operated Cloudflare Workers Builds setup for the existing application. Source is public; live records, credentials, private bindings and account access are not. A Git checkpoint is not a database backup. Do not create a replacement Worker or database.
 
 ## First configure and verify (builds disabled)
@@ -109,3 +112,8 @@ Owner approves implementation/local tests only on feature/retire-muse-credential
 ## Retirement verification continuation — execution unblocked
 
 The prior local execution blocker is resolved. On feature/retire-muse-credential-generator, full strict application check passed 49/49 cases with disposable D1; actual 1440/390/320 browser tests, existing trusted-browser/sync/startup regressions, five in-process deployment guards, viewer types and local-only Worker dry run passed. No production source change beyond provisionally accepted 36e7704 was necessary. See docs/MUSE-GENERATOR-RETIREMENT-REVIEW.md and docs/review/muse-retirement/browser-evidence.json. This is readiness evidence only: exact-commit owner approval remains required before main merge/automatic deployment. No migrations or manual deploy; Phase 5.6.1B remains excluded.
+
+
+## Current standing release authority (supersedes historical routine gates)
+
+Owner approval of a milestone now includes implementation, related regression fixes, tests, commits/pushes, merging verified work into main, existing automatic Cloudflare deployment, hosted verification and documentation. Do not ask again for routine merge/deploy approval. Reuse valid test evidence; CI still runs its required guards. Keep failing/incomplete code off main and preserve a verified rollback version. New scope/high-risk operations follow ../AGENTS.md. Never bypass execution approvals, change infrastructure/visibility/security outside scope, apply destructive migrations, expand integration permissions or purchase services without explicit approval. Migrations stay controlled separately, never per Git push. Phase 5.6.1B requires plan approval before implementation; after approval the same end-to-end standing workflow applies.

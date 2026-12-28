@@ -1,5 +1,8 @@
 # Life OS application
 
+> **Current workflow:** [Standing owner authorization](../AGENTS.md) supersedes historical separate routine merge/deployment gates. New scope, permission expansion and the explicitly reserved high-risk actions still require approval. Historical receipts below retain their original timing/evidence.
+
+
 The private application uses a Cloudflare Worker, one D1 database and static assets in `web/`. `src/hosted.ts` handles owner authorization, input validation, idempotent writes and cursor reads. All primary pages share the same records.
 
 ## Local checks
@@ -53,7 +56,7 @@ Health → Training now uses shared D1 records, offline set logging, routines, s
 
 ## Phase 5.5B.1 review branch
 
-Retrospective logging is primary; live tracking is optional. The separate, licensed 3D exercise viewer is lazy-loaded and does not replace Body anatomy. See MASTER-CHECKLIST.md, PHASE-5.5B.1.md and docs/EXERCISE-INTEGRATION.md. The development branch must be approved before merging main, which automatically deploys. Follow DEPLOYMENT.md; do not use manual Wrangler deployment or automatic migrations.
+Retrospective logging is primary; live tracking is optional. The separate, licensed 3D exercise viewer is lazy-loaded and does not replace Body anatomy. See MASTER-CHECKLIST.md, PHASE-5.5B.1.md and docs/EXERCISE-INTEGRATION.md. Approved scope authorizes merging successfully verified development work into main, which automatically deploys; follow ../AGENTS.md. Follow DEPLOYMENT.md; do not use manual Wrangler deployment or automatic migrations.
 
 Additional local verification:
 
@@ -71,4 +74,15 @@ Run browser suites sequentially. They start or use port 4567 with disposable dat
 
 ## Restricted Muse connectivity proof (Phase 5.6.1A)
 
-The feature branch adds only `POST /api/muse/connectivity`, disabled until a separately approved verifier secret is provisioned. Its reserved Bearer credential family is denied on all personal/owner/Training/Nutrition routes. It uses existing non-personal audit metadata, not personal records or new schema. See [setup/security/acceptance receipt](docs/PHASE-5.6.1A-MUSE-CONNECTIVITY.md). Local verification is not a real Muse connection; main merge, automatic release and production credential setup remain separate gates.
+The feature branch adds only `POST /api/muse/connectivity`, disabled until a separately approved verifier secret is provisioned. Its reserved Bearer credential family is denied on all personal/owner/Training/Nutrition routes. It uses existing non-personal audit metadata, not personal records or new schema. See [setup/security/acceptance receipt](docs/PHASE-5.6.1A-MUSE-CONNECTIVITY.md). Local verification is not a real Muse connection; routine main merge/automatic release follow standing owner authorization; any new credential/permission scheme must stay within an approved integration plan.
+
+
+## Permanent workflow, architecture and handover
+
+[Standing owner authorization](../AGENTS.md) is authoritative over historical per-merge gates. The architecture remains one Worker, one D1, shared records/services, owner authentication and existing automatic deployment. Approved scope can be implemented/tested/pushed/merged/deployed/verified end-to-end without repeated routine approvals. Paid/new infrastructure, destructive/high-risk data changes, unapproved security/design changes and permission expansion remain explicit owner decisions.
+
+Product requirements live in ../Today/Requirements.md; progress in MASTER-CHECKLIST.md; handover/rollback in DEPLOYMENT.md and linked current receipts; integration architecture in docs/PHASE-5.6.0-MUSE-FEASIBILITY.md and successor plans. These are the existing equivalents of PROJECT_REQUIREMENTS, ARCHITECTURE, DEVELOPMENT_PROGRESS, HANDOVER, KNOWN_ISSUES and INTEGRATIONS; do not create parallel status documents.
+
+Current handover: locally verified generator retirement f04da1f is authorized for automatic release; reuse its 49-case D1 suite, five guards, types, browser/auth/sync evidence unless code or integration conflicts invalidate them. Hosted outcome belongs in the release receipt. The temporary proof's verifier is absent; Vault/build-secret cleanup and physical normal Today access were owner-confirmed.
+
+Known issues/evidence limits: early-revocation-before-expiry remains UNCONFIRMED (original expiry unavailable); no new test key is needed to resolve it. Physical retirement acceptance follows deployment. Permanent Muse authorization/provider sync are not enabled. Real-device 3D performance/anatomical validation and other launch requirements listed above remain open. No full-launch claim follows from connectivity proof.

@@ -1,5 +1,8 @@
 # Secure mobile credential generator — local review
 
+> **Current workflow:** [Standing owner authorization](../../AGENTS.md) supersedes historical separate routine merge/deployment gates. New scope, permission expansion and the explicitly reserved high-risk actions still require approval. Historical receipts below retain their original timing/evidence.
+
+
 ## Deployment update
 
 Owner subsequently approved exact 3080ed8, now automatically deployed and verified. The implementation-only status below is historical. Current evidence, live URL and pending physical acceptance are in [VERIFIED-MUSE-MOBILE-GENERATOR-RELEASE.md](VERIFIED-MUSE-MOBILE-GENERATOR-RELEASE.md). No production credential was generated or provisioned.

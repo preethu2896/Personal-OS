@@ -1,5 +1,8 @@
 # Life OS master implementation checklist
 
+> **Current workflow:** [Standing owner authorization](../AGENTS.md) supersedes historical separate routine merge/deployment gates. New scope, permission expansion and the explicitly reserved high-risk actions still require approval. Historical receipts below retain their original timing/evidence.
+
+
 ## Preserved scope
 
 - Existing Today, Planner, Health, Projects, Money, Settings and hosted D1 records remain the shared application.
@@ -268,3 +271,12 @@ This supersedes the previous pending execution-blocker items; implementation rem
 - [ ] Owner approval of exact final checkpoint before main merge/deployment; subsequent live/physical retirement acceptance.
 
 Exact next step: owner reviews the fully locally verified feature checkpoint and grants or declines merge/deployment approval. No main push or production deployment performed.
+
+
+## Standing owner authorization — effective immediately
+
+- [x] Record approved-scope end-to-end implement/test/fix/commit/push/verified merge/automatic deploy/hosted verification/documentation authority in root AGENTS.md and existing equivalent docs.
+- [x] Supersede historical separate routine merge/deployment gates without erasing their historical evidence. Keep new scope, paid/new infrastructure, destructive/high-risk migrations/data loss, out-of-scope auth/security/design/integration permissions and visibility changes explicit.
+- [x] Preserve free-first Worker/D1/URL, auth/records/designs/offline behavior, execution approvals, Windows scope and excluded iPhone widgets.
+- [ ] Finish Phase 5.6.1A automatic retirement release/hosted verification; reuse valid f04da1f local evidence.
+- [ ] Prepare consolidated Phase 5.6.1B authorization plan; no implementation until scope approval.

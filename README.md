@@ -38,12 +38,17 @@ See [`life-os/README.md`](life-os/README.md) for architecture and deployment gui
 
 Today, Planner, Health, Projects and Money use shared hosted records, revision checks and an offline queue. Settings exposes status and browser access controls. The latest Money work makes All, Personal and Business filtering consistent across applicable sections.
 
-Advanced Training, complete Settings, the Windows desktop companion and live integrations remain pending. Native iPhone widgets are outside the planned scope. Dodo Payments for the initial Zipora project and the restricted Muse API are required before full launch. Their live account behavior is not represented as verified here.
+Advanced Training and Nutrition are implemented; remaining Settings capabilities, the Windows desktop companion and live provider integrations remain pending. Native iPhone widgets are outside the planned scope. Dodo Payments for the initial Zipora project and the restricted Muse API are required before full launch. Their live account behavior is not represented as verified here.
 
 ## Public source and private data
 
 This repository excludes credentials, Cloudflare authorization files, database copies, browser storage, private financial seed values, generated screenshots, PDFs and build outputs. Cloudflare identifiers in configuration are placeholders. The existing hosted deployment is separate and remains unchanged by this publication.
 
-See [the controlled deployment procedure](life-os/DEPLOYMENT.md) for configuring the existing Worker with Cloudflare Workers Builds. The source supports guarded CI, but automatic builds must remain disabled until the owner verifies production settings and approves enablement. Never commit passwords, API tokens, session cookies, production identifiers or actual financial exports.
+See [the controlled deployment procedure](life-os/DEPLOYMENT.md) for configuring the existing Worker with Cloudflare Workers Builds. The source supports guarded CI, but automatic main builds are already enabled and guarded; do not change their configuration. Never commit passwords, API tokens, session cookies, production identifiers or actual financial exports.
 
 Advanced Training is documented in [life-os/TRAINING.md](life-os/TRAINING.md). For its responsive suite, start `node tests/browser-host.ts --devices` inside `life-os`, then run `python tests/training_ui.py` in another terminal. Run `python tests/training_conflicts.py` separately; it starts its own disposable server.
+
+
+## Current development workflow and evidence
+
+[AGENTS.md](AGENTS.md) records standing owner authorization: approved scope includes tests, related fixes, checkpoints, verified main merges, the existing automatic Cloudflare deployment and production verification. Separate routine merge approval is no longer required. New scope/high-risk actions retain explicit gates. See [the application handover/known issues](life-os/README.md) and [master checklist](life-os/MASTER-CHECKLIST.md) for current status; older paragraphs/receipts are historical. Core pages, retrospective Training and Nutrition are implemented; the restricted Muse connectivity-only proof succeeded and its temporary credentials were cleaned up. Full provider integrations and Windows companion remain separate unimplemented scope.

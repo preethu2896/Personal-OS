@@ -1,5 +1,8 @@
 # Temporary Muse generator retirement — proposal awaiting owner approval
 
+> **Current workflow:** [Standing owner authorization](../../AGENTS.md) supersedes historical separate routine merge/deployment gates. New scope, permission expansion and the explicitly reserved high-risk actions still require approval. Historical receipts below retain their original timing/evidence.
+
+
 **Retirement update:** The completed temporary proof is revoked/cleaned up. Retirement is implemented on feature/retire-muse-credential-generator but is NOT merged/deployed; see MUSE-GENERATOR-RETIREMENT-REVIEW.md for the now-complete 49-case D1 suite, actual responsive browser verification and remaining release gate. Prior generation/setup instructions are historical and must not be executed without new approval.
 
 

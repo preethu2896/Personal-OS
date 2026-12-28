@@ -1,5 +1,8 @@
 # Phase 5.6.1A — Restricted Muse connectivity proof
 
+> **Current workflow:** [Standing owner authorization](../../AGENTS.md) supersedes historical separate routine merge/deployment gates. New scope, permission expansion and the explicitly reserved high-risk actions still require approval. Historical receipts below retain their original timing/evidence.
+
+
 ## Scope and continuity
 
 Feature branch: `feature/muse-connectivity-proof`, based on main `e9070b9`; feasibility commit `005d505` was fast-forward incorporated without rewriting it. Initial local tree was clean. Existing pages, shared records, trusted-browser authentication, migrations and Dots' deployment settings remain unchanged.
