@@ -1,0 +1,41 @@
+[
+  {
+    "width": 1440,
+    "height": 900,
+    "settingsEnrollment": true,
+    "grants": true,
+    "rotationDisableEnableRevoke": true,
+    "unsupportedScopesDisabled": true,
+    "ownerRouteSeparation": true,
+    "noTokenInDOMOrWebStorage": true,
+    "noOverflow": true,
+    "sixPageNavigation": true,
+    "clipboard": "test-only in-memory stub, not physical Safari"
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "settingsEnrollment": true,
+    "grants": true,
+    "rotationDisableEnableRevoke": true,
+    "unsupportedScopesDisabled": true,
+    "ownerRouteSeparation": true,
+    "noTokenInDOMOrWebStorage": true,
+    "noOverflow": true,
+    "sixPageNavigation": true,
+    "clipboard": "test-only in-memory stub, not physical Safari"
+  },
+  {
+    "width": 320,
+    "height": 720,
+    "settingsEnrollment": true,
+    "grants": true,
+    "rotationDisableEnableRevoke": true,
+    "unsupportedScopesDisabled": true,
+    "ownerRouteSeparation": true,
+    "noTokenInDOMOrWebStorage": true,
+    "noOverflow": true,
+    "sixPageNavigation": true,
+    "clipboard": "test-only in-memory stub, not physical Safari"
+  }
+]

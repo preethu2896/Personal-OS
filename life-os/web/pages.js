@@ -1,3 +1,4 @@
+import { createMuseSettings } from "./muse-settings.js";
 import { plannedWorkout } from "./training-core.js";
 import { createMoney } from "./money.js";
 import { createProjects } from "./projects.js";
@@ -640,6 +641,7 @@ export function mount(api) {
     "</span><strong>" +
     esc(value) +
     "</strong></div>";
+  const museSettings = createMuseSettings();
   function settings() {
     return (
       "<div class=tiles>" +
@@ -655,6 +657,7 @@ export function mount(api) {
         "<p>Trusted browsers renew access automatically. Removing access stops sync on this browser. Local records and queued edits stay here.</p>" +
           btn("Remove browser access", "revoke()", "soft", "shield-off"),
       ) +
+      panel("bot", "Muse assistant", "<div id=museMount></div>") +
       panel(
         "plug",
         "Connections",
@@ -664,7 +667,6 @@ export function mount(api) {
           "soft",
         ) +
           [
-            "Muse",
             "Apple Health",
             "Google Calendar",
             "Gmail · Korvio",
@@ -679,7 +681,7 @@ export function mount(api) {
         "Preferences",
         "<p>Asia/Kolkata · Daily water target " +
           source.target / 1000 +
-          " L</p><p>Integration setup, device preferences and Windows widget controls are coming next.</p>",
+          " L</p><p>Other integrations, device preferences and Windows widget controls are coming next.</p>",
       ) +
       "</div>"
     );
@@ -700,7 +702,7 @@ export function mount(api) {
                   `<div><p>${esc(x.action)} · Expires ${new Date(x.expires_ms).toLocaleTimeString()}</p><p>${Object.entries(JSON.parse(x.proposal)).filter(([k])=>!["action","confirm","id","setId","slotId"].includes(k)).map(([k,v])=>esc(k)+": "+esc(typeof v==="object"?Object.entries(v??{}).map(([key,value])=>key+" "+value).join(", "):v)).join(" · ")}</p><button type=button data-approval="${x.id}" data-yes=1>Approve</button><button type=button data-approval="${x.id}" data-yes=0>Deny</button></div>`,
               )
               .join("")
-          : "<p>No pending requests. Muse is disconnected until configured.</p>",
+          : "<p>No pending training requests. Training access is not enabled by the permanent connection.</p>",
       );
       document.querySelector("dialog form").onclick = async (e) => {
         const b = e.target.closest("[data-approval]");
@@ -824,6 +826,7 @@ export function mount(api) {
       "</h1></header>" +
       { settings, money, projects: portfolio }[route]();
     icons();
+    if (route === "settings") { $("#museMount").replaceWith(museSettings.node); museSettings.load(); }
   }
   const names = ["Today", "Health", "Planner", "Projects", "Money", "Settings"];
   const destinations = names.map((n) => n.toLowerCase());
@@ -869,6 +872,7 @@ export function mount(api) {
     ).toLowerCase();
     const next = destinations.includes(requested) ? requested : "today";
     if (next === route) return;
+    if (route === "settings") museSettings.leave();
     route = next;
     $("main").classList.remove("inspecting");
     for (const link of root.querySelectorAll("link")) {

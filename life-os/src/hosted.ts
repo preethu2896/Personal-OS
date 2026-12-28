@@ -1,4 +1,9 @@
 import {
+  ownerMuseSettings,
+  permanentMuse,
+  hasPermanentCredential,
+} from "./muse-authorization.ts";
+import {
   connectivityPath,
   connectivityRequest,
   hasConnectivityCredential,
@@ -131,6 +136,7 @@ const record = z.discriminatedUnion("kind", [
     })
     .refine((x) => x.id === "priorities-" + x.day),
 ]);
+export { record as sharedRecordSchema };
 const command = z
   .strictObject({ id: z.uuid(), items: z.array(record).min(1).max(256) })
   .refine(
@@ -308,6 +314,23 @@ async function read(db: D1Database, after: number, ids?: string[]) {
     more: results.length === 64,
   };
 }
+export async function sharedMuseRead(
+  db: D1Database,
+  resource: "water" | "tasks" | "notes",
+  day: string,
+  limit: number,
+) {
+  const kind = { water: "water", tasks: "task", notes: "note" }[resource];
+  const ids = (
+    await db
+      .prepare(
+        "SELECT id FROM today_version WHERE kind=? AND day=? AND deleted=0 ORDER BY created,id LIMIT ?",
+      )
+      .bind(kind, day, limit)
+      .all<{ id: string }>()
+  ).results.map((x) => x.id);
+  return ids.length ? (await read(db, 0, ids)).items : [];
+}
 export async function sync(
   req: Request,
   db: D1Database,
@@ -457,6 +480,8 @@ export async function serve(
   try {
     if (!(await verify())) return json({ error: "owner_required" }, 401);
     const url = new URL(req.url);
+    if (url.pathname === "/api/muse/settings")
+      return ownerMuseSettings(req, env.DB);
     if (url.pathname === "/api/training/confirmations")
       return ownerTrainingConfirmations(req, env.DB);
     if (url.pathname === "/api/training/usage" && req.method === "GET") {
@@ -510,6 +535,7 @@ export async function serve(
         "/coast.svg",
         "/narrow.svg",
         "/pages.js",
+        "/muse-settings.js",
         "/health.js",
         "/nutrition.js",
         "/nutrition.css",
@@ -548,6 +574,14 @@ export async function handle(req: Request, env: Env, ctx: ExecutionContext) {
   if (url.pathname === connectivityPath)
     return connectivityRequest(req, env.DB, env.MUSE_CONNECTIVITY_CONFIG);
   if (hasConnectivityCredential(req)) return connectivityForbidden();
+  if (url.pathname.startsWith("/api/muse/v1/")) {
+    try {
+      return await permanentMuse(req, env.DB);
+    } catch {
+      return json({ error: "unavailable" }, 503);
+    }
+  }
+  if (hasPermanentCredential(req)) return connectivityForbidden();
   try {
     // Guarded tombstone: never serve the shell or retired credential setup code.
     if (url.pathname === "/settings/muse-credential-generator") {

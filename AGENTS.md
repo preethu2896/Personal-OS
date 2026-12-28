@@ -8,7 +8,7 @@ Keep unfinished/failing work on feature/checkpoint branches. Verify latest main 
 
 ## Explicit approval still required
 
-Purchases/paid upgrades; new infrastructure; deletion/reset of production data; destructive/high-risk migrations; auth/security policy changes outside approved scope; repository visibility/deployment-infrastructure changes; significant unapproved design/architecture changes; external-permission expansion beyond approved requirements. Separate scope approval is still required for a new milestone. Routine authorization does not approve Phase 5.6.1B until its plan is accepted.
+Purchases/paid upgrades; new infrastructure; deletion/reset of production data; destructive/high-risk migrations; auth/security policy changes outside approved scope; repository visibility/deployment-infrastructure changes; significant unapproved design/architecture changes; external-permission expansion beyond approved requirements. Separate scope approval is still required for a new milestone. Phase 5.6.1B persistent authorization has been explicitly approved; provider synchronization beyond that milestone remains unapproved until its next plan is accepted.
 
 ## Permanent constraints
 

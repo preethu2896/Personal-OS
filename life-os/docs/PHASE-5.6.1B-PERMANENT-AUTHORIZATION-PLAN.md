@@ -1,6 +1,6 @@
 # Phase 5.6.1B — persistent restricted Muse authorization
 
-**Proposal only. Owner approval required before implementation.** Once scope is approved, AGENTS.md authorizes implementation, relevant fixes/tests, checkpoints, verified merge, existing automatic deployment and hosted verification without separate routine approval rounds. This plan neither creates credentials nor enables provider scopes.
+**Owner-approved scope; implementation is documented in PHASE-5.6.1B-PERMANENT-AUTHORIZATION-REVIEW.md.** Historical proposal below is retained for context. Existing schema proved sufficient, so no additive migration is required. Once scope is approved, AGENTS.md authorizes implementation, relevant fixes/tests, checkpoints, verified merge, existing automatic deployment and hosted verification without separate routine approval rounds. This plan neither creates credentials nor enables provider scopes.
 
 ## Outcome and recommendation
 

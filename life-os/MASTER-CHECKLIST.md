@@ -294,3 +294,24 @@ Exact next step: owner reviews the fully locally verified feature checkpoint and
 - [ ] Owner approves Phase 5.6.1B plan before new implementation.
 
 Current receipt: docs/VERIFIED-MUSE-GENERATOR-RETIREMENT-RELEASE.md. Next: approve/revise docs/PHASE-5.6.1B-PERMANENT-AUTHORIZATION-PLAN.md. No repeated routine approvals after that scope decision.
+
+
+## Phase 5.6.1B — implementation checkpoint
+
+- [x] Owner approves persistent policy and consolidated authorization scope; standing end-to-end workflow applies.
+- [x] Reuse existing schema, shared validation/sync and dedicated client/verifier/grants/audit/receipt structures; no migration required.
+- [x] Real Settings enrollment/grants/last-success/activity/rotation/disable/revoke; no raw credential persistence, no implicit grants or provider sync.
+- [x] Water/tasks/notes API with canonical idempotency, shared records/revisions, atomic permission/rate protection and owner-route separation; other operations disabled.
+- [ ] Final complete tests/guards/browser regressions, GitHub checkpoints, automatic release/hosted verification and one owner Vault enrollment.
+
+Current work: docs/PHASE-5.6.1B-PERMANENT-AUTHORIZATION-REVIEW.md. No live provider synchronization or broad personal-data proof claimed.
+
+
+## Phase 5.6.1B — verified implementation checkpoint
+
+- [x] Full 53-case app/D1/security suite, four focused final authorization cases, five deployment guards, strict types and local Worker bundle pass.
+- [x] Actual Settings controls/offline recovery and all-page navigation at 1440/390/320; existing auth/offline/sync/startup and retired-route browser regressions pass.
+- [x] No migration/dependency/infrastructure/owner-auth changes; raw credential never persisted; generic conflict replies protect independent read/write boundaries.
+- [x] Group exact one-time owner Vault setup/connector/API contracts in docs/MUSE-PERMANENT-OWNER-SETUP.md.
+- [ ] Merge/deploy via existing automatic pipeline and verify actual production auth/settings/assets/bindings/schema and fail-closed service endpoints.
+- [ ] Owner creates one persistent credential/enters Vault and verifies actual Muse connection/real intended shared records; no provider sync claim.
